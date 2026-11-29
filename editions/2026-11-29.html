@@ -1,0 +1,320 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Sunday 29 November 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, five stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Contested. Al Jazeera</span>
+        <h3>Iran blames Europe's war role after two Italians die in Kuwait drone attack</h3>
+        <p>Two Italian technicians maintaining an air-defence system were killed in a drone attack on a military site in Kuwait. Italy and Kuwait point to an Iranian-made drone. Iran denies involvement and calls it a „false flag“. The drone's origin has not been independently established. Von der Leyen called for more pressure on Iran.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/11/28/iran-points-to-europes-war-role-after-italians-killed-in-kuwait-strike" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Israel. ZDFheute ticker</span>
+        <h3>Netanyahu offers Eisenkot first turn in a rotating unity government</h3>
+        <p>Separately, Raam leader Mansour Abbas called Hamas a terrorist group, which removes an obstacle to his party joining a new government. Netanyahu accused him of misleading the public.</p>
+        <div class="links"><a href="https://www.zdfheute.de/newsticker/schlagzeilen-100.html" target="_blank" rel="noopener">ZDFheute ticker</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Gaza. Al Jazeera</span>
+        <h3>Israeli strike kills two MSF guards at a Gaza City clinic</h3>
+        <p>MSF says the site was clearly marked and the men were unarmed. Israel's military says they were Hamas members but gave no evidence. MSF says 17 of its staff have now been killed in Gaza.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/11/28/israeli-strike-on-doctors-without-borders-clinic-in-gaza-kills-two-staff" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Taiwan. Al Jazeera</span>
+        <h3>KMT keeps Taipei in local elections</h3>
+        <p>Incumbent Chiang Wan-an held the capital. The KMT looked set to take three of the six big municipalities and the DPP the other three, including Taichung, which it gained.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/11/28/taiwan-opposition-party-wins-re-election-in-taipei-mayoral-race" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Developing. Al Jazeera</span>
+        <h3>Explosion next to a school in Afghanistan's Kunar province</h3>
+        <p>The provincial hospital chief gave preliminary figures of at least six students dead and 97 injured, while Al Jazeera's headline says at least ten. Local officials say dynamite for mining was stored in the house.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/11/28/students-killed-injured-in-school-explosion-in-afghanistans-kunar-region" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">BSW. ZDFheute</span>
+        <h3>BSW congress backs working with the AfD in Sachsen-Anhalt, and about 30 members quit</h3>
+        <p>At the party congress in Dresden, delegates rejected a motion for a sharper line against the AfD. Coalitions with the AfD and tolerating an AfD minority government stay ruled out. Co-founder Klaus Ernst and Berlin co-chair Josephine Thyrêt are among those leaving. Greens and Die Linke criticised the decision.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/bsw-afd-sachsen-anhalt-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Pensions. ZDFheute</span>
+        <h3>Union pushes back on Schweitzer's pension draft</h3>
+        <p>Labour Minister Alexander Schweitzer (SPD) presented the draft before the coalition had agreed it. It keeps retirement after 45 contribution years. CSU's Florian Dorn called it „sehr irritierend“. The SPD wants a cabinet decision before Christmas.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/rente-schweitzer-vorschlag-reaktionen-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Housing. ZDFheute ticker</span>
+        <h3>Hubertz defends high hurdles for expropriating housing</h3>
+        <p>Housing Minister Verena Hubertz spoke as the Left in Berlin backs expropriation.</p>
+        <div class="links"><a href="https://www.zdfheute.de/newsticker/schlagzeilen-100.html" target="_blank" rel="noopener">ZDFheute ticker</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Election day. Al Jazeera</span>
+        <h3>Spain votes today in the snap general election</h3>
+        <p>Polls open 9:00 to 20:00 peninsular time, and the overall picture is expected before midnight. Polls make the PP the largest party, with Vox likely needed to reach 176 of 350 seats. Feijóo has said he prefers to govern alone with Vox support. Sánchez calls it a choice on whether Spain „moves forward or goes backwards“.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/11/28/two-visions-of-spain-collide-as-voters-weigh-sanchez-record" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Vox. elDiario.es</span>
+        <h3>Abascal ends the campaign warning of „trampa“ and „violencia“</h3>
+        <p>In València he called Sánchez a „criminal“ and told supporters to stay „alerta, decididos pero desconfiados“.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/abascal-acaba-campana-insultos-sanchez-asegura-elecciones-haber-trampas-violencia_1_13700156.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Postal vote. elDiario.es</span>
+        <h3>PP complains to the Junta Electoral about the postal vote</h3>
+        <p>The PP cites late voting papers and discarded campaign envelopes. Correos says 92.03% of requests became cast votes, similar to past elections. Bolaños accused the PP of „patrones ultras“.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/pp-agita-fantasma-fraude-denuncia-junta-electoral-retrasos-voto-correo-sobres-propaganda-tirados-basura_1_13698792.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">EU law. elDiario.es</span>
+        <h3>Commission says Valencia's „prioridad nacional“ breaks EU law</h3>
+        <p>In a written answer, Commissioner Magnus Brunner said member states cannot impose residence requirements longer than five years. The PP–Vox measure requires ten years for protected housing and some benefits. The central government has already appealed the law to the Constitutional Court.</p>
+        <div class="links"><a href="https://www.eldiario.es/comunitat-valenciana/politica/comision-europea-considera-prioridad-nacional-pp-vox-aprobaron-comunitat-valenciana-vulnera-ley-europea_1_13698344.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Press release. VRR</span>
+        <h3>DB Regio keeps the Sauerlandnetz</h3>
+        <p>NWL, VRR and NVV awarded the six-line network, split into two lots, to DB Regio again.</p>
+        <div class="links"><a href="https://www.vrr.de/aktuelles/newsroom/vergabeentscheidung-sauerlandnetz/" target="_blank" rel="noopener">VRR press release</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Press release. VRR</span>
+        <h3>eezy.nrw Advent offer: two travel, one pays</h3>
+        <p>The offer runs from 28 November to 6 December for eezy.nrw users.</p>
+        <div class="links"><a href="https://www.vrr.de/vrr-adventsaktion-mit-eezynrw/" target="_blank" rel="noopener">VRR press release</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Trams. Bahnblogstelle</span>
+        <h3>Police car and tram collide in Magdeburg</h3>
+        <p>Four people were hurt, including a seriously injured 23-year-old officer. Separately, a car–tram crash in Erfurt seriously injured a 20-year-old.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/267428/polizeiauto-kollidiert-mit-strassenbahn-vier-verletzte/" target="_blank" rel="noopener">Magdeburg</a><a href="https://bahnblogstelle.com/267436/auto-stoesst-mit-strassenbahn-zusammen-eine-schwerverletzte/" target="_blank" rel="noopener">Erfurt</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Freight. Bahnblogstelle</span>
+        <h3>Freight wagon derailment closes line at Schwedt</h3>
+        <p>Empty wagons blocked a level crossing, and passenger service on the line was suspended.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/267432/streckensperrung-nach-entgleisung-von-gueterwaggons/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Locomotives. Railcolor News</span>
+        <h3>NS International reshuffles its ELL Vectrons before the timetable change</h3>
+        <p>The teaser links the move to ÖBB's Nightjet New Generation starting on NJ 402/403 Amsterdam–Basel. The full article is paywalled.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/11/28/ns-international-reshuffles-its-ell-vectron-fleet-ahead-of-december-timetable-change/" target="_blank" rel="noopener">Read at Railcolor</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Locomotives. Railcolor News</span>
+        <h3>Stadler EuroDual tested for SJ Norge passenger trains</h3>
+        <p>The loco is leased from Grenland Rail to replace a Di4 lost in a 2024 accident. SJ Norge says it will bring back the Bodø–Trondheim night train from 1 February.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/11/27/eurodual-for-passenger-service-testing-in-norway/" target="_blank" rel="noopener">Read at Railcolor</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Airports. aeroTELEGRAPH</span>
+        <h3>Drone sighting shuts Köln/Bonn for about 2.5 hours</h3>
+        <p>Flights stopped from just before 22:00 on Friday until DFS gave the all-clear at about 00:30. 32 arrivals were diverted, 15 passenger and 17 cargo flights, most of them Eurowings and UPS. Six of them went to Hahn.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/sicherheit/flughafen-koelnbonn-musste-betrieb-wegen-drohne-einstellen-mehr-als-30-umleitungen/2lrcvec" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Insurance. aeroTELEGRAPH</span>
+        <h3>Gulf airports' war insurance up to 100 times dearer</h3>
+        <p>Marsh data cited by Arabian Gulf Business Insight show premiums up sharply and capacity down about 80% since February.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/flughaefen/kriegsversicherung-fuer-golf-flughaefen-bis-zu-100-mal-teurer/6engfcn" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>Air Europa fears Madrid slots block its A350 plans</h3>
+        <p>The airline plans up to 40 A350s and says airport operator Aena favours Iberia.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/flughaefen/air-europa-sieht-ihre-plaene-fuer-bis-zu-40-airbus-a350-durch-flughafen-madrid/8bpcdb5" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Orders. aeroTELEGRAPH</span>
+        <h3>Qantas in talks on about 20 long-haul jets to replace its A380s</h3>
+        <p>Bloomberg reports that Boeing 787s could make up most of the order. Qantas confirms the talks but says nothing has been decided.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/fuer-die-zeit-nach-dem-airbus-a380-qantas-verhandelt-ueber-langstrecken-order-und/wqqef0g" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC, RTVE and La Vanguardia were blocked for Claude's web tools this morning. Reuters, AP, El País, Spiegel, Zeit and Süddeutsche were not reachable either. World news therefore relies on Al Jazeera and ZDFheute. Spanish politics relies on elDiario.es, whose newest items date from 27 November because of the reflection day. Bahn Manager, Eurailpress and Rolling Stock World had no usable current pages, and airliners.de showed no current news. A Bahnblogstelle report on 2027 closures of the Berlin–Frankfurt detour route is left out. It is based on FAS reporting, and the Bebra–Fulda closure was already announced in October. Kunar casualty figures differ within the source. The NS International item is based on a paywalled teaser. As it is Sunday, there is no topic of the day.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/2026/11/28/iran-points-to-europes-war-role-after-italians-killed-in-kuwait-strike" target="_blank" rel="noopener">Al Jazeera: Italians killed in Kuwait strike</a></li>
+      <li><a href="https://www.zdfheute.de/newsticker/schlagzeilen-100.html" target="_blank" rel="noopener">ZDFheute: Newsticker, 28 November</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/28/israeli-strike-on-doctors-without-borders-clinic-in-gaza-kills-two-staff" target="_blank" rel="noopener">Al Jazeera: MSF clinic strike in Gaza</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/28/taiwan-opposition-party-wins-re-election-in-taipei-mayoral-race" target="_blank" rel="noopener">Al Jazeera: Taiwan local elections</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/28/students-killed-injured-in-school-explosion-in-afghanistans-kunar-region" target="_blank" rel="noopener">Al Jazeera: Kunar school explosion</a></li>
+      <li><a href="https://www.zdfheute.de/politik/bsw-afd-sachsen-anhalt-100.html" target="_blank" rel="noopener">ZDFheute: BSW congress and the AfD</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/rente-schweitzer-vorschlag-reaktionen-100.html" target="_blank" rel="noopener">ZDFheute: Reactions to Schweitzer's pension draft</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/28/two-visions-of-spain-collide-as-voters-weigh-sanchez-record" target="_blank" rel="noopener">Al Jazeera: Spain election preview</a></li>
+      <li><a href="https://www.eldiario.es/politica/abascal-acaba-campana-insultos-sanchez-asegura-elecciones-haber-trampas-violencia_1_13700156.html" target="_blank" rel="noopener">elDiario.es: Abascal closes campaign</a></li>
+      <li><a href="https://www.eldiario.es/politica/pp-agita-fantasma-fraude-denuncia-junta-electoral-retrasos-voto-correo-sobres-propaganda-tirados-basura_1_13698792.html" target="_blank" rel="noopener">elDiario.es: PP postal-vote complaint</a></li>
+      <li><a href="https://www.eldiario.es/comunitat-valenciana/politica/comision-europea-considera-prioridad-nacional-pp-vox-aprobaron-comunitat-valenciana-vulnera-ley-europea_1_13698344.html" target="_blank" rel="noopener">elDiario.es: Commission on „prioridad nacional“</a></li>
+      <li><a href="https://www.vrr.de/aktuelles/newsroom/vergabeentscheidung-sauerlandnetz/" target="_blank" rel="noopener">VRR: Vergabeentscheidung Sauerlandnetz</a></li>
+      <li><a href="https://www.vrr.de/vrr-adventsaktion-mit-eezynrw/" target="_blank" rel="noopener">VRR: Adventsaktion mit eezy.nrw</a></li>
+      <li><a href="https://bahnblogstelle.com/267428/polizeiauto-kollidiert-mit-strassenbahn-vier-verletzte/" target="_blank" rel="noopener">Bahnblogstelle: Magdeburg tram collision</a></li>
+      <li><a href="https://bahnblogstelle.com/267436/auto-stoesst-mit-strassenbahn-zusammen-eine-schwerverletzte/" target="_blank" rel="noopener">Bahnblogstelle: Erfurt tram collision</a></li>
+      <li><a href="https://bahnblogstelle.com/267432/streckensperrung-nach-entgleisung-von-gueterwaggons/" target="_blank" rel="noopener">Bahnblogstelle: Schwedt derailment</a></li>
+      <li><a href="https://railcolornews.com/2026/11/28/ns-international-reshuffles-its-ell-vectron-fleet-ahead-of-december-timetable-change/" target="_blank" rel="noopener">Railcolor News: NS International Vectrons</a></li>
+      <li><a href="https://railcolornews.com/2026/11/27/eurodual-for-passenger-service-testing-in-norway/" target="_blank" rel="noopener">Railcolor News: EuroDual in Norway</a></li>
+      <li><a href="https://www.aerotelegraph.com/sicherheit/flughafen-koelnbonn-musste-betrieb-wegen-drohne-einstellen-mehr-als-30-umleitungen/2lrcvec" target="_blank" rel="noopener">aeroTELEGRAPH: Köln/Bonn drone closure</a></li>
+      <li><a href="https://www.aerotelegraph.com/flughaefen/kriegsversicherung-fuer-golf-flughaefen-bis-zu-100-mal-teurer/6engfcn" target="_blank" rel="noopener">aeroTELEGRAPH: Gulf war insurance</a></li>
+      <li><a href="https://www.aerotelegraph.com/flughaefen/air-europa-sieht-ihre-plaene-fuer-bis-zu-40-airbus-a350-durch-flughafen-madrid/8bpcdb5" target="_blank" rel="noopener">aeroTELEGRAPH: Air Europa and Madrid</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/fuer-die-zeit-nach-dem-airbus-a380-qantas-verhandelt-ueber-langstrecken-order-und/wqqef0g" target="_blank" rel="noopener">aeroTELEGRAPH: Qantas long-haul order</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
