@@ -1,0 +1,325 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Monday 30 November 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Homelab</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Health. Al Jazeera</span>
+        <h3>Ebola deaths in DR Congo pass 6,000</h3>
+        <p>Government figures put the toll at 6,025 deaths and 12,254 confirmed infections across eight provinces, the country's deadliest outbreak on record. Reuters reports satellite analysis suggesting the real toll may be considerably higher. Vaccine trials have begun in Uganda and are due to start in DR Congo.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/11/29/ebola-deaths-surpass-6000-in-dr-congos-worst-outbreak" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Gulf. Al Jazeera</span>
+        <h3>Pakistan sends troops to Saudi Arabia against Houthi attacks</h3>
+        <p>Troop numbers and mission length were not disclosed. Separately, Iran's IRGC claims a third „violating“ tanker hit a mine near Hormuz. That claim is not independently confirmed.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis" target="_blank" rel="noopener">Troops</a><a href="https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues" target="_blank" rel="noopener">Hormuz live blog</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Disputed. Al Jazeera</span>
+        <h3>SpaceX denies Iran used Starlink to attack US forces</h3>
+        <p>SpaceX called a Washington Post report „patently false“ and demanded a retraction. The Pentagon said it was unaware of the classified report the Post cited.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/11/29/patently-false-spacex-denies-claims-that-iran-used-starlink-to-attack-us" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">France. ZDFheute ticker</span>
+        <h3>Appeal verdict for Sarkozy in the Libya funding case due today</h3>
+        <p>A Paris court rules on Nicolas Sarkozy's appeal in the case over Libyan funding of his 2007 campaign. He has maintained his innocence throughout.</p>
+        <div class="links"><a href="https://www.zdfheute.de/newsticker/schlagzeilen-100.html" target="_blank" rel="noopener">ZDFheute ticker</a><a href="https://www.euronews.com/my-europe/2026/05/27/sarkozy-insists-on-innocence-in-last-day-of-appeal-trial-in-libya-case" target="_blank" rel="noopener">Background: Euronews</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Sweden. ZDFheute ticker</span>
+        <h3>Kristersson likely to stay on as Swedish PM</h3>
+        <p>With Centre Party support he would lead a centre-right minority government. Parliament votes today.</p>
+        <div class="links"><a href="https://www.zdfheute.de/newsticker/schlagzeilen-100.html" target="_blank" rel="noopener">ZDFheute ticker</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Pensions. ZDFheute</span>
+        <h3>Schweitzer defends his pension draft as the Union demands changes</h3>
+        <p>Labour Minister Alexander Schweitzer (SPD) called his plan, which keeps the „Rente mit 63“ but no longer counts periods of unemployment or sick pay, „Vernunft pur“ and a „gute Grundlage für eine Einigung“. Junge Union chief Johannes Winkel said a reform only counts if „die Substanz auch stimmt“. Union parliamentary leader Thorsten Frei demanded major changes and criticised Schweitzer's public approach.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/rente-schweitzer-koalition-winkel-regierung-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Sachsen-Anhalt. ZDFheute ticker</span>
+        <h3>Frei rules out CDU votes for AfD candidate Siegmund</h3>
+        <p>Ulrich Siegmund may stand for state premier in Magdeburg on 8 December. The SPD parliamentary group plans to protest there that day.</p>
+        <div class="links"><a href="https://www.zdfheute.de/newsticker/schlagzeilen-100.html" target="_blank" rel="noopener">ZDFheute ticker</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Zentralrat. ZDFheute ticker</span>
+        <h3>Josef Schuster re-elected head of the Central Council of Jews</h3>
+        <p>He will lead the Zentralrat der Juden in Deutschland for another four years.</p>
+        <div class="links"><a href="https://www.zdfheute.de/newsticker/schlagzeilen-100.html" target="_blank" rel="noopener">ZDFheute ticker</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Provisional result. elDiario.es</span>
+        <h3>PP and Vox win a majority, with 186 of 350 seats</h3>
+        <p>With 99% counted, the PP has 132 seats (134 with UPN) and 32.5% of the vote, while Vox rises from 33 to 52. The PSOE falls to 116 seats and 28.9%. Turnout was close to 80%, a record. Feijóo pledged to „gobernar para todos“ and needs Vox to be elected. The new Cortes meet on 23 December. Figures are provisional.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/espana-cambia-ciclo-feijoo-gana-podra-presidente-vox_1_13703246.html" target="_blank" rel="noopener">Read at elDiario.es</a><a href="https://www.publico.es/politica/pp-gana-votos-saca-veintena-escanos-ventaja-psoe.html" target="_blank" rel="noopener">Público</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">PSOE. elDiario.es</span>
+        <h3>Sánchez concedes but leaves his future open</h3>
+        <p>He said „no hemos logrado los objetivos“ and promised „no vamos a dejarles pasar ni una“. He did not say whether he will resign: „Este final será también un nuevo principio.“</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/pedro-sanchez-pierde-ocho-anos-gobierno-queda-aire-liderazgo-psoe_1_13703562.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Left. elDiario.es</span>
+        <h3>Frente Amplio halves its seats, and Irene Montero leaves Congress</h3>
+        <p>Frente Amplio and its allies have 13 seats. Podemos wins two seats, and Adelante Andalucía enters Congress with four.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/frente-amplio-aliados-pierden-mitad-diputados-sumar_1_13703390.html" target="_blank" rel="noopener">elDiario.es</a><a href="https://www.publico.es/politica/irene-montero-queda-fuera-congreso-podemos-logra-dos-escanos-iba-coalicion.html" target="_blank" rel="noopener">Público</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Regions. Público</span>
+        <h3>EH Bildu tops the vote in Euskadi and Navarra as the PNV drops to three seats</h3>
+        <p>Bildu wins seven seats, its best result since 2011, while the PNV falls from five to three. In the Senate the PP keeps an absolute majority but falls short of the three-fifths that would let it control Constitutional Court appointments.</p>
+        <div class="links"><a href="https://www.publico.es/politica/partidos/bildu-logra-resultado-historico-convierte-primera-fuerza-pnv-descalabra.html" target="_blank" rel="noopener">Bildu and PNV</a><a href="https://www.eldiario.es/politica/pp-revalida-mayoria-absoluta-senado-llegar-tres-quintos-controlar-constitucional_1_13703299.html" target="_blank" rel="noopener">Senate</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Trams. Bahnblogstelle</span>
+        <h3>Car pushed against a catenary mast after a tram collision in Dresden</h3>
+        <p>On Saturday afternoon a car and a tram collided on Metzer Straße in the Innere Neustadt. Three people were injured. The tram had to be reversed carefully before firefighters freed the car. Police are investigating the cause.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/267520/drei-verletzte-bei-kollision-zwischen-pkw-und-strassenbahn/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Stations. Zughalt.de</span>
+        <h3>Rheinbahn marks Düsseldorf U-Bahn help points with „Pink-Zonen“</h3>
+        <p>Pink floor markings make the emergency and information columns easier to find. More than 60 are planned by the end of 2026.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/11/rheinbahn-stellt-pink-zonen-vor/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Fares. Zughalt.de</span>
+        <h3>bwtarif fares rise about 3.96% from 13 December</h3>
+        <p>Single tickets that cross transport-association borders rise by about 4.78%.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/11/bw-tarif-erhoehung-zum-jahreswechsel/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Airlines. AirlineGeeks</span>
+        <h3>Norse Atlantic cancels all flights and its main unit heads for bankruptcy</h3>
+        <p>The Norwegian unit failed to secure the funding it needed and has stopped selling tickets. The petition is expected at Agder District Court. The UK subsidiary might be restructured and keep flying, but no plan has been announced.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/11/27/norse-atlantic-cancels-all-flights-will-file-for-bankruptcy/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Incident. aeroTELEGRAPH</span>
+        <h3>Qantas QF21 to Dallas returns to Melbourne after 8.5 hours</h3>
+        <p>Qantas confirms a technical problem made the 787-9 turn back west of Fiji. A passenger report that it lost parts on take-off is unconfirmed.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/sicherheit/qantas-flug-nach-dallas-endet-nach-achteinhalb-stunden-wieder-in-melbourne/8g5cvv0" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Accident. aeroTELEGRAPH</span>
+        <h3>Eight military personnel die in a helicopter crash in Peru</h3>
+        <p>Only the headline was available, so no cause or location is given here.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker-verteidigung/acht-militaerangehoerige-sterben-bei-hubschrauberabsturz-in-peru/slf2hxp" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Homelabbing</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="30" y="4" width="44" height="13" rx="2"/><rect x="30" y="20" width="44" height="13" rx="2"/><rect x="30" y="36" width="44" height="13" rx="2"/><path d="M36 10.5h4M36 26.5h4M36 42.5h4M58 10.5h10M58 26.5h10M58 42.5h10M4 26h22M78 26h22"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Remote access. ServeTheHome</span>
+        <h3>JetKVM Mini W: a $42 wireless KVM-over-IP</h3>
+        <p>The tiny aluminium unit joins your network over Wi-Fi and has HDMI in, two USB-C ports and a microSD slot for ISOs. Downsides: no touchscreen, no built-in storage, and a microSD card adds about half the price again.</p>
+        <div class="links"><a href="https://www.servethehome.com/jetkvm-mini-w-review-a-simple-and-small-wireless-external-kvm-device/" target="_blank" rel="noopener">Read at ServeTheHome</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Hardware. ServeTheHome</span>
+        <h3>Supermicro E103-14P-H: fanless Panther Lake edge box</h3>
+        <p>It has a Core Ultra X7 368H, Arc B390 graphics, two 2.5GbE ports and one 1GbE port. The review does not give power figures or a price.</p>
+        <div class="links"><a href="https://www.servethehome.com/supermicro-sys-e103-14p-h-fanless-panther-lake-review/" target="_blank" rel="noopener">Read at ServeTheHome</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Networking. ServeTheHome</span>
+        <h3>Centec ZX530S: 24× SFP+ and 2× 100G for under $575</h3>
+        <p>A low-cost 1U switch from AliExpress, running CentecOS. The review does not give power draw.</p>
+        <div class="links"><a href="https://www.servethehome.com/centec-zx530s-24s2cq-review/" target="_blank" rel="noopener">Read at ServeTheHome</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC, El País, La Vanguardia, Spiegel and Zeit were blocked for Claude's web tools this morning, and Reuters, AP and RTVE were not reached directly. World and German news therefore rely on Al Jazeera and ZDFheute, and several items are based only on ZDFheute ticker entries. Spain's results come from elDiario.es and Público live coverage at 99% counted and are provisional. Bahn Manager, Rolling Stock World and the transport ministry did not load, Eurailpress showed only old items, and DB, VRR and VDV had no new press releases. It was a thin day for rail, so two items date from 27 November. The DB Regio Sauerlandnetz award ran yesterday and is not repeated. The Norse Atlantic report dates from 27 November. The Peru crash is based only on a headline. The homelab items come from the past seven days.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/2026/11/29/ebola-deaths-surpass-6000-in-dr-congos-worst-outbreak" target="_blank" rel="noopener">Al Jazeera: Ebola deaths pass 6,000</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis" target="_blank" rel="noopener">Al Jazeera: Pakistan troops to Saudi Arabia</a></li>
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues" target="_blank" rel="noopener">Al Jazeera: Iran war live blog</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/29/patently-false-spacex-denies-claims-that-iran-used-starlink-to-attack-us" target="_blank" rel="noopener">Al Jazeera: SpaceX denies Starlink report</a></li>
+      <li><a href="https://www.zdfheute.de/newsticker/schlagzeilen-100.html" target="_blank" rel="noopener">ZDFheute: Newsticker, 29 November</a></li>
+      <li><a href="https://www.euronews.com/my-europe/2026/05/27/sarkozy-insists-on-innocence-in-last-day-of-appeal-trial-in-libya-case" target="_blank" rel="noopener">Euronews: Sarkozy appeal trial ends</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/rente-schweitzer-koalition-winkel-regierung-100.html" target="_blank" rel="noopener">ZDFheute: Schweitzer rejects criticism</a></li>
+      <li><a href="https://www.eldiario.es/politica/espana-cambia-ciclo-feijoo-gana-podra-presidente-vox_1_13703246.html" target="_blank" rel="noopener">elDiario.es: Feijóo wins, needs Vox</a></li>
+      <li><a href="https://www.publico.es/politica/pp-gana-votos-saca-veintena-escanos-ventaja-psoe.html" target="_blank" rel="noopener">Público: PP leads PSOE</a></li>
+      <li><a href="https://www.eldiario.es/politica/pedro-sanchez-pierde-ocho-anos-gobierno-queda-aire-liderazgo-psoe_1_13703562.html" target="_blank" rel="noopener">elDiario.es: Sánchez loses government</a></li>
+      <li><a href="https://www.eldiario.es/politica/frente-amplio-aliados-pierden-mitad-diputados-sumar_1_13703390.html" target="_blank" rel="noopener">elDiario.es: Frente Amplio loses half its seats</a></li>
+      <li><a href="https://www.publico.es/politica/irene-montero-queda-fuera-congreso-podemos-logra-dos-escanos-iba-coalicion.html" target="_blank" rel="noopener">Público: Montero out of Congress</a></li>
+      <li><a href="https://www.publico.es/politica/partidos/bildu-logra-resultado-historico-convierte-primera-fuerza-pnv-descalabra.html" target="_blank" rel="noopener">Público: Bildu tops Euskadi</a></li>
+      <li><a href="https://www.eldiario.es/politica/pp-revalida-mayoria-absoluta-senado-llegar-tres-quintos-controlar-constitucional_1_13703299.html" target="_blank" rel="noopener">elDiario.es: PP keeps Senate majority</a></li>
+      <li><a href="https://bahnblogstelle.com/267520/drei-verletzte-bei-kollision-zwischen-pkw-und-strassenbahn/" target="_blank" rel="noopener">Bahnblogstelle: Dresden tram collision</a></li>
+      <li><a href="https://www.zughalt.de/2026/11/rheinbahn-stellt-pink-zonen-vor/" target="_blank" rel="noopener">Zughalt.de: Rheinbahn Pink-Zonen</a></li>
+      <li><a href="https://www.zughalt.de/2026/11/bw-tarif-erhoehung-zum-jahreswechsel/" target="_blank" rel="noopener">Zughalt.de: bwtarif increase</a></li>
+      <li><a href="https://airlinegeeks.com/2026/11/27/norse-atlantic-cancels-all-flights-will-file-for-bankruptcy/" target="_blank" rel="noopener">AirlineGeeks: Norse Atlantic bankruptcy</a></li>
+      <li><a href="https://www.aerotelegraph.com/sicherheit/qantas-flug-nach-dallas-endet-nach-achteinhalb-stunden-wieder-in-melbourne/8g5cvv0" target="_blank" rel="noopener">aeroTELEGRAPH: Qantas QF21 turnback</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker-verteidigung/acht-militaerangehoerige-sterben-bei-hubschrauberabsturz-in-peru/slf2hxp" target="_blank" rel="noopener">aeroTELEGRAPH: Peru helicopter crash</a></li>
+      <li><a href="https://www.servethehome.com/jetkvm-mini-w-review-a-simple-and-small-wireless-external-kvm-device/" target="_blank" rel="noopener">ServeTheHome: JetKVM Mini W review</a></li>
+      <li><a href="https://www.servethehome.com/supermicro-sys-e103-14p-h-fanless-panther-lake-review/" target="_blank" rel="noopener">ServeTheHome: Supermicro E103-14P-H review</a></li>
+      <li><a href="https://www.servethehome.com/centec-zx530s-24s2cq-review/" target="_blank" rel="noopener">ServeTheHome: Centec ZX530S review</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
