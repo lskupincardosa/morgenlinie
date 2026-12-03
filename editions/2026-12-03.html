@@ -1,0 +1,339 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Thursday 3 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>GitHub repos</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Iran war. Al Jazeera live</span>
+        <h3>Iran threatens regional energy hubs, and Trump presses Congress on a $1.5 trillion military budget</h3>
+        <p>A senior Iranian military official said Iran „will destroy regional energy hubs and all surrounding infrastructure“ if its facilities are struck from the air. Trump urged Congress to „approve the $1.5 trillion“ military budget as a December government shutdown over war funding looms. This is a live blog and the situation is developing.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Syria. Al Jazeera</span>
+        <h3>US declares Syria eligible for military assistance</h3>
+        <p>A presidential determination signed on 20 November and made public on Wednesday says Syria meets two legal conditions for US military equipment. Actual sales or aid still need congressional authorisation.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/2/trump-administration-clears-syria-to-receive-military-assistance" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">US Congress. Al Jazeera</span>
+        <h3>Senate passes the Epstein Files Transparency Act II</h3>
+        <p>The Senate passed it by unanimous consent after a 419–4 House vote. It lets victims, state attorneys general and lawmakers sue the Justice Department over withheld files. The DOJ calls it „deeply flawed“, and it is unclear whether Trump will sign.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/2/us-senate-passes-new-epstein-transparency-bill-sending-it-to-trumps-desk" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Gaza. Al Jazeera</span>
+        <h3>Winter storm floods at least 20,000 tents in Gaza</h3>
+        <p>A local response spokesman says more than 2,000 buildings are at risk of collapse. Doctors warn of meningitis as sewage mixes with rainwater, and MSF reports a baby died of cold. MSF calls the shortage one „of permission, not supplies“ and urges Israel to lift its blockade.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/2/winter-storm-exposes-gazas-fragile-shelters-risks-meningitis-outbreak" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Fuel prices. ZDFheute</span>
+        <h3>Cabinet approves the Spritpreisdeckel from January</h3>
+        <p>The Bundeskartellamt's Markttransparenzstelle will set a nationwide daily maximum price, with margins of 15.3 ct/l for E5, 12.2 ct/l for E10 and 16.1 ct/l for diesel. Motorway stations may charge 35 ct more. The first cap is set on 4 January. Finance Minister Klingbeil: „Der Spritpreisdeckel kommt.“ Economy Minister Reiche has warned that a cap set too low could lead stations to stop selling fuel.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/spritpreisdeckel-bundesregierung-einigung-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Developing. ZDFheute</span>
+        <h3>SPD leaves its backing for the Rente-mit-63 compromise open</h3>
+        <p>General secretary Tim Klüssendorf said „es ist noch ein bisschen Strecke zu gehen“. The labour ministry is redrafting the bill, and cabinet approval is planned for December.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/kluessendorf-rente-debatte-streit-spd-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Housing. ZDFheute</span>
+        <h3>Cabinet backs the „Gebäudetyp E“ to make building cheaper</h3>
+        <p>Builders and buyers can contractually opt out of non-mandatory comfort standards, while fire and structural safety rules stay. Pilot projects suggest 10–15% lower costs. Parts of the Union and industry doubt it is legally secure.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/gesetz-entwurf-wohnungsbau-gebaeudetyp-e-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Developing. elDiario.es</span>
+        <h3>UCO asks to investigate Sánchez in the Leire Díez case</h3>
+        <p>A Guardia Civil report to Audiencia Nacional judge Santiago Pedraz says Sánchez played a „papel relevante y de responsabilidad“. It admits there is no direct evidence that he attended meetings and bases its inferences on messages between others. This is a request, not a ruling. Sánchez is aforado before the Supreme Court, and no response from him or the PSOE was reported.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/uco-pide-investigar-pedro-sanchez-supuesta-relacion-trama-leire-diez_1_13711256.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">CIS. elDiario.es</span>
+        <h3>José Félix Tezanos resigns as CIS president</h3>
+        <p>He will stay on in a caretaker role until a successor is named and promised „una transición ordenada“. No reason was given.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/jose-felix-tezanos-dimite-presidente-cis_1_13710708.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Courts. elDiario.es</span>
+        <h3>Judge summons Zapatero again as an investigado</h3>
+        <p>In the Plus Ultra case, judge José Luis Calama calls him for 26 February over a €200,000 payment linked to Bolivia and jewels valued at over €1 million. Zapatero says the jewels were a gift from the late Saudi king.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/juez-cita-declarar-nuevo-zapatero-febrero-joyas-negocios-bolivia_1_13710688.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Unclear. elDiario.es</span>
+        <h3>PSOE federations offer Francina Armengol the gestora</h3>
+        <p>People close to her say „lo está meditando“, but the article's link wording suggests she said no, so her answer is not clear. The Ejecutiva Federal meets on Saturday, and the Comité Federal must then approve the gestora.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/torro-ofrece-presidir-gestora-psoe-francina-armengol-rechaza_1_13709705.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Berlin. Zughalt.de</span>
+        <h3>BVG reports far fewer cancellations two years after its change of course</h3>
+        <p>In Q3, U-Bahn reliability for causes BVG can control rose to 98.2% (from 91.7% in 2024), trams to 99.1% and buses to 99.8%. About 7,200 people now work in driving service, and BVG hired 827 drivers by the end of September. It expects a balanced result for 2026. The figures come from BVG's own report.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/bvg-aoer-meldet-weniger-fahrtausfaelle/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Nürnberg. Zughalt.de</span>
+        <h3>VAG Nürnberg has to cut services, but less than planned</h3>
+        <p>A city council decision softened the budget cuts, and VAG has not yet said which connections go. The tram 7 extension to the Stadtparkschleife still opens on 12 December.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/leistungskuerzungen-in-nuernberg/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Fares. Zughalt.de</span>
+        <h3>KVV fares extend to Pforzheim and the Enzkreis</h3>
+        <p>From 1 January 2027, single tickets work across the former boundary between the two areas.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/kvv-tarif-gilt-kuenftig-auch-in-pforzheim/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">NRW. Zughalt.de</span>
+        <h3>Alliance pushes to make RB 25 an S-Bahn to Köln</h3>
+        <p>Municipalities, businesses, go.Rheinland and NWL want reliability fixed first and long-term expansion in line with the Zielnetz 2040. Funding is the main open question, and no amounts were named.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/buendnis-will-oberbergische-bahn-staerken/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>Stadler Euro 9000 enters commercial service in Italy</h3>
+        <p>An ARS Altmann locomotive (2019 336) hauled a freight train over the Brenner, the first commercial run of the type on Italy's network. Only the teaser could be read.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/02/stadler-euro-9000-enters-commercial-service-in-italy-with-ars-altmann/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Orders. aeroTELEGRAPH</span>
+        <h3>FedEx becomes the first US customer for the Boeing 777-8F</h3>
+        <p>FedEx Express ordered eight 777Fs for delivery by 2029 and eight 777-8Fs for 2032–2034, as it retires its MD-11s by 2032. The report does not say whether these are firm orders.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/fracht/fedex-express-bestellt-als-erste-airline-aus-den-usa-die-boeing-777-8-f/xw2zg2h" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Safety. aeroTELEGRAPH</span>
+        <h3>Another Qantas 787-9 turns back after hours in the air</h3>
+        <p>QF27 Sydney–Santiago returned on 1 December after about 6.5 hours. It was the third such 787 return in under two weeks, and the same aircraft turned back on 20 November. Qantas cites only „technical problems“.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/sicherheit/boeing-787-schon-wieder-absolviert-ein-dreamliner-von-qantas-einen-stundenlangen-flug/xwj78bd" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Labour. aeroTELEGRAPH</span>
+        <h3>Swiss ground-staff pay talks fail</h3>
+        <p>SEV-GATA says the offer is too low. Swiss will still raise its total wage bill by 1.3%, above the 0.5% minimum in the GAV.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/lohnverhandlungen-fuer-bodenpersonal-von-swiss-gescheitert-airline-will-lohnsumme-um/ztz7rkt" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Manufacturers. aeroTELEGRAPH</span>
+        <h3>Britten-Norman is insolvent for the fifth time</h3>
+        <p>The Islander maker went insolvent three weeks after delivering its first UK-built aircraft.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/flugzeuge/drei-wochen-nach-der-ersten-auslieferung-ist-britten-norman-pleite-zum-fuenften-mal/5sktk4c" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Popular GitHub repos</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="30" y="4" width="44" height="13" rx="2"/><rect x="30" y="20" width="44" height="13" rx="2"/><rect x="30" y="36" width="44" height="13" rx="2"/><path d="M36 10.5h4M36 26.5h4M36 42.5h4M58 10.5h10M58 26.5h10M58 42.5h10M4 26h22M78 26h22"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Recompilation. GitHub</span>
+        <h3>ItsNotRexed/Leonida: running the Xbox version of GTA VI natively on Windows</h3>
+        <p>It loads the game's x86-64 code, reimplements the console system software and translates shaders to SPIR-V for Vulkan. It topped Trendshift's weekly chart for 23–29 November and has 18.7k stars on GitHub. The README says it does not boot the game yet, that users need their own copy, and that it ships no game files or keys. GPLv3. The language was not shown on the page.</p>
+        <div class="links"><a href="https://github.com/ItsNotRexed/Leonida" target="_blank" rel="noopener">View on GitHub</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Security. GitHub</span>
+        <h3>elementalsouls/Claude-BugHunter</h3>
+        <p>A Claude Code skill bundle with 85 skills for bug-bounty and authorised red-team work, built from disclosed HackerOne reports. It leads today's GitHub Trending with 1,590 stars today and 32.4k in total. Python.</p>
+        <div class="links"><a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">View on GitHub</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Dev tools. GitHub</span>
+        <h3>pingdotgg/t3code</h3>
+        <p>An MIT-licensed control plane that runs Claude Code, Codex and Cursor on your own machine and controls them from desktop, web or phone, with one git worktree per thread. It is in Trendshift's weekly top ten and has 66.2k stars. The language was not shown on the page.</p>
+        <div class="links"><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">View on GitHub</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, Der Spiegel, BBC, AP, RTVE and the Guardian were blocked for Claude's web tools this morning, and Reuters, Zeit, Süddeutsche, El País and La Vanguardia were not reached. World news therefore relies on Al Jazeera, German news on ZDFheute and Spanish news on elDiario.es. The Eurailpress, Rolling Stock World and airliners.de front pages only returned outdated content, and Deutsche Bahn's press page had nothing newer than 25 November. Railcolor News is paywalled, so only its teaser was used. GitHub's weekly trending page returned an outdated list, so weekly trends come from Trendshift (23–29 November) and today's GitHub Trending page, with star counts taken from the repository pages. A reported Houthi missile-debris incident in Riyadh was left out because the linked live blog did not mention it.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked" target="_blank" rel="noopener">Al Jazeera: Iran war live, 3 December</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/2/trump-administration-clears-syria-to-receive-military-assistance" target="_blank" rel="noopener">Al Jazeera: Syria military aid</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/2/us-senate-passes-new-epstein-transparency-bill-sending-it-to-trumps-desk" target="_blank" rel="noopener">Al Jazeera: Epstein transparency bill</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/2/winter-storm-exposes-gazas-fragile-shelters-risks-meningitis-outbreak" target="_blank" rel="noopener">Al Jazeera: Gaza winter storm</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/spritpreisdeckel-bundesregierung-einigung-100.html" target="_blank" rel="noopener">ZDFheute: Spritpreisdeckel</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/kluessendorf-rente-debatte-streit-spd-100.html" target="_blank" rel="noopener">ZDFheute: Klüssendorf on the Rente</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/gesetz-entwurf-wohnungsbau-gebaeudetyp-e-100.html" target="_blank" rel="noopener">ZDFheute: Gebäudetyp E</a></li>
+      <li><a href="https://www.eldiario.es/politica/uco-pide-investigar-pedro-sanchez-supuesta-relacion-trama-leire-diez_1_13711256.html" target="_blank" rel="noopener">elDiario.es: UCO report on Sánchez</a></li>
+      <li><a href="https://www.eldiario.es/politica/jose-felix-tezanos-dimite-presidente-cis_1_13710708.html" target="_blank" rel="noopener">elDiario.es: Tezanos resigns</a></li>
+      <li><a href="https://www.eldiario.es/politica/juez-cita-declarar-nuevo-zapatero-febrero-joyas-negocios-bolivia_1_13710688.html" target="_blank" rel="noopener">elDiario.es: Zapatero summoned</a></li>
+      <li><a href="https://www.eldiario.es/politica/torro-ofrece-presidir-gestora-psoe-francina-armengol-rechaza_1_13709705.html" target="_blank" rel="noopener">elDiario.es: Armengol and the gestora</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/bvg-aoer-meldet-weniger-fahrtausfaelle/" target="_blank" rel="noopener">Zughalt.de: BVG cancellations</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/leistungskuerzungen-in-nuernberg/" target="_blank" rel="noopener">Zughalt.de: VAG Nürnberg cuts</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/kvv-tarif-gilt-kuenftig-auch-in-pforzheim/" target="_blank" rel="noopener">Zughalt.de: KVV fares in Pforzheim</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/buendnis-will-oberbergische-bahn-staerken/" target="_blank" rel="noopener">Zughalt.de: Oberbergische Bahn</a></li>
+      <li><a href="https://railcolornews.com/2026/12/02/stadler-euro-9000-enters-commercial-service-in-italy-with-ars-altmann/" target="_blank" rel="noopener">Railcolor News: Euro 9000 in Italy</a></li>
+      <li><a href="https://www.aerotelegraph.com/fracht/fedex-express-bestellt-als-erste-airline-aus-den-usa-die-boeing-777-8-f/xw2zg2h" target="_blank" rel="noopener">aeroTELEGRAPH: FedEx 777-8F</a></li>
+      <li><a href="https://www.aerotelegraph.com/sicherheit/boeing-787-schon-wieder-absolviert-ein-dreamliner-von-qantas-einen-stundenlangen-flug/xwj78bd" target="_blank" rel="noopener">aeroTELEGRAPH: Qantas 787 returns</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/lohnverhandlungen-fuer-bodenpersonal-von-swiss-gescheitert-airline-will-lohnsumme-um/ztz7rkt" target="_blank" rel="noopener">aeroTELEGRAPH: Swiss ground-staff talks</a></li>
+      <li><a href="https://www.aerotelegraph.com/flugzeuge/drei-wochen-nach-der-ersten-auslieferung-ist-britten-norman-pleite-zum-fuenften-mal/5sktk4c" target="_blank" rel="noopener">aeroTELEGRAPH: Britten-Norman insolvency</a></li>
+      <li><a href="https://trendshift.io/weekly/2026/48" target="_blank" rel="noopener">Trendshift: Weekly trends, week 48</a></li>
+      <li><a href="https://github.com/trending" target="_blank" rel="noopener">GitHub Trending</a></li>
+      <li><a href="https://github.com/ItsNotRexed/Leonida" target="_blank" rel="noopener">GitHub: ItsNotRexed/Leonida</a></li>
+      <li><a href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener">GitHub: elementalsouls/Claude-BugHunter</a></li>
+      <li><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">GitHub: pingdotgg/t3code</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
