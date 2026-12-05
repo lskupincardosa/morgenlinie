@@ -1,0 +1,292 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Saturday 5 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Iran war. Al Jazeera live</span>
+        <h3>IRGC says three more tankers hit mines in the Strait of Hormuz</h3>
+        <p>The IRGC Navy says three tankers exploded and caught fire after striking naval mines since Thursday night, and two others turned back towards the Gulf. The claim is Iran's alone, with no ship names, flags or casualty figures, and is not independently confirmed. At an ECO summit in Tehran, President Pezeshkian said Iran „insists on a peaceful resolution to end the war“ while defending its right to self-defence. The situation is developing.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/liveblog/2026/12/4/iran-war-live-tehran-claims-more-tankers-hitting-sea-mines-in-hormuz" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Russia. Al Jazeera</span>
+        <h3>Five staff killed in an incident at Russia's Sarov nuclear research centre</h3>
+        <p>The Rosatom institute VNIIEF says the site's work is non-nuclear and the incident poses no threat, and emergency services report normal radiation levels. ZDFheute calls it a fire; the cause has not been explained.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/4/five-staff-killed-in-incident-at-russian-nuclear-research-centre" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Indonesia. Al Jazeera</span>
+        <h3>At least 62 dead in Papua unrest, police say</h3>
+        <p>Riots spread after police broke up a student rally marking Papua's 1961 independence declaration. More than 11,000 people have been evacuated. The police breakdown adds up to 69, not 62, and the military's account of a separate raid is disputed by separatists.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/4/indonesian-police-report-at-least-62-people-killed-in-papua-unrest" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Saxony-Anhalt. ZDFheute</span>
+        <h3>SPD fields Petra Grimm-Benne against the AfD's Siegmund in Magdeburg</h3>
+        <p>The outgoing social minister was due to be presented on Friday, with the Greens likely to back her, ahead of Tuesday's minister-president vote. The AfD holds 39 of 83 seats, three short of an absolute majority. The Linke is also running Eva von Angern, the BSW will abstain, and the CDU, which was not involved in the SPD's move, has given no official position. From the third ballot a simple majority is enough.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-siegmund-ministerpraesidenten-wahl-gegenkandidatin-grimm-benne-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Housing. ZDFheute</span>
+        <h3>Coalition gives housing nationwide priority, including over nature protection</h3>
+        <p>Union and SPD extended the Baugesetzbuch change from tight markets to the whole country and the „Bauturbo“ to 2033. SPD's Philipp Rottwilm: „Das heißt nicht, dass wir den Naturschutz schreddern.“ A Bundestag vote is expected next week.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/baurecht-wohnungsbau-beschleunigung-koalition-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Defence. t-online</span>
+        <h3>Pistorius addresses Putin in Russian over the Kyiv embassy drone</h3>
+        <p>Speaking alongside Estonia's defence minister, he repeated in German: „Das war gefährlich, das ist provozierend und das ist nicht akzeptabel.“ The drone came down about 30 metres from the German embassy.</p>
+        <div class="links"><a href="https://www.t-online.de/nachrichten/deutschland/aussenpolitik/id_101559850/ukraine-krieg-boris-pistorius-warnt-wladimir-putin-auf-russisch.html" target="_blank" rel="noopener">Read at t-online</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Courts. elDiario.es</span>
+        <h3>Supreme Court throws out Vox's bid to charge Sánchez and Bolaños</h3>
+        <p>In a short providencia, the Sala de lo Penal called the complaint „una transcripción parcial de un informe policial dirigido a otro órgano judicial“ and pointed Vox to the existing Leire Díez case at the Audiencia Nacional, where it is already a popular accuser. Vox had also asked for a UCO search of Moncloa.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/supremo-rechaza-plano-peticion-vox-imputar-sanchez-bolanos-informe-uco_1_13717204.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Podemos. elDiario.es</span>
+        <h3>Belarra will step down as Podemos leader</h3>
+        <p>An extraordinary congress in March will pick a successor, after Podemos took 0.3% where it ran alone on 29 November. Irene Montero is leaving institutional politics.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/convoca-congreso-extraordinario-marzo-sustituir-belarra-lider_1_13717107.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">PSOE. elDiario.es</span>
+        <h3>22-member PSOE gestora goes to today's Comité Federal</h3>
+        <p>Armengol would chair and Torró coordinate; María Jesús Montero is not on the list. A legal report was requested on whether the Executive may propose it.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/torro-eleva-propuesta-gestora-psoe-22-personas-pactada-territorios_1_13716375.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Prosecutors. elDiario.es</span>
+        <h3>Madrid prosecutors examine PP, Inda and Okdiario over Koldo García's defence fees</h3>
+        <p>Following a PSOE complaint, they opened a preliminary inquiry into a €242,000 payment from Okdiario's publisher to the firm of García's lawyer. Okdiario says, per the PSOE, it paid for a book and docuseries. No decision on charges yet, and the PP, Inda and Durán's responses were not reported.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/fiscalia-abre-investigacion-pp-inda-okdiario-pagos-defensa-koldo-garcia_1_13716941.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Bonn. Zughalt.de</span>
+        <h3>SWB aims to end the Bad Honnef rail replacement by year-end</h3>
+        <p>Only 42 Stadtbahn cars (28 B-cars, 14 K5000) are available against 54 needed, and 60 have been out of service since July. Twelve should return by the end of December. Managing director Anja Wenmakers: „Die erforderlichen technischen Gutachten, Nachweise und Freigaben sind komplex.“ No date is set for full normal service.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/bonn-swb-wollen-ersatzverkehr-beenden/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Fares. Bahnblogstelle</span>
+        <h3>VBN drops several annual subscriptions from 2027</h3>
+        <p>The NachtTicket, network FahrradTicket, JugendFreizeitTicket and 1st-class surcharge end as annual subscriptions on 31 December; most remain as monthly tickets.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/267818/vbn-streicht-zum-jahreswechsel-mehrere-ticketangebote/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>NS sells 168 ICRmh coaches to Poland's SKPL</h3>
+        <p>The first of seven transfers left Arnhem via Emmerich on 2 December. Price and SKPL's plans were not disclosed.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/04/dutch-railways-ns-sell-168-passenger-coaches-to-skpl-from-poland/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Channel Tunnel. Railcolor News</span>
+        <h3>Eurostar and Trenitalia lose appeals against Virgin's HS1 access</h3>
+        <p>The ORR rejected all complaints. Virgin may run up to 20 daily returns from October 2030, but needs certified 300 km/h trains, and its 12 Alstom Avelia Stream sets are not yet firmly ordered; 2031–2032 is seen as more realistic.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/04/eurostar-and-trenitalia-lose-appeals-against-virgin-trains-channel-tunnel-plans/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>SpiceJet grounds its fleet after running out of money</h3>
+        <p>No scheduled SpiceJet flight has left since Thursday. The Indian low-cost carrier can no longer pay for fuel, airport fees or salaries, and only about six aircraft were still active. The DGCA had already cut its schedule from 66 to 20 daily flights. A capital raise of up to 55 billion rupees is approved, but no investor is in sight, and the airline has not commented.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/spicejet-streicht-alle-fluege-weil-der-indischen-airline-das-geld-fuer-kerosin-und/rn9w6fj" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Restructuring. aeroTELEGRAPH</span>
+        <h3>Air Baltic bondholders back restructuring financing</h3>
+        <p>Over 75% of represented 2029 bond capital agreed to rank up to €350 million of Chapter 11 financing ahead of them. The New York court hears it on 9 December.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/aufatmen-in-riga-air-baltic-erhaelt-zustimmung-der-anleiheglaeubiger-fuer/jqf422j" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Privatisation. aeroTELEGRAPH</span>
+        <h3>TAP unions set conditions for Lufthansa</h3>
+        <p>They are open to integration but want binding commitments on fleet, network, brand, the Lisbon hub and jobs. Lufthansa has made a non-binding offer for full control.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/lufthansa-soll-tap-gross-machen-aber-zu-klaren-bedingungen/3h932df" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Fleet. aeroTELEGRAPH</span>
+        <h3>Air Europa flies a 787 for Austrian to Washington</h3>
+        <p>From 7 December Air Europa briefly covers Vienna–Washington for Austrian Airlines, which is short of Dreamliners, while Austrian's last Boeing 767 fills the gap.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/flugzeuge/air-europa-fliegt-mit-boeing-787-fuer-austrian-airlines-nach-washington/0bxnhwk" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau and BBC News were blocked for Claude's web tools this morning, Rolling Stock World could not be reached, and Reuters, AP, Spiegel, Zeit, Süddeutsche, RTVE, El País and La Vanguardia were not reached. World news therefore relies on Al Jazeera, German news on ZDFheute and t-online, and Spanish news on elDiario.es. Eurailpress only returned outdated content. The Iranian tanker claim is not independently confirmed, and the Papua casualty figures do not add up in the source. The Grimm-Benne report dates from Thursday evening; the outcome of Friday's SPD presentation was not checked. No weekend topic of the day.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/4/iran-war-live-tehran-claims-more-tankers-hitting-sea-mines-in-hormuz" target="_blank" rel="noopener">Al Jazeera: Iran war live, 4 December</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/4/five-staff-killed-in-incident-at-russian-nuclear-research-centre" target="_blank" rel="noopener">Al Jazeera: Sarov nuclear centre</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/4/indonesian-police-report-at-least-62-people-killed-in-papua-unrest" target="_blank" rel="noopener">Al Jazeera: Papua unrest</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-siegmund-ministerpraesidenten-wahl-gegenkandidatin-grimm-benne-100.html" target="_blank" rel="noopener">ZDFheute: Grimm-Benne candidacy</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/baurecht-wohnungsbau-beschleunigung-koalition-100.html" target="_blank" rel="noopener">ZDFheute: Housing priority</a></li>
+      <li><a href="https://www.t-online.de/nachrichten/deutschland/aussenpolitik/id_101559850/ukraine-krieg-boris-pistorius-warnt-wladimir-putin-auf-russisch.html" target="_blank" rel="noopener">t-online: Pistorius in Russian</a></li>
+      <li><a href="https://www.eldiario.es/politica/supremo-rechaza-plano-peticion-vox-imputar-sanchez-bolanos-informe-uco_1_13717204.html" target="_blank" rel="noopener">elDiario.es: Supremo rejects Vox</a></li>
+      <li><a href="https://www.eldiario.es/politica/convoca-congreso-extraordinario-marzo-sustituir-belarra-lider_1_13717107.html" target="_blank" rel="noopener">elDiario.es: Belarra steps down</a></li>
+      <li><a href="https://www.eldiario.es/politica/torro-eleva-propuesta-gestora-psoe-22-personas-pactada-territorios_1_13716375.html" target="_blank" rel="noopener">elDiario.es: PSOE gestora</a></li>
+      <li><a href="https://www.eldiario.es/politica/fiscalia-abre-investigacion-pp-inda-okdiario-pagos-defensa-koldo-garcia_1_13716941.html" target="_blank" rel="noopener">elDiario.es: Inquiry into Koldo fees</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/bonn-swb-wollen-ersatzverkehr-beenden/" target="_blank" rel="noopener">Zughalt.de: Bonn SWB</a></li>
+      <li><a href="https://bahnblogstelle.com/267818/vbn-streicht-zum-jahreswechsel-mehrere-ticketangebote/" target="_blank" rel="noopener">Bahnblogstelle: VBN tickets</a></li>
+      <li><a href="https://railcolornews.com/2026/12/04/dutch-railways-ns-sell-168-passenger-coaches-to-skpl-from-poland/" target="_blank" rel="noopener">Railcolor News: NS coaches to SKPL</a></li>
+      <li><a href="https://railcolornews.com/2026/12/04/eurostar-and-trenitalia-lose-appeals-against-virgin-trains-channel-tunnel-plans/" target="_blank" rel="noopener">Railcolor News: Virgin HS1 appeals</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/spicejet-streicht-alle-fluege-weil-der-indischen-airline-das-geld-fuer-kerosin-und/rn9w6fj" target="_blank" rel="noopener">aeroTELEGRAPH: SpiceJet grounded</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/aufatmen-in-riga-air-baltic-erhaelt-zustimmung-der-anleiheglaeubiger-fuer/jqf422j" target="_blank" rel="noopener">aeroTELEGRAPH: Air Baltic</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/lufthansa-soll-tap-gross-machen-aber-zu-klaren-bedingungen/3h932df" target="_blank" rel="noopener">aeroTELEGRAPH: TAP unions</a></li>
+      <li><a href="https://www.aerotelegraph.com/flugzeuge/air-europa-fliegt-mit-boeing-787-fuer-austrian-airlines-nach-washington/0bxnhwk" target="_blank" rel="noopener">aeroTELEGRAPH: Air Europa for Austrian</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
