@@ -1,0 +1,312 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Monday 7 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Homelab</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Iran war. Euronews</span>
+        <h3>CENTCOM: F-16 lost near Hormuz was likely hit by another US jet</h3>
+        <p>US Central Command now says Friday's downing was likely caused by „incorrect targeting“ from another US aircraft amid IRGC drone and missile threats; the pilot was rescued and an investigation continues. Pentagon spokesman Sean Parnell said the military should „retire the term ‚friendly fire‘“. CENTCOM also said a US aircraft disabled the Angola-flagged tanker M/T Fogas in the Gulf of Oman on Sunday as it tried to breach the blockade of Iranian ports. Developing story.</p>
+        <div class="links"><a href="https://www.euronews.com/2026/12/07/fighter-jet-downed-near-hormuz-was-incorrectly-targeted-by-own-side-us-military-says" target="_blank" rel="noopener">Read at Euronews</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Israel. Euronews</span>
+        <h3>Eisenkot says he has formed a minority government</h3>
+        <p>Hours before his deadline, Gadi Eisenkot told President Herzog he can form an „emergency government“ that would rely on Arab-led parties (19 seats) abstaining or backing it from outside. He has a week to win Knesset approval. Likud accused him of choosing partners „who support terrorism“.</p>
+        <div class="links"><a href="https://www.euronews.com/2026/12/06/israeli-opposition-leader-gadi-eisenkot-says-he-has-formed-a-minority-government" target="_blank" rel="noopener">Read at Euronews</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Gulf. Al Jazeera</span>
+        <h3>Houthi drone hits Riyadh's Faisaliah Tower</h3>
+        <p>A Reuters reporter saw the drone strike the landmark tower on Sunday. The Saudi-led coalition reports no injuries and civil defence „minor damage“. The Houthis called it a response to Saudi strikes on Sanaa; the GCC condemned it as terrorism.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Gaza. Euronews</span>
+        <h3>Israel says it killed Qassam Brigades chief Nafez Sabih</h3>
+        <p>The IDF says the overnight strike in Gaza City targeted efforts to „obstruct disarmament, in violation of the ceasefire agreement“. Sources close to Hamas confirmed his death to AFP; there was no official Hamas statement.</p>
+        <div class="links"><a href="https://www.euronews.com/2026/12/06/israel-says-its-forces-targeted-head-of-hamas-military-wing-in-gaza" target="_blank" rel="noopener">Read at Euronews</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">The Gambia. Al Jazeera</span>
+        <h3>Barrow re-elected for a third term</h3>
+        <p>The electoral commission gives Adama Barrow about 39% against about 34% for Ousainou Darboe (UDP). The report carries no reaction from the challengers.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/6/the-gambias-incumbent-barrow-re-elected-for-third-presidential-term" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Sachsen-Anhalt. ZDFheute</span>
+        <h3>CDU reportedly fields Tamara Zieschang for Tuesday's premier vote</h3>
+        <p>According to Mitteldeutsche Zeitung and dpa, the acting interior minister will run against the AfD's Ulrich Siegmund on 8 December; new CDU state chair Sepp Müller did not confirm it. Siegmund needs 42 of 83 votes in the first two rounds, and the AfD holds 39. SPD and Greens back Petra Grimm-Benne, Die Linke Eva von Angern, and the BSW's five MPs will abstain. Greens leader Banaszak said his party would back a CDU candidate only one „auf den wir uns alle einigen können“.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-cdu-zieschang-wahl-ministerpraesidentin-100.html" target="_blank" rel="noopener">Zieschang candidacy</a><a href="https://www.zdfheute.de/politik/deutschland/gruene-banaszak-interview-sachsen-anhalt-100.html" target="_blank" rel="noopener">Banaszak interview</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Bundestag week. ZDFheute</span>
+        <h3>Building-code reform up for a vote; energy package stalled</h3>
+        <p>The Bundestag is due to vote this week on a Baugesetzbuch reform giving housing priority over other public interests, including nature protection (Luczak, CDU: „Künftig entscheidet nicht mehr die Kreuzkröte“). The EEG and grid package will not pass this week after the Union faction found no majority for the compromise; the BEE warns of a subsidy gap from January. Both reports date from 3–4 December.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/baurecht-wohnungsbau-beschleunigung-koalition-100.html" target="_blank" rel="noopener">Building code</a><a href="https://www.zdfheute.de/politik/deutschland/energiepaket-reiche-koalition-einigung-eeg-netzpaket-100.html" target="_blank" rel="noopener">Energy package</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">PP and Vox. elDiario.es</span>
+        <h3>Feijóo hopes to close a government programme with Vox before Christmas Eve</h3>
+        <p>Asked whether a deal would come before the new Cortes meet on 23 December, Feijóo said „Espero que sí“. He said talks so far cover only the programme, not posts, confirmed a secret meeting with Abascal, and said on Vox's „remigración“ demand: „No hemos concretado“. Sources cited by elDiario.es expect the investiture in mid or late January.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/feijoo-confia-cerrar-acuerdo-programatico-gobierno-vox-nochebuena-espero-si_1_13720118.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Constitution Day. elDiario.es</span>
+        <h3>Sánchez greets Feijóo and promises an „ejemplar“ handover; Armengol bids farewell</h3>
+        <p>At the Congress ceremony, Sánchez told Feijóo „Nos vemos uno de estos días, si te parece“ and said the next government „va a encontrar un país mucho mejor“. Outgoing Congress president Francina Armengol called the result a „cambio de ciclo“ and warned democracy cannot rest on „el rechazo y la exclusión“.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/sanchez-defiende-orgullo-legado-feijoo-encontrar-pais-mejor_1_13720025.html" target="_blank" rel="noopener">Sánchez and Feijóo</a><a href="https://www.eldiario.es/politica/armengol-despide-presidenta-congreso-no-hay-democracia-sostenga-rechazo-exclusion_1_13720005.html" target="_blank" rel="noopener">Armengol farewell</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Ticketing. Bahnblogstelle</span>
+        <h3>INIT outage: what Deutschlandticket holders can do when the app shows no ticket</h3>
+        <p>Since late November, HandyTicket Deutschland and other apps on INIT Cloud Solutions' platform have failed to show tickets after INIT detected „irregularities“ on 25 November. INIT says there is no current evidence of leaked data, but its review continues; operators have a workaround for December. Passengers are advised to keep screenshots and payment proof and to object to surcharges within seven days.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/267832/wenn-das-deutschlandticket-nicht-angezeigt-wird-diese-rechte-haben-fahrgaeste/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Bahnblogstelle</span>
+        <h3>Alstom wins £1.7bn Southeastern order</h3>
+        <p>149 Adessia Stream EMUs (581 cars), financed by Angel Trains and built in Derby, will replace Southeastern's fleet. Testing starts from 2030.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/267853/alstom-erhaelt-milliardenschweren-grossauftrag-fuer-neue-metro-zuege/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Locomotives. Railcolor News</span>
+        <h3>First Vectron Dual Mode locos for Akiem in service</h3>
+        <p>Railcolor has documented three units so far, tagged for Germany. Fleet details are behind a paywall and were not read.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/06/first-vectron-dual-mode-locomotives-delivered-to-akiem/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Press release. Deutsche Bahn</span>
+        <h3>Trains run through the new Rastatt tunnel from 13 December</h3>
+        <p>DB says trains will pass the tunnel at up to 250 km/h from the timetable change. This is DB's own statement from 4 December, included because the opening falls this week.</p>
+        <div class="links"><a href="https://www.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/Mit-250-km-h-unter-der-Erde-Ab-dem-13-Dezember-rollen-Zuege-durch-den-neuen-Tunnel-Rastatt-14108448" target="_blank" rel="noopener">DB press release</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Labour. Simple Flying</span>
+        <h3>Porter pilots vote 93% for a strike mandate</h3>
+        <p>With 88.4% turnout, Porter's roughly 900 ALPA pilots could legally strike from 14 December, after 72 hours' notice. Issues are pay, conditions and scheduling. Porter says flights run normally and a mandate „doesn't mean“ a strike will happen.</p>
+        <div class="links"><a href="https://simpleflying.com/porter-airlines-pilots-vote-strike-christmas-flights/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Safety. Simple Flying</span>
+        <h3>FAA orders A220 throttle quadrant replacements</h3>
+        <p>AD 2026-24-08 follows a jammed thrust lever traced to a manufacturing defect. It covers a subset of 220+ US A220s and takes effect on 21 December.</p>
+        <div class="links"><a href="https://simpleflying.com/mid-flight-throttle-jam-faa-second-airbus-a220-safety-order/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>American plans its biggest-ever spring break schedule</h3>
+        <p>More than 15,000 round trips at DFW from 13 to 21 March 2027, more than 11,000 at Charlotte, mostly to leisure destinations.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/american-airlines-plant-rekordangebot-fuer-die-fruehlingsferien-2027/0skfmr1" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Homelabbing</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 5h44v13H30zM30 20h44v13H30zM30 35h44v13H30z"/><path d="M36 11.5h4M36 26.5h4M36 41.5h4M60 11.5h8M60 26.5h8M60 41.5h8M4 26.5h22M78 26.5h22"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Hardware. ServeTheHome</span>
+        <h3>GMKtec EVO-X5 Pro: 192 GB mini PC with dual 10GbE</h3>
+        <p>The box pairs AMD's Ryzen AI Max+ PRO 495 (16 cores, Radeon 8065S) with 192 GB soldered LPDDR5X, two Realtek 10GbE ports (one shared with DASH management), two USB4v2 80 Gbps ports and a 330 W external supply. The excerpt read did not include power measurements, pricing or a verdict. Published 30 November.</p>
+        <div class="links"><a href="https://www.servethehome.com/gmktec-evo-x5-pro-review-192gb-amd-gorgon-halo-arrives-with-10gbe/" target="_blank" rel="noopener">Read at ServeTheHome</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Networking. Phoronix</span>
+        <h3>Linux 7.5 queues in-kernel QUIC</h3>
+        <p>The QUIC core landed in net-next for the late-December merge window. Kernel QUIC lets SMB and NFS use it, and Samba and cURL work is under way.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/Linux-7.5-Networking-QUIC" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">GPUs. ServeTheHome</span>
+        <h3>Intel launches Arc Pro B65 Super</h3>
+        <p>32 GB GDDR6 with ECC and a 2.75 GHz clock, but TDP rises to 260 W from the B65's 200 W. No official MSRP; partner cards only.</p>
+        <div class="links"><a href="https://www.servethehome.com/intel-arc-pro-b65-super/" target="_blank" rel="noopener">Read at ServeTheHome</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> Reuters, AP, BBC News, tagesschau, El País and Deutschlandfunk were blocked for my tools this morning, and Eurailpress, Urban Transport Magazine, Rolling Stock World and airliners.de showed nothing current. World news therefore relies on Euronews and Al Jazeera, German news on ZDFheute, and Spanish news on elDiario.es. Most pages are stored copies from Sunday evening, so overnight developments may be missing. The Zieschang candidacy is reported, not confirmed by the CDU. German news from the past 24 hours was thin, so the Bundestag item uses reports from 3–4 December. Homelab items use a 7-day window.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.euronews.com/2026/12/07/fighter-jet-downed-near-hormuz-was-incorrectly-targeted-by-own-side-us-military-says" target="_blank" rel="noopener">Euronews: F-16 incorrect targeting</a></li>
+      <li><a href="https://www.euronews.com/2026/12/06/israeli-opposition-leader-gadi-eisenkot-says-he-has-formed-a-minority-government" target="_blank" rel="noopener">Euronews: Eisenkot minority government</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/6/houthi-drone-strikes-iconic-riyadh-tower" target="_blank" rel="noopener">Al Jazeera: Riyadh tower strike</a></li>
+      <li><a href="https://www.euronews.com/2026/12/06/israel-says-its-forces-targeted-head-of-hamas-military-wing-in-gaza" target="_blank" rel="noopener">Euronews: Nafez Sabih</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/6/the-gambias-incumbent-barrow-re-elected-for-third-presidential-term" target="_blank" rel="noopener">Al Jazeera: Gambia result</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-cdu-zieschang-wahl-ministerpraesidentin-100.html" target="_blank" rel="noopener">ZDFheute: Zieschang</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/gruene-banaszak-interview-sachsen-anhalt-100.html" target="_blank" rel="noopener">ZDFheute: Banaszak interview</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/baurecht-wohnungsbau-beschleunigung-koalition-100.html" target="_blank" rel="noopener">ZDFheute: Building code</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/energiepaket-reiche-koalition-einigung-eeg-netzpaket-100.html" target="_blank" rel="noopener">ZDFheute: Energy package</a></li>
+      <li><a href="https://www.eldiario.es/politica/feijoo-confia-cerrar-acuerdo-programatico-gobierno-vox-nochebuena-espero-si_1_13720118.html" target="_blank" rel="noopener">elDiario.es: Feijóo and Vox</a></li>
+      <li><a href="https://www.eldiario.es/politica/sanchez-defiende-orgullo-legado-feijoo-encontrar-pais-mejor_1_13720025.html" target="_blank" rel="noopener">elDiario.es: Sánchez and Feijóo</a></li>
+      <li><a href="https://www.eldiario.es/politica/armengol-despide-presidenta-congreso-no-hay-democracia-sostenga-rechazo-exclusion_1_13720005.html" target="_blank" rel="noopener">elDiario.es: Armengol</a></li>
+      <li><a href="https://bahnblogstelle.com/267832/wenn-das-deutschlandticket-nicht-angezeigt-wird-diese-rechte-haben-fahrgaeste/" target="_blank" rel="noopener">Bahnblogstelle: INIT outage</a></li>
+      <li><a href="https://bahnblogstelle.com/267853/alstom-erhaelt-milliardenschweren-grossauftrag-fuer-neue-metro-zuege/" target="_blank" rel="noopener">Bahnblogstelle: Alstom Southeastern</a></li>
+      <li><a href="https://railcolornews.com/2026/12/06/first-vectron-dual-mode-locomotives-delivered-to-akiem/" target="_blank" rel="noopener">Railcolor News: Akiem Vectron DM</a></li>
+      <li><a href="https://www.deutschebahn.com/de/presse/pressestart_zentrales_uebersicht/Mit-250-km-h-unter-der-Erde-Ab-dem-13-Dezember-rollen-Zuege-durch-den-neuen-Tunnel-Rastatt-14108448" target="_blank" rel="noopener">DB press release: Tunnel Rastatt</a></li>
+      <li><a href="https://simpleflying.com/porter-airlines-pilots-vote-strike-christmas-flights/" target="_blank" rel="noopener">Simple Flying: Porter pilots</a></li>
+      <li><a href="https://simpleflying.com/mid-flight-throttle-jam-faa-second-airbus-a220-safety-order/" target="_blank" rel="noopener">Simple Flying: A220 AD</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/american-airlines-plant-rekordangebot-fuer-die-fruehlingsferien-2027/0skfmr1" target="_blank" rel="noopener">aeroTELEGRAPH: American spring break</a></li>
+      <li><a href="https://www.servethehome.com/gmktec-evo-x5-pro-review-192gb-amd-gorgon-halo-arrives-with-10gbe/" target="_blank" rel="noopener">ServeTheHome: GMKtec EVO-X5 Pro</a></li>
+      <li><a href="https://www.phoronix.com/news/Linux-7.5-Networking-QUIC" target="_blank" rel="noopener">Phoronix: Linux 7.5 QUIC</a></li>
+      <li><a href="https://www.servethehome.com/intel-arc-pro-b65-super/" target="_blank" rel="noopener">ServeTheHome: Arc Pro B65 Super</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>

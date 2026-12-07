@@ -1,7 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T05:40:37Z",
+  "updatedAt": "2026-12-07T05:40:30Z",
   "editions": [
+    {
+      "date": "2026-12-07",
+      "path": "editions/2026-12-07.html",
+      "topic": "Homelabbing",
+      "sha256": "6155628df4acfe0bc8fde8b95fddccb933be5d4ee2af6f46289085903d5576bd",
+      "bytes": 28942
+    },
     {
       "date": "2026-12-06",
       "path": "editions/2026-12-06.html",
