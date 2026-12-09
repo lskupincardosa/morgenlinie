@@ -1,0 +1,313 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Wednesday 9 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Open source</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Saudi Arabia. CBS News</span>
+        <h3>Houthi strike damages Riyadh's Kingdom Tower, 13 injured</h3>
+        <p>A projectile hit the lower part of the 99-storey tower at about 1:20 a.m. local time; Saudi Civil Defense said seven Saudis and six foreign nationals were hurt. The Houthis claimed the attack and say they warned people to leave, which has not been independently confirmed. The coalition's accounts differ on whether the missiles it intercepted were cruise or ballistic missiles. It is the second strike on a Riyadh landmark in three days, amid near-daily fire since the truce broke down in July.</p>
+        <div class="links"><a href="https://www.cbsnews.com/news/kingdom-tower-riyadh-houthi-strike/" target="_blank" rel="noopener">Read at CBS News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Afghanistan–Pakistan. Reuters via RTHK</span>
+        <h3>Afghanistan says it struck Pakistani intelligence site</h3>
+        <p>Kabul's defence ministry says it hit an ISI-linked facility in Nushki, Balochistan, overnight, claiming 24 personnel killed or wounded, in retaliation for Pakistani strikes on Monday night. Reuters could not confirm the details; Pakistan had not commented. Pakistan says its strikes killed more than three dozen militants linked to the Reko Diq attack; an Afghan official told Al Jazeera three soldiers died. Both sides' figures are unverified.</p>
+        <div class="links"><a href="https://news.rthk.hk/rthk/en/component/k2/1880824-20261209.htm" target="_blank" rel="noopener">RTHK (Reuters)</a><a href="https://www.aljazeera.com/news/2026/12/8/pakistani-air-strike-kills-three-afghan-soldiers-in-nimroz-official-says" target="_blank" rel="noopener">Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">United Kingdom. Al Jazeera</span>
+        <h3>UK to enforce under-16 social media ban from 26 May 2027</h3>
+        <p>Platforms with autoplay, infinite scroll or recommendation feeds, expected to include YouTube, TikTok, Instagram and X, must verify ages; messaging, games and services such as Spotify are exempt. Ofcom will enforce it, with fines of up to £18m or 10% of worldwide revenue.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/8/uk-to-enforce-under-16-social-media-ban-from-may-2027" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Sachsen-Anhalt. ZDFheute</span>
+        <h3>AfD's Ulrich Siegmund elected Ministerpräsident of Sachsen-Anhalt</h3>
+        <p>The Landtag elected Siegmund in the second round with 44 votes, five more than the AfD has seats, making him the first AfD head of a state government. It is disputed where the extra votes came from: Merz points to the BSW, Söder says he „kann nicht ausschließen“ that CDU MPs were among them, and the BSW says it was „offenkundig“ the CDU. Merz called it a „tiefe Zäsur“; Pistorius (SPD) backed an AfD ban procedure. About 2,000 people protested outside; Siegmund says his first steps are leaving the media state treaties and setting up a Corona inquiry.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/siegmund-wahl-sachsen-anhalt-landtag-100.html" target="_blank" rel="noopener">The vote</a><a href="https://www.zdfheute.de/politik/deutschland/lanz-soeder-sachsen-anhalt-siegmund-afd-cdu-stimmen-100.html" target="_blank" rel="noopener">Extra votes</a><a href="https://www.zdfheute.de/politik/deutschland/afd-sachsen-anhalt-siegmund-reaktionen-berlin-100.html" target="_blank" rel="noopener">Reactions</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">CDU. ZDFheute</span>
+        <h3>Merz wants Mike Mohring expelled from the CDU</h3>
+        <p>The former Thuringian CDU leader is to become a state secretary in Siegmund's finance ministry; ex-Berlin CDU senator Peter Kurth becomes finance minister. Merz said the CDU executive would decide on expelling Mohring, who says he wants to stay in the party.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/mike-mohring-cdu-posten-afg-regierung-sachsen-anhalt-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Pensions. ZDFheute</span>
+        <h3>Coalition postpones pension reform to 2027</h3>
+        <p>Against Merz's wish for a pre-Christmas decision, the cabinet vote has moved into next year, according to government circles. The dispute centres on the Kapitalrente, still due to start on 1 January 2028, and changes to the „Rente mit 63“.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/rente-reform-verschoben-schwarz-rote-koalition-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">PP–Vox talks. elDiario.es</span>
+        <h3>Vox attacks on employers are a first snag for a PP deal</h3>
+        <p>Vox's Pepa Millán blamed the construction employers for „la entrada masiva de mano de obra barata“; CEOE head Antonio Garamendi defended immigration as necessary. The PP's Miguel Tellado says the two parties' migration policies „son muy similares“ and a deal „será muy sencillo“. Pedro Rollán (PP) put Feijóo's investiture „entre el 15 y el 20 de enero“.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/ataques-vox-patronal-contratacion-inmigrantes-primer-escollo-entendimiento-pp_1_13716364.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Melilla. elDiario.es</span>
+        <h3>Mónica García accuses PP of „negacionismo institucional“</h3>
+        <p>The acting health minister told the PP to stop „levantar sospechas“ over the PSOE's win in Melilla, which PP and Vox are challenging. She said she would hand over her ministry „de la manera más leal“ and left a possible pardon for the former attorney general to the Council of Ministers.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/garcia-acusa-pp-negacionismo-institucional-avisa-gobierno-funciones-hara-tenga_1_13722250.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Competition. Bahnblogstelle</span>
+        <h3>Court partly overturns Kartellamt ruling against DB</h3>
+        <p>The OLG Düsseldorf upheld the Bundeskartellamt on DB's advertising and discount bans for mobility platforms, which it called an abuse of market dominance. It overturned the order to pay platforms commissions for ticket sales, saying a minimum level was not properly investigated, and the forecast-data access order, which DB had already met. No further appeal was allowed; a complaint to the BGH is possible within a month.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/267901/gericht-hebt-kartellamtsbeschluss-gegen-bahn-teilweise-auf/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Timetable. Deutsche Bahn (official)</span>
+        <h3>New timetable on Sunday: more ICE Sprinters</h3>
+        <p>From 13 December, three Sprinters a day each way link Hamburg and Munich in 5h20 and Stuttgart and Berlin in 4h45. A daily direct ICE returns between Köln and Munich via Kassel. Source: DB's own offer page.</p>
+        <div class="links"><a href="https://www.bahn.de/info/neue-angebote" target="_blank" rel="noopener">Read at bahn.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">S-Bahn. Bahnblogstelle</span>
+        <h3>Gräfenbergbahn to join Nürnberg S-Bahn</h3>
+        <p>Bavaria's transport minister Christian Bernreiter signed a planning contract with DB to integrate the line, extend it towards Fürth and add up to five stations in northern Nürnberg. Planning starts in spring.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/267909/s-bahn-nuernberg-soll-verlaengert-werden/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Locomotives. Railcolor News</span>
+        <h3>First Vectron Dual Mode locomotives for Akiem in service</h3>
+        <p>The leasing company's first Siemens Vectron Dual Mode units have entered service in Germany. The rest of the article is paywalled and was not read.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/06/first-vectron-dual-mode-locomotives-delivered-to-akiem/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Orders. Simple Flying</span>
+        <h3>flydubai firms up order for about 150 Airbus A321neo</h3>
+        <p>The all-Boeing 737 operator confirmed the order, which includes A321LR and A321XLR variants, formalising its November 2025 Dubai Airshow MoU. Deliveries start in 2031; the headline list value is $24 billion, though airlines usually pay well below list.</p>
+        <div class="links"><a href="https://simpleflying.com/flydubai-confirms-airbus-a321neo-order/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Orders. Simple Flying</span>
+        <h3>Air Europa doubles its A350 order to 40</h3>
+        <p>The Spanish carrier exercised options for 20 more A350-900s, with deliveries from 2028. Simple Flying links the move to poor 787 delivery availability; the Dreamliner stays in the fleet.</p>
+        <div class="links"><a href="https://simpleflying.com/air-europa-exercises-airbus-a350-options/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Cargo. aeroTELEGRAPH</span>
+        <h3>Lufthansa Cargo may buy some of the last 777F</h3>
+        <p>Boeing may build 35 more 777Fs until the end of 2030; with the 777-8F delayed, Lufthansa Cargo is reportedly considering some. The airline only says it is „continuously evaluating“ options. Not a confirmed order.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/fracht/lufthansa-cargo-erwaegt-kauf-der-letzten-boeing-777-f-wegen-lieferverzoegerungen/dwc8w3w" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story" style="grid-column:1 / -1">
+        <span class="kind">Labour. Simple Flying</span>
+        <h3>Porter pilots vote 93% for strike mandate</h3>
+        <p>ALPA's roughly 900 Porter Airlines pilots could legally strike from 14 December after 72 hours' notice. Porter says flights run normally and calls the vote a normal part of bargaining.</p>
+        <div class="links"><a href="https://simpleflying.com/porter-airlines-pilots-vote-strike-christmas-flights/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Open source</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 5h44v13H30zM30 20h44v13H30zM30 35h44v13H30z"/><path d="M36 11.5h4M36 26.5h4M36 41.5h4M60 11.5h8M60 26.5h8M60 41.5h8M4 26.5h22M78 26.5h22"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Patents. Phoronix</span>
+        <h3>Vino DisplayLink driver back online, developer challenges Synaptics</h3>
+        <p>The open-source Rust driver for DisplayLink docks returned with some code redacted after Synaptics claimed patent infringement. According to developer Mike Lothian, Synaptics refuses a licence and demands $25,000, rising weekly; he calls UK patents GB2484736 and GB2485613 invalid and plans to challenge them at the UK IPO if there is no reply by 18 December. Synaptics has not commented publicly.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/Vino-Driver-Redacted-Back" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Release. Mastodon blog</span>
+        <h3>Mastodon 5.0 released</h3>
+        <p>A redesigned composer, custom feeds (formerly Lists), new themes, one consolidated moderation page, a server health page and a default robots.txt that blocks major AI crawlers.</p>
+        <div class="links"><a href="https://blog.joinmastodon.org/2026/12/mastodon-5.0/" target="_blank" rel="noopener">Mastodon blog</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Release. LWN.net</span>
+        <h3>NixOS 26.11 is out</h3>
+        <p>The release adds 8,486 packages and updates 23,965, including GNOME 51 and GCC 16.</p>
+        <div class="links"><a href="https://lwn.net/Articles/1111447/" target="_blank" rel="noopener">LWN.net</a><a href="https://nixos.org/blog/announcements/2026/nixos-2611/" target="_blank" rel="noopener">NixOS announcement</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC News, Der Spiegel, Die Zeit, El País and heise were blocked for my tools this morning; FlightGlobal showed only a paywall and Eurailpress showed nothing current. German news therefore relies on ZDFheute, Spanish news on elDiario.es, and world news on CBS News, Al Jazeera and Reuters via RTHK. Most pages are stored copies from Tuesday, so overnight developments may be missing. A report that military talks on Ukraine will be held in Brussels was found only in an aggregator and was left out. The timetable item relies on DB's own page. The Porter item dates from 6 December. Open-source items use a 7-day window.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.cbsnews.com/news/kingdom-tower-riyadh-houthi-strike/" target="_blank" rel="noopener">CBS News: Kingdom Tower strike</a></li>
+      <li><a href="https://news.rthk.hk/rthk/en/component/k2/1880824-20261209.htm" target="_blank" rel="noopener">RTHK (Reuters): Afghan strikes</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/8/pakistani-air-strike-kills-three-afghan-soldiers-in-nimroz-official-says" target="_blank" rel="noopener">Al Jazeera: Pakistani strikes</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/8/uk-to-enforce-under-16-social-media-ban-from-may-2027" target="_blank" rel="noopener">Al Jazeera: UK social media ban</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/siegmund-wahl-sachsen-anhalt-landtag-100.html" target="_blank" rel="noopener">ZDFheute: Siegmund vote</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/lanz-soeder-sachsen-anhalt-siegmund-afd-cdu-stimmen-100.html" target="_blank" rel="noopener">ZDFheute: Söder on extra votes</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/afd-sachsen-anhalt-siegmund-reaktionen-berlin-100.html" target="_blank" rel="noopener">ZDFheute: Reactions in Berlin</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/mike-mohring-cdu-posten-afg-regierung-sachsen-anhalt-100.html" target="_blank" rel="noopener">ZDFheute: Mohring</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/rente-reform-verschoben-schwarz-rote-koalition-100.html" target="_blank" rel="noopener">ZDFheute: Pension reform</a></li>
+      <li><a href="https://www.eldiario.es/politica/ataques-vox-patronal-contratacion-inmigrantes-primer-escollo-entendimiento-pp_1_13716364.html" target="_blank" rel="noopener">elDiario.es: Vox and employers</a></li>
+      <li><a href="https://www.eldiario.es/politica/garcia-acusa-pp-negacionismo-institucional-avisa-gobierno-funciones-hara-tenga_1_13722250.html" target="_blank" rel="noopener">elDiario.es: Mónica García</a></li>
+      <li><a href="https://bahnblogstelle.com/267901/gericht-hebt-kartellamtsbeschluss-gegen-bahn-teilweise-auf/" target="_blank" rel="noopener">Bahnblogstelle: OLG ruling</a></li>
+      <li><a href="https://www.bahn.de/info/neue-angebote" target="_blank" rel="noopener">bahn.de: New offers 2027</a></li>
+      <li><a href="https://bahnblogstelle.com/267909/s-bahn-nuernberg-soll-verlaengert-werden/" target="_blank" rel="noopener">Bahnblogstelle: Nürnberg S-Bahn</a></li>
+      <li><a href="https://railcolornews.com/2026/12/06/first-vectron-dual-mode-locomotives-delivered-to-akiem/" target="_blank" rel="noopener">Railcolor News: Akiem Vectron DM</a></li>
+      <li><a href="https://simpleflying.com/flydubai-confirms-airbus-a321neo-order/" target="_blank" rel="noopener">Simple Flying: flydubai order</a></li>
+      <li><a href="https://simpleflying.com/air-europa-exercises-airbus-a350-options/" target="_blank" rel="noopener">Simple Flying: Air Europa A350</a></li>
+      <li><a href="https://www.aerotelegraph.com/fracht/lufthansa-cargo-erwaegt-kauf-der-letzten-boeing-777-f-wegen-lieferverzoegerungen/dwc8w3w" target="_blank" rel="noopener">aeroTELEGRAPH: Lufthansa Cargo 777F</a></li>
+      <li><a href="https://simpleflying.com/porter-airlines-pilots-vote-strike-christmas-flights/" target="_blank" rel="noopener">Simple Flying: Porter strike vote</a></li>
+      <li><a href="https://www.phoronix.com/news/Vino-Driver-Redacted-Back" target="_blank" rel="noopener">Phoronix: Vino driver</a></li>
+      <li><a href="https://blog.joinmastodon.org/2026/12/mastodon-5.0/" target="_blank" rel="noopener">Mastodon: 5.0 release</a></li>
+      <li><a href="https://lwn.net/Articles/1111447/" target="_blank" rel="noopener">LWN.net: NixOS 26.11</a></li>
+      <li><a href="https://nixos.org/blog/announcements/2026/nixos-2611/" target="_blank" rel="noopener">NixOS: 26.11 announcement</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
