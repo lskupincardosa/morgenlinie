@@ -1,7 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T05:40:26Z",
+  "updatedAt": "2026-12-11T05:40:38Z",
   "editions": [
+    {
+      "date": "2026-12-11",
+      "path": "editions/2026-12-11.html",
+      "topic": "Best of the week",
+      "sha256": "d31793dadb651cec76538fd682b0c77db5b05eae20eb469f6ba83d745f8e9b76",
+      "bytes": 29664
+    },
     {
       "date": "2026-12-10",
       "path": "editions/2026-12-10.html",
