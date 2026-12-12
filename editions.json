@@ -1,7 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T05:40:38Z",
+  "updatedAt": "2026-12-12T05:40:39Z",
   "editions": [
+    {
+      "date": "2026-12-12",
+      "path": "editions/2026-12-12.html",
+      "topic": null,
+      "sha256": "7a660373935ba69fd2b4068fb44eefda5bd690713c7feac6929809a7d0165526",
+      "bytes": 28404
+    },
     {
       "date": "2026-12-11",
       "path": "editions/2026-12-11.html",
