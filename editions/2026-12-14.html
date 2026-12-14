@@ -1,0 +1,326 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Monday 14 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Homelab</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Iran war. Developing. Al Jazeera</span>
+        <h3>Iran says it struck a US-used airbase in Kuwait; Trump threatens to “finish it all off”</h3>
+        <p>The Revolutionary Guards say they attacked Kuwait’s Ali Al Salem airbase, targeting a US drone centre. This is the IRGC’s own claim, and no casualties or damage had been reported in the live coverage I read. Trump said the US “may go offensive and just finish it all off” and would veto any defence bill restricting operations against Iran.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/liveblog/2026/12/14/iran-war-live-araghchi-urges-talks-houthis-fire-four-missiles-at-marib" target="_blank" rel="noopener">Al Jazeera live</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">G20. ZDFheute</span>
+        <h3>G20 opens in Florida; Merz asks Xi to press Moscow</h3>
+        <p>On the eve of the two-day summit hosted by Trump, Merz asked Xi to „seinen Einfluss geltend zu machen“ on Russia, according to German government circles. Beijing’s readout mentions only views exchanged on the „Ukraine-Krise“. Putin is not attending in person; Lavrov leads Russia’s delegation, and Trump says Putin will join by video, which Moscow had not confirmed.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/g20-gipfel-merz-xi-ukraine-russland-100.html" target="_blank" rel="noopener">ZDFheute: Merz and Xi</a><a href="https://www.zdfheute.de/politik/ausland/g20-gipfel-miami-putin-videokonferenz-100.html" target="_blank" rel="noopener">ZDFheute: Putin</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">China. ZDFheute</span>
+        <h3>Earthquake in Gansu kills at least 39</h3>
+        <p>The magnitude-5.8 quake struck Huining County early on Monday local time. Xinhua reports at least 39 dead and CCTV 88 injured. Snow and landslides are hampering about 900 rescuers.</p>
+        <div class="links"><a href="https://www.zdfheute.de/panorama/china-erdbeben-tote-nordwesten-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">India. Developing. Al Jazeera</span>
+        <h3>About 40 miners feared trapped after coal mine blast</h3>
+        <p>The explosion hit a mine near Asansol, West Bengal, on Sunday evening. The coal minister says around 40 workers are underground; the operator says two of five people rescued have died. The cause is not confirmed, though early reports point to methane.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/14/forty-indian-coal-miners-feared-trapped-after-mine-explosion" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Coalition. ZDFheute</span>
+        <h3>Söder: coalition is „schwer im Wasser“, but no „innere Hysterie“</h3>
+        <p>In ZDF’s Berlin Direkt on Sunday, the CSU leader said the CDU/CSU–SPD coalition must not collapse and repeated: „wir wollen und können nicht mit der AfD.“ He did not clearly rule out a change of chancellor. ZDF notes that the pension reform has been pushed to 2027 and the income-tax reform is slipping.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/markus-soeder-friedrich-merz-union-cdu-csu-afd-reformen-koalition-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">CDU. ZDFheute</span>
+        <h3>CDU suspends Mohring’s membership rights</h3>
+        <p>Mike Mohring became a state secretary in Saxony-Anhalt’s AfD-led government. CDU Thuringia suspended his rights „mit sofortiger Wirkung“, and a party court will decide on expelling him.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/mike-mohring-ausschluss-cdu-afd-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Transition. elDiario.es</span>
+        <h3>Sánchez and Feijóo meet at La Moncloa today on the handover</h3>
+        <p>It is their first face-to-face meeting in over a year and a half, after the PP won the 29 November election. Feijóo does not yet have the votes for investiture. The PP has sent 93 demands, including no decisions that bind the next government. Moncloa calls the PP’s conduct „irresponsable y poco decoroso“ and says „El Gobierno en funciones cumplirá estrictamente la ley“.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/sanchez-feijoo-citan-moncloa-traspaso-poderes-marcado-ataques-pp_1_13730042.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">PP–Vox. elDiario.es</span>
+        <h3>Vox says talks with the PP are going „de manera adecuada y positiva“</h3>
+        <p>Vox negotiator Ainhoa García wants a policy pact „lo antes posible“. Vox will decide whether to join the government only after that. Migration and EU policy are the areas to watch.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/vox-asegura-negociaciones-pp-avanzan-forma-positiva-espera-alcanzar-acuerdo-posible_1_13733273.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Obituary. elDiario.es</span>
+        <h3>Pasqual Maragall has died</h3>
+        <p>He was Barcelona’s mayor during the 1992 Olympics and Catalan president from 2003 to 2006, ending Convergència’s hold on the Generalitat. The obituary I read does not give the date of death or his age.</p>
+        <div class="links"><a href="https://www.eldiario.es/catalunya/pasqual-maragall-gran-alcalde-president-politico_1_13733712.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Timetable change. Bahnblogstelle</span>
+        <h3>New timetable in force, and many construction timetables still missing</h3>
+        <p>DB’s new timetable started on Sunday with more international links and Sprinter lines; fares are to stay stable until at least May. Long-distance punctuality is around 50%, below CEO Evelyn Palla’s 60% target. Brandenburg’s transport minister Robert Crumbach called it „Versagen“ that about 1,400 train paths still lacked Baufahrpläne. DB InfraGO apologised and blamed its switch to a European IT standard.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268109/neuer-fahrplan-tritt-an-diesem-sonntag-in-kraft/" target="_blank" rel="noopener">Bahnblogstelle: timetable</a><a href="https://bahnblogstelle.com/268107/verkehrsminister-crumbach-kritisiert-verspaetete-baufahrplaene-der-bahn/" target="_blank" rel="noopener">Bahnblogstelle: Crumbach</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">NRW. Zughalt.de</span>
+        <h3>Westfalenbahn takes over RE 34 Dortmund–Siegen</h3>
+        <p>Service started on Sunday, but only every two hours, because the Ruhr-Sieg line is single-track at Kirchhundem after bridge work. Siemens Mireo Smart units run for now, with Stadler Flirt 3 from December 2027.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/westfalenbahn-re-34-vor-dem-start/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Night trains. Bahnblogstelle</span>
+        <h3>New-generation Nightjet now runs Zürich–Amsterdam</h3>
+        <p>Since 9 December, it has offered mini cabins and compartments with their own shower, plus seated coaches for Frankfurt, Köln and Düsseldorf.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268116/mehr-komfort-im-nachtzug-neuer-nightjet-faehrt-zwischen-zuerich-und-amsterdam/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Tram. Urban Transport Magazine</span>
+        <h3>Nürnberg trams return to the Stadtpark</h3>
+        <p>The 1.2 km branch from Rathenauplatz, closed in 1996, reopened on Sunday. Line 7 serves a new loop at Berliner Platz.</p>
+        <div class="links"><a href="https://www.urban-transport-magazine.com/nuernberg-die-strassenbahn-faehrt-wieder-bis-zum-stadtpark/" target="_blank" rel="noopener">Read at UTM</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>CAF battery trains for Munich–Regensburg–Hof</h3>
+        <p>DB Regio keeps the Expressverkehr Ostbayern contract and will run CAF Civity battery-electric units on the RE 2 from the end of 2031. The fleet size was not given in what I could read.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/12/db-regio-retains-regionalverkehr-ostbayern-contract-new-caf-battery-trains/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Safety. Simple Flying</span>
+        <h3>American 737 returns to DFW after a runaway engine</h3>
+        <p>On flight AA577 to Denver, one CFM56 engine stayed at high thrust and would not respond to the thrust lever, so the crew shut it down and landed on one engine. No injuries were reported. American has not commented on the cause. It was the airline’s second 737-800 engine emergency at DFW that week.</p>
+        <div class="links"><a href="https://simpleflying.com/american-airlines-boeing-737-runaway-engine-overspeed-emergency/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Labour. AirlineGeeks</span>
+        <h3>Porter pilots could strike from today</h3>
+        <p>The strike mandate allows action from 14 December, but both ALPA and CEO Michael Deluce said last week they were optimistic about a deal.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/11/report-porter-alpa-make-progress-toward-potential-deal/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Labour. aeroTELEGRAPH</span>
+        <h3>Swiss pilots will have no contract from 1 January</h3>
+        <p>Aeropers says strikes are possible but „das letzte Mittel“. Swiss says „Ein Streik bringt nur Verlierer“, and the two sides disagree on whether talks are continuing.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/swiss-piloten-schliessen-streik-nicht-mehr-aus/wtd0qzj" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Routes. Simple Flying</span>
+        <h3>Wizz Air cuts at least 10 London routes</h3>
+        <p>Cirium data shows seven routes leaving Luton and three leaving Gatwick, including Málaga and Valencia. Wizz Air has given no reason.</p>
+        <div class="links"><a href="https://simpleflying.com/wizz-air-cancels-10-uk-routes/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Homelabbing</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 4h44v44H30zM30 18h44M30 34h44M37 11h14M37 26h14M37 41h14"/><circle cx="65" cy="11" r="2"/><circle cx="65" cy="26" r="2"/><circle cx="65" cy="41" r="2"/><path d="M4 26h22M78 26h22"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">NAS. Phoronix</span>
+        <h3>TrueNAS 27 released on Linux 6.18 LTS and OpenZFS 2.4</h3>
+        <p>The new stable release adds native S3 object storage and early-access MCP support for AI agents. OpenZFS 2.4 brings faster encryption on modern CPUs.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/TrueNAS-27-Released" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Storage. Phoronix</span>
+        <h3>Faster md RAID5/6 coming in Linux 7.5</h3>
+        <p>A patch resizes the stripe hash table when stripe_cache_size is raised. Benchmarks show 7–31% higher write throughput and up to 30% faster degraded reads.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/Linux-7.5-RAID5-Improvement" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Virtualisation. Phoronix</span>
+        <h3>Open-IOV: NVIDIA GPU sharing in VMs without vGPU licences</h3>
+        <p>This clean-room pre-release lets unmodified NVIDIA drivers run in guest VMs through VFIO mediated devices. It is BSD/GPLv2-licensed, and the article does not list which GPUs are supported.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/Open-IOV-1.0-Pre-Release" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> My tools were blocked from tagesschau, BBC News, AP, Reuters, Der Spiegel, Süddeutsche, Die Zeit, RTVE, El País and La Vanguardia this morning. World and German news therefore rely mainly on ZDFheute and Al Jazeera, and Spanish news on elDiario.es. Eurailpress showed only an outdated listing. Railcolor’s Vectron Dual Mode story for Alpha Trains was paywalled, so it is left out. Several pages were stored copies from Saturday or Sunday, so overnight news may be missing.</p>
+    <p><strong>Developing:</strong> The Kuwait attack rests on the IRGC’s own claim. The Indian mine figures are still changing.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/14/iran-war-live-araghchi-urges-talks-houthis-fire-four-missiles-at-marib" target="_blank" rel="noopener">Al Jazeera: Iran war live</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/g20-gipfel-merz-xi-ukraine-russland-100.html" target="_blank" rel="noopener">ZDFheute: Merz and Xi</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/g20-gipfel-miami-putin-videokonferenz-100.html" target="_blank" rel="noopener">ZDFheute: Putin and G20</a></li>
+      <li><a href="https://www.zdfheute.de/panorama/china-erdbeben-tote-nordwesten-100.html" target="_blank" rel="noopener">ZDFheute: Gansu earthquake</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/14/forty-indian-coal-miners-feared-trapped-after-mine-explosion" target="_blank" rel="noopener">Al Jazeera: Indian mine blast</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/markus-soeder-friedrich-merz-union-cdu-csu-afd-reformen-koalition-100.html" target="_blank" rel="noopener">ZDFheute: Söder interview</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/mike-mohring-ausschluss-cdu-afd-100.html" target="_blank" rel="noopener">ZDFheute: Mohring</a></li>
+      <li><a href="https://www.eldiario.es/politica/sanchez-feijoo-citan-moncloa-traspaso-poderes-marcado-ataques-pp_1_13730042.html" target="_blank" rel="noopener">elDiario.es: Sánchez–Feijóo meeting</a></li>
+      <li><a href="https://www.eldiario.es/politica/vox-asegura-negociaciones-pp-avanzan-forma-positiva-espera-alcanzar-acuerdo-posible_1_13733273.html" target="_blank" rel="noopener">elDiario.es: PP–Vox talks</a></li>
+      <li><a href="https://www.eldiario.es/catalunya/pasqual-maragall-gran-alcalde-president-politico_1_13733712.html" target="_blank" rel="noopener">elDiario.es: Maragall</a></li>
+      <li><a href="https://bahnblogstelle.com/268109/neuer-fahrplan-tritt-an-diesem-sonntag-in-kraft/" target="_blank" rel="noopener">Bahnblogstelle: New timetable</a></li>
+      <li><a href="https://bahnblogstelle.com/268107/verkehrsminister-crumbach-kritisiert-verspaetete-baufahrplaene-der-bahn/" target="_blank" rel="noopener">Bahnblogstelle: Baufahrpläne</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/westfalenbahn-re-34-vor-dem-start/" target="_blank" rel="noopener">Zughalt.de: RE 34</a></li>
+      <li><a href="https://bahnblogstelle.com/268116/mehr-komfort-im-nachtzug-neuer-nightjet-faehrt-zwischen-zuerich-und-amsterdam/" target="_blank" rel="noopener">Bahnblogstelle: Nightjet</a></li>
+      <li><a href="https://www.urban-transport-magazine.com/nuernberg-die-strassenbahn-faehrt-wieder-bis-zum-stadtpark/" target="_blank" rel="noopener">UTM: Nürnberg Stadtpark</a></li>
+      <li><a href="https://railcolornews.com/2026/12/12/db-regio-retains-regionalverkehr-ostbayern-contract-new-caf-battery-trains/" target="_blank" rel="noopener">Railcolor News: Ostbayern CAF</a></li>
+      <li><a href="https://simpleflying.com/american-airlines-boeing-737-runaway-engine-overspeed-emergency/" target="_blank" rel="noopener">Simple Flying: AA577</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/11/report-porter-alpa-make-progress-toward-potential-deal/" target="_blank" rel="noopener">AirlineGeeks: Porter</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/swiss-piloten-schliessen-streik-nicht-mehr-aus/wtd0qzj" target="_blank" rel="noopener">aeroTELEGRAPH: Swiss pilots</a></li>
+      <li><a href="https://simpleflying.com/wizz-air-cancels-10-uk-routes/" target="_blank" rel="noopener">Simple Flying: Wizz Air London</a></li>
+      <li><a href="https://www.phoronix.com/news/TrueNAS-27-Released" target="_blank" rel="noopener">Phoronix: TrueNAS 27</a></li>
+      <li><a href="https://www.phoronix.com/news/Linux-7.5-RAID5-Improvement" target="_blank" rel="noopener">Phoronix: RAID5/6 in Linux 7.5</a></li>
+      <li><a href="https://www.phoronix.com/news/Open-IOV-1.0-Pre-Release" target="_blank" rel="noopener">Phoronix: Open-IOV</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
