@@ -1,0 +1,340 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Tuesday 15 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Self-hosting</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">G20. ZDFheute and Al Jazeera</span>
+        <h3>Ukraine dominates G20 day one; Merz confronts Lavrov</h3>
+        <p>Putin joined by video while Lavrov attended in Doral. Merz asked: „Wie viele Soldatinnen und Soldaten aus Russland wollen Sie denn noch opfern für diesen Krieg?“ Trump took no clear side but announced three holiday ceasefires agreed with Putin, and ZDF reports no joint communiqué so far. On the sidelines, the US and India signed a trade deal in which India is to buy about $500bn of US goods over five years.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/g20-gipfel-ukraine-hauptthema-russland-trump-putin-merz-100.html" target="_blank" rel="noopener">ZDFheute: Ukraine at G20</a><a href="https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit" target="_blank" rel="noopener">Al Jazeera: US–India deal</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Iran war. Developing. Al Jazeera</span>
+        <h3>Iran claims eight tankers hit mines in Hormuz</h3>
+        <p>Iran’s armed forces made the claim and reject US statements that the strait is safe. The claim has not been independently confirmed. Security chief Mohsen Rezaei threatened to hit “any location” used by the US and Israel to attack Iran.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks" target="_blank" rel="noopener">Al Jazeera live</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Latin America. Al Jazeera</span>
+        <h3>Colombia cuts ties with Cuba and Nicaragua</h3>
+        <p>President Abelardo de la Espriella gave both countries’ diplomats 24 hours to leave, citing human rights abuses and fulfilling a campaign pledge. Neither government had responded when the report was published.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/15/colombia-cuts-ties-with-cuba-and-nicaragua-orders-diplomats-to-leave" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Middle East. Al Jazeera</span>
+        <h3>First Israeli strike on Lebanon under Eisenkot</h3>
+        <p>Israel hit Hezbollah underground sites in the Bekaa Valley, including one it says was used for missile production. No casualties were immediately reported. Maariv says it was the first strike approved by Prime Minister Gadi Eisenkot.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/15/israel-strikes-lebanon-in-first-attack-under-new-eisenkot-government" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Korea. Al Jazeera</span>
+        <h3>North Korea vows to speed up its nuclear build-up</h3>
+        <p>After Kim Jong Un visited a nuclear weapons base, senior official Kim Jong Sik said US and South Korean pressure gave “further impetus”, with new measures due at a year-end party meeting. He named Japan an “important target”.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/15/north-korea-sets-nuclear-programme-goals-defying-calls-to-denuclearise" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">SPD. ZDFheute</span>
+        <h3>SPD nominates Schwesig for co-chair as Klingbeil steps back</h3>
+        <p>The party leadership nominated Mecklenburg-Vorpommern’s minister-president Manuela Schwesig. The second seat is still open. Hubertus Heil has the backing of the AfA, but the NRW party reportedly opposes him. Personnel questions are to be settled by Wednesday, and a congress in Bremen votes in mid-January.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/spd-vorsitz-schwesig-heil-doppelspitze-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Saxony-Anhalt. ZDFheute</span>
+        <h3>Six federal commissioners warn AfD-led state government</h3>
+        <p>Commissioners including Ferda Ataman and Jürgen Dusel said they would closely watch Ulrich Siegmund’s government: „Grundrechte hängen von keiner Wahl und keiner Mehrheit ab.“</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/bund-afd-sachsen-anhalt-wahrung-grundrechte-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Housing. ZDFheute</span>
+        <h3>Commission proposes tougher rules against Mietwucher</h3>
+        <p>The Justice Ministry’s commission made about 30 proposals. They include dropping the hard-to-prove exploitation test while raising the threshold to 30% above the local reference rent, and limiting Eigenbedarf to a landlord’s main home. Minister Stefanie Hubig plans a bill.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/mieten-kosten-eigenbedarf-rechtslage-kommission-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Transition. elDiario.es</span>
+        <h3>Sánchez and Feijóo agree a handover commission, and Vox gets a seat</h3>
+        <p>The two-hour Moncloa meeting was described as cordial by the government. Feijóo said: „Le he propuesto a Vox que forme parte del traspaso de poderes“. Vox accepted but says „nada más“. Feijóo has 132 seats and has not yet been named candidate for investiture.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/feijoo-empotra-vox-traspaso-poderes-plenas-negociaciones-gobierno-coalicion_1_13735866.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Justice. elDiario.es</span>
+        <h3>Caretaker government keeps plan to pardon García Ortiz</h3>
+        <p>Feijóo asked Sánchez to drop the pardon for the former attorney general’s two-year disqualification. The government cites earlier caretaker pardons. The Supreme Court opposes it, and the prosecutor’s office supports it.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/sanchez-ignora-exigencia-feijoo-mantiene-plan-indultar-ex-fiscal-general_1_13736015.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">PP–Vox. elDiario.es</span>
+        <h3>Vox: no government role if the EPP sets PP policy</h3>
+        <p>Vox denied asking for the Foreign Ministry („No hemos pedido ningún ministerio“) and objected to the PP’s pact with the Socialists in the European Parliament. Feijóo wants a programme deal before 23 December.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/vox-amenaza-pp-si-partido-popular-europeo-decide-politicas-pp-no-estaremos-gobierno_1_13736193.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>DB tests the market for all ICE 3 Velaro D and first-generation IC2 sets</h3>
+        <p>Through its DB Gebrauchtzug portal, DB is seeking non-binding interest in all 17 Class 407 sets and all 27 IC2 push-pull sets with Class 146.5 locomotives. No decision to sell has been made. The deadlines are 25 January for the Velaro D and 1 March 2027 for the IC2.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/14/db-considers-selling-ice-3-velaro-d-and-ic2-trains/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Cross-border. Developing. Railcolor News</span>
+        <h3>Bad Bentheim–Coevorden reopens, with a sabotage probe</h3>
+        <p>Bentheimer Eisenbahn runs an hourly RB 56 with LINT units, the first passenger link since 1939. Citing NOS, the report says German police are investigating removed components that disrupted radio on day one.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/12/coevorden-bad-bentheim-re-opens-time-table-and-tickets/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Stations. Bahnblogstelle</span>
+        <h3>Kirchlinteln has a station again after almost 40 years</h3>
+        <p>The stop on the Uelzen–Langwedel “Amerikalinie” cost about €2.3m, funded by Lower Saxony and DB. It brings Bremen Hbf to about 30 minutes away.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268174/kirchlinteln-bekommt-nach-fast-40-jahren-wieder-einen-bahnhalt/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">U-Bahn. Urban Transport Magazine</span>
+        <h3>Munich retires the A-series after 55 years</h3>
+        <p>The last A units left regular service on 13 December. A total of 191 were built from 1971 to 1983, and one vehicle will be kept for a museum. UTM gives conflicting counts of how many units ran in the final days.</p>
+        <div class="links"><a href="https://www.urban-transport-magazine.com/muenchner-u-bahn-verabschiedet-sich-nach-55-jahren-von-der-baureihe-a/" target="_blank" rel="noopener">Read at UTM</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Bahnblogstelle</span>
+        <h3>Stadler’s driverless rack train shown for Appenzeller Bahnen</h3>
+        <p>The GoA4 unit uses radar, lidar and cameras and has 64 places. It is for the Rheineck–Walzenhausen line, which will be rebuilt from January 2027 and reopen in 2028.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268178/appenzeller-bahnen-setzen-auf-fahrerlosen-zugbetrieb-ab-2028/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Certification. Simple Flying</span>
+        <h3>777X setback: GE9X seal fix fails testing</h3>
+        <p>GE’s first fix for the cracked mid-seal found in January did not perform as expected, and GE is now pursuing a “Plan B” design. Boeing says the results “failed to validate” the design. The FAA must approve the new seal before certifying the 777-9, which puts the target of first deliveries in 2027 in doubt.</p>
+        <div class="links"><a href="https://simpleflying.com/boeing-777x-certification-setback-ge9x-engine-seal-fix-fails/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Orders. AirlineGeeks and aeroTELEGRAPH</span>
+        <h3>Two new 777X customers in one weekend</h3>
+        <p>Vietnamese start-up Sun PhuQuoc Airways ordered up to 20 777-9s. Simple Flying calls it a $19.5bn deal, while AirlineGeeks says financial terms were not disclosed. Cargo carrier My Freighter plans five 777-8Fs.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/14/start-up-sun-phuquoc-orders-up-to-20-777x-aircraft/" target="_blank" rel="noopener">AirlineGeeks</a><a href="https://www.aerotelegraph.com/ticker/my-freighter-will-fuenf-boeing-777-8-f/jmd6f9q" target="_blank" rel="noopener">aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>SAS picks a new CEO but keeps the name secret</h3>
+        <p>Anko van der Werff leaves for Air Canada at year-end. CFO Jonathan Wallden will lead in the interim, and the successor will be named on 1 February 2027.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/sas-hat-neuen-konzernchef-gefunden-name-bleibt-vorerst-geheim/ckyr799" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">ATC. AirlineGeeks</span>
+        <h3>Controller shortage triggers ground stops at DFW</h3>
+        <p>The FAA ordered two ground stops on Sunday, citing staffing at Fort Worth Center. FlightAware counted 502 delays.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/14/atc-staffing-problems-trigger-ground-stops-at-dfw/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Self-hosting</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 4h44v44H30zM30 18h44M30 34h44M37 11h14M37 26h14M37 41h14"/><circle cx="65" cy="11" r="2"/><circle cx="65" cy="26" r="2"/><circle cx="65" cy="41" r="2"/><path d="M4 26h22M78 26h22"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Security. Nabu Casa</span>
+        <h3>Home Assistant: update to 2026.12.2, or remote access stays off</h3>
+        <p>A vulnerability in a third-party library affects Home Assistant 2026.12.1 and older. Nabu Casa disabled cloud remote access for affected versions on 11 December, while local control still works. Music Assistant and ESPHome users should update too. Nabu Casa says there is no evidence the flaw was exploited.</p>
+        <div class="links"><a href="https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/" target="_blank" rel="noopener">Read at Nabu Casa</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Auth. Pocket ID blog</span>
+        <h3>Pocket ID v3 redesigns the passkey sign-in server</h3>
+        <p>The release adds new layouts, a devices list with sign-out everywhere, back-channel logout, a built-in MCP server, an official Terraform provider and a Helm chart.</p>
+        <div class="links"><a href="https://pocket-id.org/blog/pocket-id-v3" target="_blank" rel="noopener">Read at Pocket ID</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Chat. Fluxer blog</span>
+        <h3>AGPL Discord alternative Fluxer passes 1 million users</h3>
+        <p>Instances can be self-hosted for free with no paid tier, and setup now uses a single container, a systemd service or a Helm chart. It runs on a 4 GB Raspberry Pi.</p>
+        <div class="links"><a href="https://fluxer.com/blog/one-million" target="_blank" rel="noopener">Read at Fluxer</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> My tools were blocked from tagesschau, BBC News and El País again this morning, and I did not reach AP, Reuters, Der Spiegel, Süddeutsche, Die Zeit, RTVE or La Vanguardia. World and German news therefore rely mainly on ZDFheute and Al Jazeera, and Spanish news on elDiario.es. Eurailpress showed only an outdated listing, and Rolling Stock World could not be reached. Railcolor’s SŽ Vectron story was paywalled, so it is left out. Several pages were stored copies from Sunday or Monday.</p>
+    <p><strong>Developing:</strong> Iran’s Hormuz mine claim is unconfirmed. The Bad Bentheim sabotage report comes via NOS and is under police investigation.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.zdfheute.de/politik/ausland/g20-gipfel-ukraine-hauptthema-russland-trump-putin-merz-100.html" target="_blank" rel="noopener">ZDFheute: Ukraine at G20</a></li>
+      <li><a href="https://www.aljazeera.com/economy/2026/12/14/us-and-india-announce-trade-deal-at-g20-summit" target="_blank" rel="noopener">Al Jazeera: US–India trade deal</a></li>
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks" target="_blank" rel="noopener">Al Jazeera: Iran war live</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/15/colombia-cuts-ties-with-cuba-and-nicaragua-orders-diplomats-to-leave" target="_blank" rel="noopener">Al Jazeera: Colombia</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/15/israel-strikes-lebanon-in-first-attack-under-new-eisenkot-government" target="_blank" rel="noopener">Al Jazeera: Israel–Lebanon</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/15/north-korea-sets-nuclear-programme-goals-defying-calls-to-denuclearise" target="_blank" rel="noopener">Al Jazeera: North Korea</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/spd-vorsitz-schwesig-heil-doppelspitze-100.html" target="_blank" rel="noopener">ZDFheute: SPD leadership</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/bund-afd-sachsen-anhalt-wahrung-grundrechte-100.html" target="_blank" rel="noopener">ZDFheute: Federal commissioners</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/mieten-kosten-eigenbedarf-rechtslage-kommission-100.html" target="_blank" rel="noopener">ZDFheute: Tenancy commission</a></li>
+      <li><a href="https://www.eldiario.es/politica/feijoo-empotra-vox-traspaso-poderes-plenas-negociaciones-gobierno-coalicion_1_13735866.html" target="_blank" rel="noopener">elDiario.es: Handover and Vox</a></li>
+      <li><a href="https://www.eldiario.es/politica/sanchez-ignora-exigencia-feijoo-mantiene-plan-indultar-ex-fiscal-general_1_13736015.html" target="_blank" rel="noopener">elDiario.es: García Ortiz pardon</a></li>
+      <li><a href="https://www.eldiario.es/politica/vox-amenaza-pp-si-partido-popular-europeo-decide-politicas-pp-no-estaremos-gobierno_1_13736193.html" target="_blank" rel="noopener">elDiario.es: Vox and the EPP</a></li>
+      <li><a href="https://railcolornews.com/2026/12/14/db-considers-selling-ice-3-velaro-d-and-ic2-trains/" target="_blank" rel="noopener">Railcolor News: Velaro D and IC2</a></li>
+      <li><a href="https://railcolornews.com/2026/12/12/coevorden-bad-bentheim-re-opens-time-table-and-tickets/" target="_blank" rel="noopener">Railcolor News: Coevorden–Bad Bentheim</a></li>
+      <li><a href="https://bahnblogstelle.com/268174/kirchlinteln-bekommt-nach-fast-40-jahren-wieder-einen-bahnhalt/" target="_blank" rel="noopener">Bahnblogstelle: Kirchlinteln</a></li>
+      <li><a href="https://www.urban-transport-magazine.com/muenchner-u-bahn-verabschiedet-sich-nach-55-jahren-von-der-baureihe-a/" target="_blank" rel="noopener">UTM: Munich A-series</a></li>
+      <li><a href="https://bahnblogstelle.com/268178/appenzeller-bahnen-setzen-auf-fahrerlosen-zugbetrieb-ab-2028/" target="_blank" rel="noopener">Bahnblogstelle: Appenzeller Bahnen</a></li>
+      <li><a href="https://simpleflying.com/boeing-777x-certification-setback-ge9x-engine-seal-fix-fails/" target="_blank" rel="noopener">Simple Flying: 777X seal</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/14/start-up-sun-phuquoc-orders-up-to-20-777x-aircraft/" target="_blank" rel="noopener">AirlineGeeks: Sun PhuQuoc</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/my-freighter-will-fuenf-boeing-777-8-f/jmd6f9q" target="_blank" rel="noopener">aeroTELEGRAPH: My Freighter</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/sas-hat-neuen-konzernchef-gefunden-name-bleibt-vorerst-geheim/ckyr799" target="_blank" rel="noopener">aeroTELEGRAPH: SAS CEO</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/14/atc-staffing-problems-trigger-ground-stops-at-dfw/" target="_blank" rel="noopener">AirlineGeeks: DFW ground stops</a></li>
+      <li><a href="https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/" target="_blank" rel="noopener">Nabu Casa: Security update</a></li>
+      <li><a href="https://pocket-id.org/blog/pocket-id-v3" target="_blank" rel="noopener">Pocket ID: v3</a></li>
+      <li><a href="https://fluxer.com/blog/one-million" target="_blank" rel="noopener">Fluxer: One million</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>

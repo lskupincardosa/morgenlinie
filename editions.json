@@ -1,7 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T05:40:39Z",
+  "updatedAt": "2026-12-15T05:40:28Z",
   "editions": [
+    {
+      "date": "2026-12-15",
+      "path": "editions/2026-12-15.html",
+      "topic": "Self-hosting",
+      "sha256": "c7237fa2c8ea0ba1e5aa176a24ceced6ef3b1f636443b7aa99bd006532854db7",
+      "bytes": 30911
+    },
     {
       "date": "2026-12-14",
       "path": "editions/2026-12-14.html",
