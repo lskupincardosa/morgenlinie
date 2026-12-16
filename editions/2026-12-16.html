@@ -1,0 +1,339 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Wednesday 16 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Open source</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">G20. Al Jazeera</span>
+        <h3>G20 ends with a “Doral Declaration” that leaves out Ukraine and Iran</h3>
+        <p>Leaders in Miami endorsed the declaration, which Brazil declined to sign. It does not mention climate change, the war in Ukraine, the war on Iran or tariffs, but calls safe navigation through Hormuz, Bab al-Mandab and the Black Sea essential. Lavrov said the US opposed language on Ukraine, which is not independently confirmed. Trump said Türkiye, Uzbekistan and Kazakhstan will join the TRIPP corridor.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/15/ukraine-ai-energy-security-dominate-final-day-of-g20-discussions" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Ukraine war. Al Jazeera</span>
+        <h3>Russia and Ukraine hold the war’s largest prisoner swap</h3>
+        <p>1,000 prisoners of war, 500 from each side, were exchanged in Belarus’s Homel region on 15 and 16 December, with the US and UAE mediating. Final numbers were still due. Moscow has also announced three 48-hour holiday pauses, which Zelenskyy supports.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Iran war. Developing. Al Jazeera</span>
+        <h3>Iran says it is moving to break the US naval blockade</h3>
+        <p>Security chief Mohsen Rezaei says orders have gone out and steps will follow on a set timeline. The IRGC accuses Washington of pushing tanker owners into risk. None of this is independently confirmed.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out" target="_blank" rel="noopener">Al Jazeera live</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Iraq. Al Jazeera</span>
+        <h3>Iraq orders three Kataib Hezbollah-linked brigades to disband</h3>
+        <p>PM Ali al-Zaidi gave the fighters 72 hours to move to camps and hand over weapons after the group refused to leave Jurf al-Sakhar. Kataib Hezbollah says the order breaks earlier agreements but urged restraint.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/16/iraqi-pm-al-zaidi-orders-three-kataib-hezbollah-linked-brigades-to-disband" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Health. ZDFheute</span>
+        <h3>Health finance commission makes 76 recommendations</h3>
+        <p>Proposals include compulsory GP enrolment from 2030, a €20–50 fee for unreferred emergency-room visits from 2028 and a €200–400 deductible from 2035. Without action, the commission projects a gap of €81bn by 2040. Minister Carsten Linnemann (CDU) has not yet read the 723-page report, and the coalition will only take up the recommendations it sees as realistic.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/gesundheitssystem-krankenkassen-finanz-kommission-linnemann-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Saxony-Anhalt. ZDFheute</span>
+        <h3>Siegmund moves to cut funding for NGOs</h3>
+        <p>In his first government statement, the AfD minister-president said funding for Miteinander e.V. would go to zero and announced a freeze on new NGO funding. Lawyers say properly spent funds cannot be clawed back retroactively.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/siegmund-afd-ngo-foerderung-streichen-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Chancellor. ZDFheute</span>
+        <h3>Merz: Russia “sehr verunsichert” after his G20 speech</h3>
+        <p>Merz said he will speak to Trump again in the coming days. On the AfD in Saxony-Anhalt: „Für Deutschland ist es natürlich besonders dramatisch vor dem Hintergrund unserer Geschichte.“</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/merz-g20-ukraine-putin-trump-afd-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Courts. elDiario.es</span>
+        <h3>Ex-interior minister Fernández Díaz gets 12 years over Operación Kitchen</h3>
+        <p>The Audiencia Nacional sentenced the PP-era minister and his security secretary Francisco Martínez to 12 years and 3 months each for disclosure of secrets, cover-up and embezzlement in the operation to spy on Luis Bárcenas. Villarejo and two other commissioners got 11 years and 11 months, and four officers were acquitted. Prosecutors had sought 15 years.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/audiencia-nacional-condena-12-anos-carcel-exministro-fernandez-diaz-operacion-kitchen_1_13738232.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Congress. elDiario.es</span>
+        <h3>Frente Amplio meets today to set up its group</h3>
+        <p>The ten deputies must decide whether Ada Colau or Emilio Delgado becomes spokesperson. The new Cortes are constituted on 23 December.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/frente-amplio-echa-andar-congreso-conclave-definir-rol-ada-colau-emilio-delgado_1_13738849.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Elections. elDiario.es</span>
+        <h3>Vox takes Melilla result to the Supreme Court</h3>
+        <p>After the Junta Electoral Central unanimously rejected annulment, Vox is asking the court to void the seat, won by the PSOE, citing alleged non-resident voting.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/vox-recurre-supremo-resultados-elecciones-melilla_1_13738448.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>DB Regio orders 105 Mireo City EMUs for the Rhine-Main S-Bahn</h3>
+        <p>The order, worth about €1bn, is for the “Teilnetz Gallus” (S3, S4, S5 and S6), which DB Regio will operate from 2033 to 2055. The report does not clearly separate the delivery date from the contract start.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/15/db-regio-orders-siemens-mireo-city-emus-for-the-rhine-main-s-bahn/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">VRR. Zughalt.de</span>
+        <h3>Ruhrbahn keeps cash on board for now</h3>
+        <p>The first VRR operators go cashless on 1 January 2027, but Ruhrbahn drivers in Essen and Mülheim will keep selling for cash. A new sales system is being tendered.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/ruhrbahn-haelt-vorerst-an-bargeld-fest/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">DB. Bahnblogstelle</span>
+        <h3>Palla to staff: 2026 punctuality goal will be missed</h3>
+        <p>In an email reported by dpa, the DB board wrote „2026 war ein forderndes Jahr“. Only about half of long-distance trains are on time, short of the 60% target.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268193/bahnchefin-palla-neuer-kurs-soll-im-alltag-ankommen/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Regional. Bahnblogstelle</span>
+        <h3>S-Bahn Saar starts with a 20-minute core service</h3>
+        <p>The network runs Saarlouis–Saarbrücken–Neunkirchen–Homburg, with new line S15 and battery trains on S20 and RB68. Vlexx runs seven lines.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268189/neue-s-bahn-saar-soll-mehr-menschen-auf-die-schiene-bringen/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Tram. Urban Transport Magazine</span>
+        <h3>Leipzig’s first XXL Plus tram arrives</h3>
+        <p>Car 1401 (NGT12+), 45 m long with room for 282, was handed over by HeiterBlick and Kiepe. Testing comes next, with service planned for 2027.</p>
+        <div class="links"><a href="https://www.urban-transport-magazine.com/erste-xxl-plus-strassenbahn-in-leipzig-eingetroffen/" target="_blank" rel="noopener">Read at UTM</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Air-rail. Bahnblogstelle</span>
+        <h3>Lufthansa gets its own first-class ICE car</h3>
+        <p>From 12 January, “Lufthansa Premium Rail” replaces Stuttgart feeder flights with five daily ICE connections each way to Frankfurt Airport, on one guaranteed ticket.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268202/ein-eigener-ice-wagen-fuer-lufthansa-gaeste/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Safety. Simple Flying</span>
+        <h3>El Al 787 and Delta Connection CRJ900 collide at JFK</h3>
+        <p>The 787’s tail struck the regional jet during pushback just after midnight on Tuesday. About 310 people were on board the two aircraft. El Al first said there were no injuries, but the Port Authority later confirmed three people had non-life-threatening injuries. Both flights were cancelled.</p>
+        <div class="links"><a href="https://simpleflying.com/el-al-boeing-787-delta-jet-collision-new-york-jfk/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Labour. AirlineGeeks</span>
+        <h3>Aer Lingus staff to strike on 23 December</h3>
+        <p>Forsa called a 12-hour stoppage over plans to cut up to 500 jobs. The airline says up to 24,000 passengers could be affected and wants mediated talks.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/15/aer-lingus-cabin-crew-office-workers-to-strike-ahead-of-christmas/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Routes. AirlineGeeks</span>
+        <h3>Austrian to fly Vienna–Perth nonstop</h3>
+        <p>A Boeing 787-9 will fly three times a week from 2 December 2027 to 28 February 2028. Austrian says no other European carrier flies this route nonstop.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/15/in-european-first-austrian-adds-flights-to-australia/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Orders. aeroTELEGRAPH</span>
+        <h3>Uzbekistan Airways agrees up to 25 737 MAX</h3>
+        <p>The deal was announced at the G20. Aviation Week calls it preliminary, and the variant and whether it becomes a firm order are unclear.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/uzbekistan-airways-vereinbart-kauf-von-25-boeing-737-max/07drwfz" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Open source</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 4h44v44H30zM30 18h44M30 34h44M37 11h14M37 26h14M37 41h14"/><circle cx="65" cy="11" r="2"/><circle cx="65" cy="26" r="2"/><circle cx="65" cy="41" r="2"/><path d="M4 26h22M78 26h22"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Governance. Developing. Phoronix</span>
+        <h3>Is Oracle winding down VirtualBox?</h3>
+        <p>Phoronix reports commits fell sharply after September, and LinkedIn shows the project’s architect since 2002, Knut St. Osmundsen, left Oracle in October. A developer says no one pinged can update the official Flathub repo, and an unverified account claims the whole team was laid off. Oracle has made no announcement.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Funding. Phoronix</span>
+        <h3>FreeBSD Foundation gets $450k+ for AI-assisted bug hunting</h3>
+        <p>The Sovereign Tech Agency and Alpha-Omega fund work on finding and fixing vulnerabilities, with the STA part running until March 2027. FreeBSD 15.2 also shipped this week.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/FreeBSD-450k-AI-Bug-Hunting" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Policy. Go blog</span>
+        <h3>Go sets rules for AI-assisted contributions</h3>
+        <p>Contributors must be able to explain every changed line, AI tools cannot be co-authors, and maintainers may close non-compliant submissions without review.</p>
+        <div class="links"><a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener">Go blog</a><a href="https://www.phoronix.com/news/Go-Guidelines-For-Ai-LLMs" target="_blank" rel="noopener">Phoronix</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> My tools were blocked from tagesschau, BBC News, Die Zeit and Der Spiegel this morning, and I did not reach AP, Reuters, Süddeutsche, RTVE, El País or La Vanguardia. World and German news therefore rely mainly on Al Jazeera and ZDFheute, and Spanish news on elDiario.es. Eurailpress, Bahn Manager and Rolling Stock World were not checked. Railcolor’s Italo Avelia Stream story was paywalled, so it is left out. Several pages were stored copies from 15 December. The Go guidelines are summarised via Phoronix; the Go blog link was not opened directly.</p>
+    <p><strong>Developing:</strong> Iran’s blockade claims are unconfirmed. The VirtualBox story rests on commit activity and LinkedIn, with no statement from Oracle. Final prisoner-swap numbers were still due.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/2026/12/15/ukraine-ai-energy-security-dominate-final-day-of-g20-discussions" target="_blank" rel="noopener">Al Jazeera: G20 final day</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war" target="_blank" rel="noopener">Al Jazeera: Prisoner swap</a></li>
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out" target="_blank" rel="noopener">Al Jazeera: Iran war live</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/16/iraqi-pm-al-zaidi-orders-three-kataib-hezbollah-linked-brigades-to-disband" target="_blank" rel="noopener">Al Jazeera: Iraq brigades</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/gesundheitssystem-krankenkassen-finanz-kommission-linnemann-100.html" target="_blank" rel="noopener">ZDFheute: Health commission</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/siegmund-afd-ngo-foerderung-streichen-100.html" target="_blank" rel="noopener">ZDFheute: Siegmund and NGOs</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/merz-g20-ukraine-putin-trump-afd-100.html" target="_blank" rel="noopener">ZDFheute: Merz interview</a></li>
+      <li><a href="https://www.eldiario.es/politica/audiencia-nacional-condena-12-anos-carcel-exministro-fernandez-diaz-operacion-kitchen_1_13738232.html" target="_blank" rel="noopener">elDiario.es: Kitchen sentence</a></li>
+      <li><a href="https://www.eldiario.es/politica/frente-amplio-echa-andar-congreso-conclave-definir-rol-ada-colau-emilio-delgado_1_13738849.html" target="_blank" rel="noopener">elDiario.es: Frente Amplio</a></li>
+      <li><a href="https://www.eldiario.es/politica/vox-recurre-supremo-resultados-elecciones-melilla_1_13738448.html" target="_blank" rel="noopener">elDiario.es: Melilla appeal</a></li>
+      <li><a href="https://railcolornews.com/2026/12/15/db-regio-orders-siemens-mireo-city-emus-for-the-rhine-main-s-bahn/" target="_blank" rel="noopener">Railcolor News: Gallus Mireo order</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/ruhrbahn-haelt-vorerst-an-bargeld-fest/" target="_blank" rel="noopener">Zughalt.de: Ruhrbahn cash</a></li>
+      <li><a href="https://bahnblogstelle.com/268193/bahnchefin-palla-neuer-kurs-soll-im-alltag-ankommen/" target="_blank" rel="noopener">Bahnblogstelle: Palla email</a></li>
+      <li><a href="https://bahnblogstelle.com/268189/neue-s-bahn-saar-soll-mehr-menschen-auf-die-schiene-bringen/" target="_blank" rel="noopener">Bahnblogstelle: S-Bahn Saar</a></li>
+      <li><a href="https://www.urban-transport-magazine.com/erste-xxl-plus-strassenbahn-in-leipzig-eingetroffen/" target="_blank" rel="noopener">UTM: Leipzig XXL Plus</a></li>
+      <li><a href="https://bahnblogstelle.com/268202/ein-eigener-ice-wagen-fuer-lufthansa-gaeste/" target="_blank" rel="noopener">Bahnblogstelle: Lufthansa ICE car</a></li>
+      <li><a href="https://simpleflying.com/el-al-boeing-787-delta-jet-collision-new-york-jfk/" target="_blank" rel="noopener">Simple Flying: JFK collision</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/15/aer-lingus-cabin-crew-office-workers-to-strike-ahead-of-christmas/" target="_blank" rel="noopener">AirlineGeeks: Aer Lingus strike</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/15/in-european-first-austrian-adds-flights-to-australia/" target="_blank" rel="noopener">AirlineGeeks: Austrian to Perth</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/uzbekistan-airways-vereinbart-kauf-von-25-boeing-737-max/07drwfz" target="_blank" rel="noopener">aeroTELEGRAPH: Uzbekistan 737 MAX</a></li>
+      <li><a href="https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End" target="_blank" rel="noopener">Phoronix: VirtualBox</a></li>
+      <li><a href="https://www.phoronix.com/news/FreeBSD-450k-AI-Bug-Hunting" target="_blank" rel="noopener">Phoronix: FreeBSD funding</a></li>
+      <li><a href="https://www.phoronix.com/news/Go-Guidelines-For-Ai-LLMs" target="_blank" rel="noopener">Phoronix: Go AI guidelines</a></li>
+      <li><a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener">Go blog: Contributing in the LLM era</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
