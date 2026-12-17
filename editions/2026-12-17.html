@@ -1,0 +1,334 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Thursday 17 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>GitHub repos</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Syria. Developing. Al Jazeera</span>
+        <h3>Israeli shell hits UN peacekeepers’ post in southern Syria</h3>
+        <p>An Israeli artillery shell struck a UNDOF facility. The Israeli military said it was fired “inadvertently”, expressed regret and ordered an investigation. Casualty figures differ: an early Al Jazeera report cited UN sources saying two were killed, while later headlines say at least four peacekeepers died.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/16/israeli-military-inadvertently-fires-on-un-facility-in-southern-syria" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Gulf of Aden. Developing. Al Jazeera</span>
+        <h3>Tanker sinks off Djibouti, Houthis hit Saudi power plant</h3>
+        <p>A tanker sank after an unknown projectile hit it. 19 of 23 crew were rescued and four are missing. No one has claimed the attack, though analysts suspect the Houthis. Separately, Saudi Arabia says a Houthi strike on a Jazan power plant caused a limited outage and no casualties.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti" target="_blank" rel="noopener">Tanker</a><a href="https://www.aljazeera.com/news/liveblog/2026/12/17/iran-war-live-houthi-attack-on-saudi-power-plant-causes-limited-outage" target="_blank" rel="noopener">Live blog</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">France. Al Jazeera</span>
+        <h3>Top court rejects Le Pen’s challenge to her conviction</h3>
+        <p>The Court of Cassation declined to refer her constitutional questions. Her appeal will be heard on 4 March 2027, with a decision expected before the first round of the presidential election on 18 April.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/17/frances-top-court-rejects-marine-le-pens-graft-case-challenge" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">US tech. Al Jazeera</span>
+        <h3>Google to pay the FTC $1bn over AI and children</h3>
+        <p>The FTC alleged that Google switched on a Gemini chatbot feature by default for under-13s without consent. Parents and schools will be able to turn AI features off. The report mentions no admission of wrongdoing.</p>
+        <div class="links"><a href="https://www.aljazeera.com/economy/2026/12/16/google-agrees-to-1bn-settlement-over-ai-use-in-schools" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Saxony-Anhalt. ZDFheute</span>
+        <h3>Landtag votes to begin leaving the media treaties</h3>
+        <p>With BSW support, an AfD motion passed asking the state government to terminate several interstate treaties that underpin public broadcasting. The vote does not end the treaties itself; ZDFheute says the termination would take effect on 31 December 2031. ARD, ZDF and Deutschlandradio say they will stay in the state.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/medien-staatsvertraege-sachsen-anhalt-landtag-afd-kuendigung-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">SPD. ZDFheute</span>
+        <h3>Schwesig and Heil run for the SPD leadership</h3>
+        <p>The pair will stand as joint leaders at the party congress in Bremen in January, after Bärbel Bas resigned and Lars Klingbeil said he would not run again. Some in the party question whether Heil stands for renewal.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/schwesig-heil-kandidatur-spd-vorsitz-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Housing. ZDFheute</span>
+        <h3>Cabinet moves to make socialising housing harder</h3>
+        <p>Key points for an Investitionsschutzgesetz would limit socialisation to market-dominant landlords in areas of severe shortage, with compensation at market value. Die Linke, which is pushing socialisation in Berlin, says it will sue.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/vergesellschaftung-wohnungen-gesetz-kabinett-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Kitchen fallout. elDiario.es</span>
+        <h3>PSOE weighs asking for Rajoy and Cospedal to be charged</h3>
+        <p>The PSOE, a popular prosecutor in the Villarejo “Tándem” case, is considering asking the judge to charge Mariano Rajoy and Dolores de Cospedal, based on new police transcripts and the facts established in the Kitchen ruling. The police report itself does not seek charges against Rajoy, who says he respects the verdict.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/psoe-estudia-pedir-imputacion-rajoy-cospedal-caso-villarejo_1_13741114.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Investiture. elDiario.es</span>
+        <h3>PP and Vox keep talking despite the verdict</h3>
+        <p>Negotiations on Feijóo’s investiture continue, and Vox will sit on the commission handling the handover with the caretaker government. Vox’s reaction to the ruling was muted.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/pp-vox-ignoran-sentencia-cloacas-siguen-negociacion-investidura_1_13741280.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">PSOE. elDiario.es</span>
+        <h3>Armengol shapes the post-Sánchez parliamentary team</h3>
+        <p>Patxi López looks likely to stay on as spokesperson in Congress. It is still open whether an extraordinary congress to choose Sánchez’s successor comes before the May elections.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/armengol-perfila-direccion-psoe-congreso-senado-gana-peso-relevar-sanchez-mayo_1_13741788.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Congress. elDiario.es</span>
+        <h3>Ada Colau becomes Frente Amplio spokesperson</h3>
+        <p>She promised Feijóo „ni un minuto de tregua“ and described the PSOE as „descabezado“. The Cortes are constituted on 23 December.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/colau-promete-no-dara-minuto-tregua-feijoo-pies-barro-frente-psoe-descabezado_1_13741562.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>Alpha Trains to lease 27 Eurodual locomotives for French night trains</h3>
+        <p>France’s transport ministry officially notified the 15-year contract on 16 December. From 2030, the dual-mode Stadler locomotives will haul all five Intercités de nuit routes without engine changes on non-electrified sections. It is the first time a French public authority has leased rolling stock this way.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/16/official-alpha-trains-to-provide-eurodual-locomotives-for-french-night-trains/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>SBB orders 25 Alstom trains for the Léman Express</h3>
+        <p>The Coradia Max units (160 km/h, 350 seats) come with an option for 75 more and are due to enter service from 2032. The rest of the article is paywalled.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/16/sbb-awards-alstom-contract-for-25-new-leman-express-trains/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">NRW. Bahnblogstelle</span>
+        <h3>S7 Wuppertal–Remscheid to be replaced by buses for months</h3>
+        <p>The Rauenthaler Tunnel is being rebuilt. From 10 January to 28 May 2027 there are no S7 trains between Wuppertal Hbf and Lüttringhausen, followed by a second phase until 15 October.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268242/ersatzverkehr-wegen-tunnelerneuerung-bei-wuppertal-geplant/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Bavaria. Zughalt.de</span>
+        <h3>BRB criticises DB InfraGO’s construction management</h3>
+        <p>Bayerische Regiobahn says short-notice works and extra speed restrictions hurt reliability. The Rosenheim–Freilassing line will be fully closed from 7 February to 9 July.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/brb-kritisiert-baustellenmanagement/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>Asiana Airlines disappears after almost 38 years</h3>
+        <p>Korean Air received approval for an integrated operator certificate and has flown under it since midnight on 17 December. Asiana’s certificate has expired and the brand is gone, six years after the takeover was announced.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/asiana-airlines-verschwindet-nach-fast-38-jahren/bdzclkk" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Safety. AirlineGeeks</span>
+        <h3>US fires two controllers over the LaGuardia crash night</h3>
+        <p>They left before their shifts ended on 22 March, when an Air Canada Express CRJ-900 hit a fire truck, killing both pilots. The DOT inspector general is auditing controllers’ timekeeping.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/16/dot-fires-two-controllers-who-left-early-on-night-of-fatal-laguardia-crash/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Labour. aeroTELEGRAPH</span>
+        <h3>DHL cargo pilots strike tonight</h3>
+        <p>Vereinigung Cockpit has called a strike at European Air Transport from 20:00 on 17 December to 08:00 on 18 December, for flights departing from German airports. The union wants pay and framework agreements.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/fracht/piloten-von-european-air-transport-legen-arbeit-nieder/j8c90sw" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Investigation. AirlineGeeks</span>
+        <h3>Software shut down both engines on an airBaltic A220</h3>
+        <p>Canada’s TSB says that in the 2021 incident at Copenhagen, software wrongly flagged a fault on both engines after touchdown. It wants new certification guidance for identical software running on independent engines.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/16/software-error-shut-down-both-engines-on-airbaltic-a220/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Popular GitHub repos</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 4h44v44H30zM30 18h44M30 34h44M37 11h14M37 26h14M37 41h14"/><circle cx="65" cy="11" r="2"/><circle cx="65" cy="26" r="2"/><circle cx="65" cy="41" r="2"/><path d="M4 26h22M78 26h22"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Local AI. Rust. Trending</span>
+        <h3>magnitudedev/magnitude</h3>
+        <p>An Apache-2.0 inference engine that spreads models across GPU, RAM and SSD, streaming mixture-of-experts weights so that large models can run on ordinary Macs and PCs. It is getting attention because it promises free local inference that connects to agents like OpenCode and Codex. GitStock’s 16 December snapshot shows it gaining about 7,800 stars in the past week.</p>
+        <div class="links"><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">Repo</a><a href="https://gitstock.org/trending/weekly/2026-12-16" target="_blank" rel="noopener">GitStock</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Agent tooling. JS/TS. Trending</span>
+        <h3>mksglu/context-mode</h3>
+        <p>An MCP server and plugin that sandboxes tool output so it stays out of a coding agent’s context, and restores session state after compaction. It works with 17 agent platforms and is licensed under ELv2, not an OSI licence. GitStock shows about 5,800 new stars this week.</p>
+        <div class="links"><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">Repo</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Agent memory. Python. Trending</span>
+        <h3>hindsightai/hindsight</h3>
+        <p>An MIT-licensed memory system for agents, built on “retain, recall, reflect” and self-hostable via Docker or pip. It claims top LongMemEval results, some of them independently reproduced. GitStock shows about 8,900 new stars this week.</p>
+        <div class="links"><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">Repo</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> My tools were blocked from tagesschau, BBC News, AP, Der Spiegel, Süddeutsche Zeitung and Deutschlandfunk this morning. Reuters, Die Zeit, RTVE, El País and La Vanguardia were not reached. World news therefore relies on Al Jazeera, German news on ZDFheute, and Spanish news on elDiario.es. Eurailpress showed only stale content, and Bahn Manager, Rolling Stock World and the DB, VRR, VDV and federal ministry press pages were not checked. Several pages were stored copies from 16 December. GitHub Trending returned an outdated cached copy, so trend figures come from GitStock’s 16 December weekly snapshot rather than GitHub itself.</p>
+    <p><strong>Left out:</strong> A DB Cargo working-conditions story is omitted because its trigger was a Bild report.</p>
+    <p><strong>Developing:</strong> The death toll at the UN post in Syria differs between reports. The Djibouti tanker attack has not been claimed.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/2026/12/16/israeli-military-inadvertently-fires-on-un-facility-in-southern-syria" target="_blank" rel="noopener">Al Jazeera: UN facility in Syria</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti" target="_blank" rel="noopener">Al Jazeera: Tanker off Djibouti</a></li>
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/17/iran-war-live-houthi-attack-on-saudi-power-plant-causes-limited-outage" target="_blank" rel="noopener">Al Jazeera: Iran war live, 17 Dec</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/17/frances-top-court-rejects-marine-le-pens-graft-case-challenge" target="_blank" rel="noopener">Al Jazeera: Le Pen</a></li>
+      <li><a href="https://www.aljazeera.com/economy/2026/12/16/google-agrees-to-1bn-settlement-over-ai-use-in-schools" target="_blank" rel="noopener">Al Jazeera: Google settlement</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/medien-staatsvertraege-sachsen-anhalt-landtag-afd-kuendigung-100.html" target="_blank" rel="noopener">ZDFheute: Media treaties</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/schwesig-heil-kandidatur-spd-vorsitz-100.html" target="_blank" rel="noopener">ZDFheute: SPD leadership</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/vergesellschaftung-wohnungen-gesetz-kabinett-100.html" target="_blank" rel="noopener">ZDFheute: Housing socialisation</a></li>
+      <li><a href="https://www.eldiario.es/politica/psoe-estudia-pedir-imputacion-rajoy-cospedal-caso-villarejo_1_13741114.html" target="_blank" rel="noopener">elDiario.es: Rajoy and Cospedal</a></li>
+      <li><a href="https://www.eldiario.es/politica/pp-vox-ignoran-sentencia-cloacas-siguen-negociacion-investidura_1_13741280.html" target="_blank" rel="noopener">elDiario.es: PP–Vox talks</a></li>
+      <li><a href="https://www.eldiario.es/politica/armengol-perfila-direccion-psoe-congreso-senado-gana-peso-relevar-sanchez-mayo_1_13741788.html" target="_blank" rel="noopener">elDiario.es: PSOE leadership</a></li>
+      <li><a href="https://www.eldiario.es/politica/colau-promete-no-dara-minuto-tregua-feijoo-pies-barro-frente-psoe-descabezado_1_13741562.html" target="_blank" rel="noopener">elDiario.es: Colau</a></li>
+      <li><a href="https://railcolornews.com/2026/12/16/official-alpha-trains-to-provide-eurodual-locomotives-for-french-night-trains/" target="_blank" rel="noopener">Railcolor News: Eurodual night trains</a></li>
+      <li><a href="https://railcolornews.com/2026/12/16/sbb-awards-alstom-contract-for-25-new-leman-express-trains/" target="_blank" rel="noopener">Railcolor News: Léman Express</a></li>
+      <li><a href="https://bahnblogstelle.com/268242/ersatzverkehr-wegen-tunnelerneuerung-bei-wuppertal-geplant/" target="_blank" rel="noopener">Bahnblogstelle: S7 tunnel</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/brb-kritisiert-baustellenmanagement/" target="_blank" rel="noopener">Zughalt.de: BRB criticism</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/asiana-airlines-verschwindet-nach-fast-38-jahren/bdzclkk" target="_blank" rel="noopener">aeroTELEGRAPH: Asiana</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/16/dot-fires-two-controllers-who-left-early-on-night-of-fatal-laguardia-crash/" target="_blank" rel="noopener">AirlineGeeks: LaGuardia controllers</a></li>
+      <li><a href="https://www.aerotelegraph.com/fracht/piloten-von-european-air-transport-legen-arbeit-nieder/j8c90sw" target="_blank" rel="noopener">aeroTELEGRAPH: EAT strike</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/16/software-error-shut-down-both-engines-on-airbaltic-a220/" target="_blank" rel="noopener">AirlineGeeks: airBaltic A220</a></li>
+      <li><a href="https://gitstock.org/trending/weekly/2026-12-16" target="_blank" rel="noopener">GitStock: Weekly trending, 16 Dec</a></li>
+      <li><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">GitHub: magnitude</a></li>
+      <li><a href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener">GitHub: context-mode</a></li>
+      <li><a href="https://github.com/hindsightai/hindsight" target="_blank" rel="noopener">GitHub: hindsight</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>

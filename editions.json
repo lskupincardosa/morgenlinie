@@ -1,7 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T05:40:38Z",
+  "updatedAt": "2026-12-17T05:40:41Z",
   "editions": [
+    {
+      "date": "2026-12-17",
+      "path": "editions/2026-12-17.html",
+      "topic": "Popular GitHub repos",
+      "sha256": "0027a1206dcf0a5b39dedb998916572054d8d83f48e504dfb8825ac4827ea8d5",
+      "bytes": 30195
+    },
     {
       "date": "2026-12-16",
       "path": "editions/2026-12-16.html",
