@@ -1,0 +1,346 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Friday 18 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Best of the week</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Gulf. Developing. Al Jazeera</span>
+        <h3>Record day of tanker attacks in the Iran war</h3>
+        <p>Citing Reuters and maritime security sources, Al Jazeera reports that Iran hit at least eight oil tankers in 24 hours, near Basra, off Fujairah, in the Strait of Hormuz and off Saudi Arabia. Reuters links the attacks to the US blockade of Iranian oil. One sailor was injured and three are missing from the Mulberry. Counts differ: Al Jazeera documented nine incidents, Iraq calls the Basra drones “unidentified”, and Iran did not comment.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war" target="_blank" rel="noopener">Read at Al Jazeera</a><a href="https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll" target="_blank" rel="noopener">Live blog</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Syria. Al Jazeera</span>
+        <h3>UN renews Golan mission after four peacekeepers killed</h3>
+        <p>Four Nepalese UNDOF peacekeepers died when an Israeli shell hit their post. The Security Council extended the mission’s mandate, and Russia and France urged Israel to leave the buffer zone. Israel says the strike was inadvertent and has halted artillery fire there pending an investigation; Nepal wants an independent inquiry.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/17/un-envoys-demand-israeli-withdrawal-from-syria-after-peacekeepers-killed" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Romania. Al Jazeera</span>
+        <h3>Romania says it foiled Russian-linked sabotage plots</h3>
+        <p>The defence ministry says it stopped several attempts since late November against the Mihail Kogălniceanu air base, drone and explosives makers and energy sites, with recruits found via Telegram. Russia denies waging hybrid war in Europe.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/18/romania-says-it-foiled-multiple-russian-linked-sabotage-attempts" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Cuba. Al Jazeera</span>
+        <h3>Cuba revises plans for possible US air strikes</h3>
+        <p>Deputy defence minister Roberto Legra Sotolongo told the National Assembly that emergency plans and territorial defences have been reinforced. Officials say no talks with Washington are under way, though parliament still calls for diplomacy.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/18/cuba-strengthens-defences-as-us-military-pressure-mounts" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Pkw-Maut. ZDFheute</span>
+        <h3>Andreas Scheuer convicted of false testimony</h3>
+        <p>The Landgericht Berlin gave the former transport minister a six-month suspended sentence for false statements to the Bundestag’s toll inquiry in 2020. Ex-state secretary Gerhard Schulz received the same. Prosecutors had sought fines; Scheuer had denied the allegations.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/andreas-scheuer-maut-falschaussage-urteil-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Housing. taz</span>
+        <h3>Bundestag tightens rental law</h3>
+        <p>The coalition’s bill caps index-rent rises in tight markets, limits rent-brake-exempt short lets to six months and extends protection against eviction for arrears. Greens and Linke called it too timid; the CSU says building is the answer.</p>
+        <div class="links"><a href="https://taz.de/Ein-ranziges-Sofa-reicht-nicht-aus-Bundestag-staerkt-Mieterrechte/!6239297/" target="_blank" rel="noopener">Read at taz</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Bundesrat. taz</span>
+        <h3>States move towards an AfD-ban working group</h3>
+        <p>At least ten Länder, including five CDU-led ones, back a federal–state group to examine options up to a ban, reporting by November 2027. Federal participation is unclear. taz expected the Bundesrat to take it up today, with AfD minister-president Ulrich Siegmund planning to speak.</p>
+        <div class="links"><a href="https://taz.de/Erster-Bundesrat-mit-AfD-Landesregierung/!6239038/" target="_blank" rel="noopener">Read at taz</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Defence. taz</span>
+        <h3>Germany signs missile deal with Elbit and Diehl</h3>
+        <p>Per Israel’s defence ministry, the roughly $5bn (≈€4.3bn) deal covers precision rockets for the EuroPULS launcher and production in Germany. It was signed in Koblenz.</p>
+        <div class="links"><a href="https://taz.de/Deutsch-israelische-Waffengeschaefte/!6239619/" target="_blank" rel="noopener">Read at taz</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Vox. elDiario.es</span>
+        <h3>European prosecutors search Vox headquarters</h3>
+        <p>The EPPO and the police’s UDEF gathered documents at Vox’s Madrid office over contracts for the party’s MEP assistants, investigating suspected fraud against the EU budget, embezzlement and forgery. It came a day after the EPPO asked the European Parliament to lift Jorge Buxadé’s immunity. Vox says its contracts are „perfectamente legales“.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/fiscalia-europea-entra-sede-vox-caso-asistentes-buxade_1_13742751.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Transition. elDiario.es</span>
+        <h3>First handover meeting at Moncloa</h3>
+        <p>Bolaños and the PP team met for 80 minutes, calling it „cordial y productiva“; Vox’s envoy did not speak. Technical talks on the economy and foreign policy start next Tuesday. The PP opposes the planned pardon of Álvaro García Ortiz.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/cinco-sillas-cuatro-voces-moncloa-enviada-vox-evita-intervenir-reunion-traspaso-poderes_1_13745230.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">EU. elDiario.es</span>
+        <h3>PP demands slow Spain’s EU decisions</h3>
+        <p>At the PP’s request the caretaker government is avoiding multi-year commitments, delaying talks on the 2028–2034 EU budget and the Gibraltar agreement, to criticism from other capitals.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/exigencias-pp-gobierno-funciones-frenan-toma-decisiones-fundamentales-ue_1_13741758.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Madrid. elDiario.es</span>
+        <h3>Anticorrupción sends Ayuso-era mask contracts for audit</h3>
+        <p>Prosecutors passed Ábalos’s complaint over €133m in pandemic contracts to the IGAE, which will look for anomalies such as overpricing before any investigation is opened.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/anticorrupcion-ordena-auditar-contratos-mascarillas-gobierno-ayuso-busca-irregularidades_1_13741455.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Infrastructure. Bahnblogstelle</span>
+        <h3>DB InfraGO funding deal could be signed today</h3>
+        <p>The Bundestag’s transport and budget committees approved a new five-year Leistungsvereinbarung between the ministry and DB InfraGO from 2027, worth many billions for rail renewal. DB’s supervisory board must still approve it; signing was planned for Friday, 18 December.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268273/bundestagsausschuesse-stimmen-vereinbarung-mit-bahn-zu/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">NRW. Zughalt.de</span>
+        <h3>NWL tenders E-Netz Westfalen with Eurobahn sale</h3>
+        <p>The winner of the nine-line, 10.8m train-km contract (Dec 2029–2044) must take over Eurobahn, which NWL rescued in 2025. Bids close 5 April 2027.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/nwl-schreibt-eurobahn-verkauf-aus/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Trams. Zughalt.de</span>
+        <h3>Frankfurt’s Alstom T-Wagen still trickling in</h3>
+        <p>Only one of 58 planned T trams is in service after quality defects in production; a second should follow before Christmas, delaying retirement of Pt and R cars.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/frankfurt-weitere-t-wagen-vor-auslieferung/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Rolling Stock World</span>
+        <h3>SBB Cargo orders 30 Stadler hybrid shunters</h3>
+        <p>Four-axle battery/overhead-line locomotives on the EURO C-Cab platform, under a framework for up to 55, delivered 2030–2032.</p>
+        <div class="links"><a href="https://rollingstockworld.com/locomotives/stadler-to-develop-new-hybrid-shunting-locomotive-platform-for-switzerland/" target="_blank" rel="noopener">Read at Rolling Stock World</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Urban Transport Magazine</span>
+        <h3>Dublin orders 35 Alstom Citadis for Luas Red Line</h3>
+        <p>A €200m firm order for 40 m trams from mid-2029, under a 15-year framework capped at about €1bn.</p>
+        <div class="links"><a href="https://www.urban-transport-magazine.com/dublin-alstom-liefert-35-neue-citadis-fuer-die-luas-red-line/" target="_blank" rel="noopener">Read at UTM</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Europe. aeroTELEGRAPH</span>
+        <h3>Industry warns of long Christmas border queues</h3>
+        <p>ACI Europe, Airlines for Europe, ERAA and IATA blame flaws in the EU Entry/Exit System and staff shortages for waits of 60–90 minutes, sometimes over three hours. They want the option to suspend parts of the checks temporarily, more staff and a faster pre-registration app.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/weihnachten-luftfahrtverbaende-warnen-vor-langen-wartezeiten-an-europas-flughaefen/e0yzx79" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Cargo. aeroTELEGRAPH</span>
+        <h3>UPS orders 20 Boeing 777 freighters</h3>
+        <p>Eight 777F and twelve 777-8F, plus eight options, following FedEx. 16 of the 35 777F allowed under an FAA exemption to 2030 are now taken.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/ups-bestellt-acht-boeing-777-f-und-zwoelf-777-8-f-fuer-langstreckenflotte/prem0pq" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>Lufthansa lobbies Portugal’s Socialists on TAP</h3>
+        <p>Citing Lusa, the group met the PS parliamentary leadership on 15 December over its €2.552bn offer to take over TAP fully, which left-wing parties criticise.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/lufthansa-fuehrt-gespraeche-mit-portugals-opposition-ueber-tap/qtqyeg0" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Germany. aeroTELEGRAPH</span>
+        <h3>Civil flights banned at Rostock-Laage</h3>
+        <p>The state ministry halted civil operations because the operator could not prove liability insurance for December or 2027.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/ministerium-untersagt-zivilen-flugbetrieb-in-rostock-laage/sfj0tkh" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Best of the week</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 4h44v44H30zM30 18h44M30 34h44M37 11h14M37 26h14M37 41h14"/><circle cx="65" cy="11" r="2"/><circle cx="65" cy="26" r="2"/><circle cx="65" cy="41" r="2"/><path d="M4 26h22M78 26h22"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Homelab. Unconfirmed. Phoronix</span>
+        <h3>Is Oracle winding down VirtualBox?</h3>
+        <p>Phoronix notes that commits dropped sharply after September and that the original architect Knut St. Osmundsen and the Linux kernel-module maintainer have left Oracle. A long-time developer says the people pinged can no longer update the official repo. Oracle has made no announcement, and an anonymous claim of team-wide layoffs is unverified.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Open source. Phoronix</span>
+        <h3>X.Org Server 26.1, the first major release in five years</h3>
+        <p>Led by Oracle’s Alan Coopersmith, it moves fully to Meson, drops byte-swapped clients and adds a DRM platform for BSD, shipping alongside Xwayland 26.1.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/X.Org-Server-26.1" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Funding. Phoronix</span>
+        <h3>$450k for AI-assisted FreeBSD security work</h3>
+        <p>Alpha-Omega and the Sovereign Tech Agency fund AI-assisted vulnerability discovery and triage over the coming months.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/FreeBSD-450k-AI-Bug-Hunting" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> My tools were blocked from Reuters, AP, BBC News, tagesschau, Der Spiegel, Die Zeit, Deutschlandfunk, DW, RTVE, El País and La Vanguardia this morning. World news therefore relies on Al Jazeera (which cites Reuters for the tanker figures), German news on ZDFheute and taz, and Spanish news on elDiario.es. Several pages were stored copies from 17 December. No DB press release dated 16–18 December was listed, and Eurailpress, Bahn Manager, VRR, VDV and the federal ministry were not checked. The selfh.st newsletter for this week was not yet out.</p>
+    <p><strong>Developing:</strong> Tanker counts differ between reports, and responsibility for several attacks is unclaimed or disputed. Whether the DB InfraGO agreement is signed today and what the Bundesrat decides on the AfD working group were not yet confirmed. The VirtualBox story is inference, not an Oracle statement.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war" target="_blank" rel="noopener">Al Jazeera: Record tanker attacks</a></li>
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll" target="_blank" rel="noopener">Al Jazeera: Iran war live, 18 Dec</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/17/un-envoys-demand-israeli-withdrawal-from-syria-after-peacekeepers-killed" target="_blank" rel="noopener">Al Jazeera: UN peacekeepers in Syria</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/18/romania-says-it-foiled-multiple-russian-linked-sabotage-attempts" target="_blank" rel="noopener">Al Jazeera: Romania sabotage</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/18/cuba-strengthens-defences-as-us-military-pressure-mounts" target="_blank" rel="noopener">Al Jazeera: Cuba defences</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/andreas-scheuer-maut-falschaussage-urteil-100.html" target="_blank" rel="noopener">ZDFheute: Scheuer verdict</a></li>
+      <li><a href="https://taz.de/Ein-ranziges-Sofa-reicht-nicht-aus-Bundestag-staerkt-Mieterrechte/!6239297/" target="_blank" rel="noopener">taz: Rental law</a></li>
+      <li><a href="https://taz.de/Erster-Bundesrat-mit-AfD-Landesregierung/!6239038/" target="_blank" rel="noopener">taz: Bundesrat and AfD working group</a></li>
+      <li><a href="https://taz.de/Deutsch-israelische-Waffengeschaefte/!6239619/" target="_blank" rel="noopener">taz: Elbit missile deal</a></li>
+      <li><a href="https://www.eldiario.es/politica/fiscalia-europea-entra-sede-vox-caso-asistentes-buxade_1_13742751.html" target="_blank" rel="noopener">elDiario.es: EPPO at Vox HQ</a></li>
+      <li><a href="https://www.eldiario.es/politica/cinco-sillas-cuatro-voces-moncloa-enviada-vox-evita-intervenir-reunion-traspaso-poderes_1_13745230.html" target="_blank" rel="noopener">elDiario.es: Handover meeting</a></li>
+      <li><a href="https://www.eldiario.es/politica/exigencias-pp-gobierno-funciones-frenan-toma-decisiones-fundamentales-ue_1_13741758.html" target="_blank" rel="noopener">elDiario.es: EU decisions</a></li>
+      <li><a href="https://www.eldiario.es/politica/anticorrupcion-ordena-auditar-contratos-mascarillas-gobierno-ayuso-busca-irregularidades_1_13741455.html" target="_blank" rel="noopener">elDiario.es: Mask contracts</a></li>
+      <li><a href="https://bahnblogstelle.com/268273/bundestagsausschuesse-stimmen-vereinbarung-mit-bahn-zu/" target="_blank" rel="noopener">Bahnblogstelle: DB InfraGO agreement</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/nwl-schreibt-eurobahn-verkauf-aus/" target="_blank" rel="noopener">Zughalt.de: Eurobahn tender</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/frankfurt-weitere-t-wagen-vor-auslieferung/" target="_blank" rel="noopener">Zughalt.de: Frankfurt T-Wagen</a></li>
+      <li><a href="https://rollingstockworld.com/locomotives/stadler-to-develop-new-hybrid-shunting-locomotive-platform-for-switzerland/" target="_blank" rel="noopener">Rolling Stock World: SBB Cargo shunters</a></li>
+      <li><a href="https://www.urban-transport-magazine.com/dublin-alstom-liefert-35-neue-citadis-fuer-die-luas-red-line/" target="_blank" rel="noopener">Urban Transport Magazine: Luas Citadis</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/weihnachten-luftfahrtverbaende-warnen-vor-langen-wartezeiten-an-europas-flughaefen/e0yzx79" target="_blank" rel="noopener">aeroTELEGRAPH: Christmas queues</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/ups-bestellt-acht-boeing-777-f-und-zwoelf-777-8-f-fuer-langstreckenflotte/prem0pq" target="_blank" rel="noopener">aeroTELEGRAPH: UPS 777 order</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/lufthansa-fuehrt-gespraeche-mit-portugals-opposition-ueber-tap/qtqyeg0" target="_blank" rel="noopener">aeroTELEGRAPH: Lufthansa and TAP</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/ministerium-untersagt-zivilen-flugbetrieb-in-rostock-laage/sfj0tkh" target="_blank" rel="noopener">aeroTELEGRAPH: Rostock-Laage</a></li>
+      <li><a href="https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End" target="_blank" rel="noopener">Phoronix: VirtualBox</a></li>
+      <li><a href="https://www.phoronix.com/news/X.Org-Server-26.1" target="_blank" rel="noopener">Phoronix: X.Org Server 26.1</a></li>
+      <li><a href="https://www.phoronix.com/news/FreeBSD-450k-AI-Bug-Hunting" target="_blank" rel="noopener">Phoronix: FreeBSD funding</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
