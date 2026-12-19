@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Saturday 19 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">United Nations. Al Jazeera</span>
+        <h3>UN to name a caretaker as secretary-general race stalls</h3>
+        <p>The Security Council has failed in 11 votes since July to agree on a successor to António Guterres, whose term ends on 31 December, because no candidate won the backing of all five permanent members. Diplomats say Guyanese UN official Catherine Pollard has been put forward as interim leader, initially for two months, without powers to make appointments or launch diplomatic initiatives. The Council meets again on Monday, and the General Assembly makes the final decision.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/19/un-to-appoint-caretaker-leader-after-failing-to-pick-new-secretary-general" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Gulf. Developing. Al Jazeera</span>
+        <h3>Iran war: new tanker claims and a weapons accusation</h3>
+        <p>The IRGC says two tankers are on fire in the Strait of Hormuz, and the Houthis struck Jazan in Saudi Arabia; neither claim is independently confirmed, and the scale of the latest attacks is unclear. Iranian state media say nearly 500 smuggled weapons were seized and accuse the US of arming dissidents. Trump said he needs a defence bill “to finish the job” with Iran.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll" target="_blank" rel="noopener">Live blog, 18 Dec</a><a href="https://www.aljazeera.com/news/liveblog/2026/12/19/iran-war-live-tehran-accuses-us-of-arming-dissidents-seizes-weapons" target="_blank" rel="noopener">Live blog, 19 Dec</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Romania. Al Jazeera</span>
+        <h3>Drones hit three ships off Romania’s Sulina port</h3>
+        <p>The Oris Sofi caught fire and its captain is missing; the GMA Sultan and Queen B II were also hit near the Ukrainian border. Romania has not said where the drones came from. It blamed Russia for an earlier attack, which Moscow denies.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Lebanon. Al Jazeera</span>
+        <h3>UN Security Council sets terms for UNIFIL’s exit</h3>
+        <p>A French resolution lets peacekeepers keep limited duties during a withdrawal planned for 2027. PM Nawaf Salam welcomed it but regretted the lack of a permanent ceasefire; Hezbollah warned that a foreign force without a mandate would be treated as an occupier.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Chagos. Al Jazeera</span>
+        <h3>Mauritius and UK agree a Chagos “roadmap”</h3>
+        <p>PM Navin Ramgoolam says a final proposal is due in about two months. The US says it will resume talks in the new year; Trump has demanded unrestricted use of Diego Garcia.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/18/mauritius-agrees-roadmap-with-uk-over-chagos-islands-pm" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Bundesrat. taz</span>
+        <h3>Bundesrat backs a working group on an AfD ban</h3>
+        <p>A majority voted for a federal–state group of constitutional-protection officials and lawyers to examine options including a party ban, ending state funding and checks on AfD members in the civil service, reporting by November 2027. Ten Länder led by SPD, CDU and Green heads of government filed the motion. Federal Interior Minister Alexander Dobrindt (CSU) is reluctant and has proposed a panel of federal judges instead.</p>
+        <div class="links"><a href="https://taz.de/Debatte-um-Parteiverbot/!6239849/" target="_blank" rel="noopener">Read at taz</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Fuel prices. taz</span>
+        <h3>Green light for the Spritpreisdeckel</h3>
+        <p>The Bundesrat approved the temporary fuel price cap, first effective on 6 January 2027 after the Tankrabatt ends. A federal protocol declaration on state powers avoided the mediation committee.</p>
+        <div class="links"><a href="https://taz.de/Entscheidung-im-Bundesrat/!6239688/" target="_blank" rel="noopener">Read at taz</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Bundespräsident. taz</span>
+        <h3>Linke nominates Seda Başay-Yıldız</h3>
+        <p>The Frankfurt NSU lawyer runs against Ilse Aigner (CSU), backed by Union and SPD and seen as front-runner, and the AfD’s Thomas Berthold. The Federal Assembly votes on 30 January 2027.</p>
+        <div class="links"><a href="https://taz.de/Bundespraesidentenwahl-2027/!6239643/" target="_blank" rel="noopener">Read at taz</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Courts. taz</span>
+        <h3>AfD loses case on mayoral candidate checks</h3>
+        <p>Rhineland-Palatinate’s Verfassungsgerichtshof ruled that candidates can be screened for constitutional loyalty and kept off the ballot. The ruling may influence similar rules elsewhere, such as in Lower Saxony.</p>
+        <div class="links"><a href="https://taz.de/AfD-scheitert-mit-Klage/!6239908/" target="_blank" rel="noopener">Read at taz</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">SALF. elDiario.es</span>
+        <h3>Police arrest three in Alvise Pérez financing probe</h3>
+        <p>Officers detained three businessmen and named a fourth person as investigated, in a case run by the Tribunal Supremo. They are suspected of funding the European election campaign of Alvise’s party SALF with about €180,000 in possibly illegal transfers, donations or paid expenses. Alvise says they „apenas donaron una pequeña cantidad“, legally and openly declared.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/policia-lanza-operacion-partido-alvise-financiacion-ilegal-tres-detenidos_1_13746154.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Kitchen. elDiario.es</span>
+        <h3>PSOE asks court to charge Cospedal</h3>
+        <p>As popular accuser, the PSOE cites Villarejo recordings and says the former PP secretary general „ordenó a Villarejo destruir pruebas“. An appeals chamber had found no new incriminating facts in the audios.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/psoe-pide-audiencia-nacional-imputar-dolores-cospedal-ordeno-villarejo-destruir-pruebas_1_13746406.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Vox. elDiario.es</span>
+        <h3>Vox defends deputy paid via Buxadé’s EU budget</h3>
+        <p>José María Sánchez, a Vox deputy and retired judge, was hired with European Parliament funds to write reports. Vox says the arrangement was legal and has no information linking him to the EPPO probe.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/vox-defiende-diputado-buxade-contrato-dinero-parlamento-europeo-informes_1_13747116.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">PSOE. elDiario.es</span>
+        <h3>Cerdán aide Juanfran Serrano quits politics</h3>
+        <p>The PSOE deputy for Jaén, removed from the party executive earlier, is moving to the private sector after twelve years in public life.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/diputado-psoe-juanfran-serrano-mano-derecha-santos-cerdan-anuncia-deja-politica_1_13746810.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Infrastructure. NahverkehrsPraxis</span>
+        <h3>Bund and DB sign the €100bn-plus InfraGO deal</h3>
+        <p>Transport minister Steffen Bilger and DB CEO Evelyn Palla signed the Leistungsvereinbarung InfraGO in Berlin: about €83bn in federal money for 2027–2031, plus at least €15bn from DB. It funds 13 more corridor renovations, 500 station upgrades and ETCS on 1,050 km, monitored through 40 performance, 20 reporting and 11 financial indicators.</p>
+        <div class="links"><a href="https://www.nahverkehrspraxis.de/bmv-und-db-unterzeichnen-leistungsvereinbarung-infrago/" target="_blank" rel="noopener">Read at NahverkehrsPraxis</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Network. Bahnblogstelle</span>
+        <h3>Ostbahn joins the military rail network</h3>
+        <p>The defence ministry lists the Berlin–Poland line as a “Resilienzstrecke” for military traffic. No funding or timeline for electrification or double track was announced.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268317/bund-zaehlt-ostbahn-zu-militaerischem-verkehrsnetz/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Hesse. Zughalt.de</span>
+        <h3>RMV ends Mireo Plus B battery trial on RB 21</h3>
+        <p>After almost a year, availability passed 90 percent with estimated energy savings of up to 70 percent. Lasting use depends on funding for higher costs.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/rmv-zieht-positive-batteriezugbilanz/" target="_blank" rel="noopener">Read at Zughalt.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Freight. Bahnblogstelle</span>
+        <h3>PwC: rail freight is losing ground</h3>
+        <p>Punctuality fell from 66 to under 42 percent between 2018 and 2024, and PwC sees a €114bn network financing gap to 2035.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268310/studie-schienengueterverkehr-verliert-an-bedeutung/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>EAV orders 44 more Stadler trains</h3>
+        <p>The follow-on order for Naples’ Circumvesuviana brings the fleet renewal to 100 units. Value and delivery dates were not visible.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/18/eav-orders-44-more-stadler-trains-for-circumvesuviana-completing-100-unit-fleet-renewal/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Labour. aeroTELEGRAPH</span>
+        <h3>Swiss warns of grounding 30 percent of its fleet</h3>
+        <p>Swiss says the pilots’ union Aeropers’ demands would raise pay by 20 to 50 percent and need about 400 more cockpit positions, so around 30 percent of the fleet would stay on the ground. Pilots point to the end of the peace obligation and criticise management’s warnings.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/swiss-warnt-erneut-wegen-pilotenforderungen-vor-stilllegung-von-30-prozent-der-flotte/2fw5zhh" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a><a href="https://www.aerotelegraph.com/ticker/tarifstreit-bei-swiss-pilotinnen-und-piloten-weisen-auf-ende-der-friedenspflicht-hin-und-kritisieren-warnungen-des-managements/jzv4vyt" target="_blank" rel="noopener">Pilots’ response</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Industry. aeroTELEGRAPH</span>
+        <h3>MTU eyes takeover of Melrose</h3>
+        <p>MTU Aero Engines approached the British group’s board on 16 December and must say by 15 January 2027 whether it will make a binding offer.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/mtu-aero-engines-will-britischen-konzern-uebernehmen/rps03b6" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Safety. aeroTELEGRAPH</span>
+        <h3>US Congress passes the Rotor Act</h3>
+        <p>Prompted by the January 2025 Reagan National collision that killed 67, it requires ADS-B In, controller training and military flight-safety improvements.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/us-kongress-verabschiedet-gesetz-zur-vermeidung-von-kollisionen-in-der-luft/f4k290m" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>Condor short two A330neos before Christmas</h3>
+        <p>One jet is stuck in Amman awaiting parts and another was damaged by a ground vehicle in Montego Bay. Wamos Air is filling in.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/condor-fehlen-nach-kollision-und-wegen-fehlenden-ersatzteilen-zwei-langstreckenjets/xnby4be" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> BBC News and tagesschau were blocked to my tools this morning, and Reuters, AP, Der Spiegel, Die Zeit, Süddeutsche Zeitung, RTVE, El País and La Vanguardia were not checked. World news therefore relies on Al Jazeera, German news on taz, and Spanish news on elDiario.es. Several pages were stored copies from 18 December. Eurailpress, Bahn Manager, VRR, VDV, DB and ministry press pages were not checked. Railcolor News details sit behind a subscription, so only headline facts are used.</p>
+    <p><strong>Developing:</strong> The Iran tanker and Houthi claims are unconfirmed, and reports differ on the scale of attacks. No one has been named as responsible for the drone strikes off Romania. The UN caretaker choice is still to be confirmed by the General Assembly.</p>
+    <p><strong>Weekend:</strong> No topic of the day on Saturdays and Sundays.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/2026/12/19/un-to-appoint-caretaker-leader-after-failing-to-pick-new-secretary-general" target="_blank" rel="noopener">Al Jazeera: UN caretaker</a></li>
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/18/iran-war-live-eight-oil-tankers-hit-in-hormuz-in-record-single-day-toll" target="_blank" rel="noopener">Al Jazeera: Iran war live, 18 Dec</a></li>
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/19/iran-war-live-tehran-accuses-us-of-arming-dissidents-seizes-weapons" target="_blank" rel="noopener">Al Jazeera: Iran war live, 19 Dec</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing" target="_blank" rel="noopener">Al Jazeera: Ships hit off Romania</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal" target="_blank" rel="noopener">Al Jazeera: UNIFIL resolution</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/18/mauritius-agrees-roadmap-with-uk-over-chagos-islands-pm" target="_blank" rel="noopener">Al Jazeera: Chagos roadmap</a></li>
+      <li><a href="https://taz.de/Debatte-um-Parteiverbot/!6239849/" target="_blank" rel="noopener">taz: Bundesrat AfD working group</a></li>
+      <li><a href="https://taz.de/Entscheidung-im-Bundesrat/!6239688/" target="_blank" rel="noopener">taz: Spritpreisdeckel</a></li>
+      <li><a href="https://taz.de/Bundespraesidentenwahl-2027/!6239643/" target="_blank" rel="noopener">taz: Presidential candidate</a></li>
+      <li><a href="https://taz.de/AfD-scheitert-mit-Klage/!6239908/" target="_blank" rel="noopener">taz: RLP court ruling</a></li>
+      <li><a href="https://www.eldiario.es/politica/policia-lanza-operacion-partido-alvise-financiacion-ilegal-tres-detenidos_1_13746154.html" target="_blank" rel="noopener">elDiario.es: Alvise probe</a></li>
+      <li><a href="https://www.eldiario.es/politica/psoe-pide-audiencia-nacional-imputar-dolores-cospedal-ordeno-villarejo-destruir-pruebas_1_13746406.html" target="_blank" rel="noopener">elDiario.es: Cospedal</a></li>
+      <li><a href="https://www.eldiario.es/politica/vox-defiende-diputado-buxade-contrato-dinero-parlamento-europeo-informes_1_13747116.html" target="_blank" rel="noopener">elDiario.es: Vox deputy</a></li>
+      <li><a href="https://www.eldiario.es/politica/diputado-psoe-juanfran-serrano-mano-derecha-santos-cerdan-anuncia-deja-politica_1_13746810.html" target="_blank" rel="noopener">elDiario.es: Juanfran Serrano</a></li>
+      <li><a href="https://www.nahverkehrspraxis.de/bmv-und-db-unterzeichnen-leistungsvereinbarung-infrago/" target="_blank" rel="noopener">NahverkehrsPraxis: LV InfraGO signed</a></li>
+      <li><a href="https://bahnblogstelle.com/268317/bund-zaehlt-ostbahn-zu-militaerischem-verkehrsnetz/" target="_blank" rel="noopener">Bahnblogstelle: Ostbahn</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/rmv-zieht-positive-batteriezugbilanz/" target="_blank" rel="noopener">Zughalt.de: RMV battery train</a></li>
+      <li><a href="https://bahnblogstelle.com/268310/studie-schienengueterverkehr-verliert-an-bedeutung/" target="_blank" rel="noopener">Bahnblogstelle: PwC freight study</a></li>
+      <li><a href="https://railcolornews.com/2026/12/18/eav-orders-44-more-stadler-trains-for-circumvesuviana-completing-100-unit-fleet-renewal/" target="_blank" rel="noopener">Railcolor News: EAV Stadler order</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/swiss-warnt-erneut-wegen-pilotenforderungen-vor-stilllegung-von-30-prozent-der-flotte/2fw5zhh" target="_blank" rel="noopener">aeroTELEGRAPH: Swiss warning</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/tarifstreit-bei-swiss-pilotinnen-und-piloten-weisen-auf-ende-der-friedenspflicht-hin-und-kritisieren-warnungen-des-managements/jzv4vyt" target="_blank" rel="noopener">aeroTELEGRAPH: Swiss pilots</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/mtu-aero-engines-will-britischen-konzern-uebernehmen/rps03b6" target="_blank" rel="noopener">aeroTELEGRAPH: MTU and Melrose</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/us-kongress-verabschiedet-gesetz-zur-vermeidung-von-kollisionen-in-der-luft/f4k290m" target="_blank" rel="noopener">aeroTELEGRAPH: Rotor Act</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/condor-fehlen-nach-kollision-und-wegen-fehlenden-ersatzteilen-zwei-langstreckenjets/xnby4be" target="_blank" rel="noopener">aeroTELEGRAPH: Condor A330neos</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
