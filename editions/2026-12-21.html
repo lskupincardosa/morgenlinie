@@ -1,0 +1,359 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Monday 21 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Homelab</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Gulf. Developing. Türkiye Today, ZDFheute</span>
+        <h3>Rubio: US no closer to resolving the Iran war</h3>
+        <p>Asked on Sunday whether the war was closer to a resolution, US Secretary of State Marco Rubio answered “No”. He put flows through the Strait of Hormuz at about 80% of normal, while a recent maritime data report put commercial shipping there down 80%. Iraq also reported a drone attack on an oil tanker in its waters, with no casualties and no claim of responsibility.</p>
+        <div class="links"><a href="https://www.turkiyetoday.com/world/rubio-says-us-no-closer-to-resolving-iran-war-3234888" target="_blank" rel="noopener">Read at Türkiye Today</a><a href="https://www.zdfheute.de/politik/ausland/iran-israel-usa-angriff-liveblog-100.html" target="_blank" rel="noopener">ZDF live blog</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Ukraine. Developing. ZDFheute, Al Jazeera</span>
+        <h3>Deadly strikes on Zaporizhzhia; Crimea bridge hit again</h3>
+        <p>A city councillor reported at least five dead in Russian strikes on Zaporizhzhia; President Zelenskyy had earlier given four dead and 65 injured. Kyiv says its latest strikes halted all rail traffic on the Crimea bridge, days before a three-day Christmas truce due on 24–26 December.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/ukraine-russland-konflikt-blog-102.html" target="_blank" rel="noopener">ZDF live blog</a><a href="https://www.aljazeera.com/news/2026/12/20/russian-attacks-on-zaporizhzhia-kill-4-ukraine-attacks-crimea-bridge-again" target="_blank" rel="noopener">Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Serbia. Unconfirmed. ZDFheute</span>
+        <h3>US intelligence reportedly blames Russia for Serbian factory blast</h3>
+        <p>The New York Times, citing US officials, reports that US agencies hold Russia’s GRU responsible for the explosion at the Prva Iskra explosives plant in Barič. Serbia has not established a cause; ZDFheute’s report gives both 14 and 16 dead.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/serbien-explosion-russland-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Lebanon. Al Jazeera, ZDFheute</span>
+        <h3>One killed after huge Hezbollah rally in Beirut</h3>
+        <p>Tens of thousands protested against the government’s plan to disarm Hezbollah, and one person was shot dead as supporters left. The army arrested a suspect; injury counts range from at least four to 23.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies" target="_blank" rel="noopener">Read at Al Jazeera</a><a href="https://www.zdfheute.de/politik/ausland/libanon-beirut-demo-hisbollah-schuesse-100.html" target="_blank" rel="noopener">ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">United Nations. Due today. Al Jazeera</span>
+        <h3>UN Security Council to pick a caretaker leader</h3>
+        <p>António Guterres’s term ends on 31 December, and eleven informal polls have produced no successor. The council meets today to agree an interim secretary-general, initially for two months; Guyana’s Catherine Pollard is widely expected to be proposed.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/19/un-set-for-caretaker-leader-heres-what-we-know" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">AfD ban review. Developing. ZDFheute</span>
+        <h3>Parties divided over the AfD working group</h3>
+        <p>Twelve of the 16 Länder voted in the Bundesrat on Friday for a federal-state group to examine, by 1 November 2027, whether an application to ban the AfD could succeed. Interior minister Alexander Dobrindt (CSU) rejects it because AfD-led Sachsen-Anhalt could gain access to intelligence, and proposes a panel of six judges instead. The SPD’s Tim Klüssendorf calls the group „der richtige erste Schritt“; Hendrik Wüst (CDU) says Dobrindt’s idea could be „eine gute Brücke“.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/afd-verbot-pruefung-spd-kluessendorf-kritik-dobrindt-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Sachsen-Anhalt. ZDFheute</span>
+        <h3>AfD minister to review his own party’s intelligence files</h3>
+        <p>Interior minister Matthias Büttner (AfD) has asked for the state Verfassungsschutz’s files on the AfD branch, which it classes as extremist. Legal scholar Luca Manns expects the state’s monitoring to end soon; the federal agency could continue its own.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/afd-sachsen-anhalt-verfassungsschutz-matthias-buettner-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Magdeburg. City press release, ZDFheute</span>
+        <h3>Magdeburg remembers the Christmas-market victims</h3>
+        <p>About 300 people attended a memorial in the Johanniskirche two years after the attack that killed six and injured more than 300. Mayor Simone Borris said it „wirkt bis heute nach“.</p>
+        <div class="links"><a href="https://www.magdeburg.de/B%C3%BCrger-Stadt/Aktuelles-Presse/Magdeburg-erinnert-an-die-Opfer-und-Betroffenen-des-Anschlags-vor-zwei-Jahren.php?ModID=255&amp;FID=698.56670.1" target="_blank" rel="noopener">City press release</a><a href="https://www.zdfheute.de/politik/deutschland/magdeburg-weihnachtsmarkt-anschlag-zwei-jahre-danach-100.html" target="_blank" rel="noopener">ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Pardon. Due today. elDiario.es</span>
+        <h3>Outgoing government to pardon former attorney general</h3>
+        <p>The caretaker cabinet’s last meeting is due today to pardon Álvaro García Ortiz, convicted by the Tribunal Supremo of revealing confidential data and barred from the post for two years. The pardon would not cancel the €39,000 in legal costs he owes. PP and Vox oppose it; Vox calls it a «traición a España».</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/gobierno-funciones-indultara-lunes-exfiscal-general_1_13749567.html" target="_blank" rel="noopener">Read at elDiario.es</a><a href="https://www.eldiario.es/politica/pp-vox-oponen-indulto-ex-fiscal-general-tachan-tomadura-pelo-informacion-oficial-ejecutivo_1_13749801.html" target="_blank" rel="noopener">PP and Vox reaction</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Investiture. Developing. elDiario.es</span>
+        <h3>PP–Vox deal may slip to 30 December</h3>
+        <p>elDiario.es says the PP now points to 30 December, not Wednesday’s opening of the Cortes. Vox wants the foreign ministry, which the PP considers «irrealizable», and the two still differ on what «remigración» means.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/pp-vox-apuran-plazos-primer-acuerdo-buscan-encajar-remigracion-impuesta-ultras_1_13746914.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Congress. elDiario.es</span>
+        <h3>Left parties compete for a seat on the Mesa</h3>
+        <p>Frente Amplio and ERC both want the PSOE to give up one of the four places the left could win on Congress’s nine-member governing board. PP and Vox would hold the other five, including the presidency.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/negociacion-mesa-congreso-psoe-provoca-primer-tira-afloja-izquierdas-alternativas_1_13746262.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">State rail operator. Al Jazeera</span>
+        <h3>Renfe confirms cyberattack on customer data</h3>
+        <p>The state-owned operator says personal data of registered website users was compromised, but it has not said how many. It found no evidence that card data was accessed and advises users to change their passwords.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/19/spains-rail-operator-hit-by-cyberattack-compromising-personal-data" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Safety. Bahnblogstelle</span>
+        <h3>One track reopens after fatal ICE crash near Potsdam</h3>
+        <p>ICE 655 from Bonn hit a car at a level crossing between Potsdam and Werder early on Saturday and derailed. Both people in the car died; the roughly 120 passengers were unhurt. The second track was still closed at the last report, with trains towards Berlin diverted, and the cause is under investigation.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268412/nach-toedlichem-unfall-an-bahnuebergang-ein-gleis-wieder-frei/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">NRW. Bahnblogstelle</span>
+        <h3>DB Regio NRW keeps the RB 27 until 2034</h3>
+        <p>Go.Rheinland, VRR and SPNV-Nord approved a new contract for the Rhein-Erft-Bahn to 9 December 2034, with two one-year options. It covers about 2.5 million train-km a year with 16 existing BR 425 trains.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268419/db-regio-nrw-betreibt-rhein-erft-bahn-bis-2034-weiter/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Bahnblogstelle</span>
+        <h3>Czech Railways orders its first Mireo trains</h3>
+        <p>České dráhy ordered five three-car Siemens Mireo units for South Bohemia from 2029, with an option for five more. They will run at up to 160 km/h with ETCS, including cross-border services to Austria.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268396/siemens-liefert-erstmals-mireo-zuege-nach-tschechien/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Industry. Bahnblogstelle</span>
+        <h3>Rheinmetall and Alstom seal Kassel plant deal</h3>
+        <p>About 450 of 750 staff are to move to Rheinmetall. Alstom will build locomotives in Kassel until the end of 2027, then shift production to Vado Ligure in Italy, ending roughly 179 years of locomotive building in the city.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268338/rheinmetall-und-alstom-besiegeln-zukunft-des-werks-kassel/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Infrastructure. Bahnblogstelle</span>
+        <h3>Bund and DB sign five-year network agreement</h3>
+        <p>From 1 January, the government gains tighter control over DB InfraGO and can sanction missed targets earlier. It plans about €83bn for the network, and DB says it will add €15bn.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268326/bilger-und-palla-unterzeichnen-vereinbarung-fuer-schienennetz/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Ticketing. Bahnblogstelle</span>
+        <h3>Deutschlandticket app fully back after IT incident</h3>
+        <p>INIT Cloud Solutions says all functions work again, including subscriptions and wallet passes. Other regional apps are due back by the end of the year.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268414/deutschlandticket-app-nach-it-sicherheitsvorfall-wieder-nutzbar/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>Lufthansa also drops the 777X from its 2027 plans</h3>
+        <p>Lufthansa told Bloomberg it no longer plans to operate the type in 2027, following Emirates’ similar decision. GE Aerospace is reworking its fix for a GE9X engine seal after new test results. In October, Lufthansa still expected its first 777-9 in the second quarter of 2027; a first delivery that year is not ruled out.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/lufthansa-plant-2027-ohne-die-boeing-777x/0s73j3d" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Safety. Allegations. Simple Flying</span>
+        <h3>Air India files police complaint over stolen parts</h3>
+        <p>The airline accuses 15 people and two companies of a year-long scheme at its Delhi stores, with some parts allegedly logged as installed when they were not. It estimates losses at about $271,000; nothing has been proven.</p>
+        <div class="links"><a href="https://simpleflying.com/air-india-police-staff-aircraft-parts-theft-fake-maintenance-records/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Industry. airliners.de</span>
+        <h3>MTU confirms interest in Melrose</h3>
+        <p>The Munich engine maker has until 15 January to make a firm offer for the owner of GKN Aerospace. Advent and Bain Capital have already made a conditional offer of about £8.8bn.</p>
+        <div class="links"><a href="https://www.airliners.de/mtu-erwaegt-gegengebot-melrose/92361" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Fleet. FlightGlobal</span>
+        <h3>VietJet receives its first A330neo</h3>
+        <p>The 389-seat A330-900 arrived on 19 December and is the first of 40 on order. VietJet says the type will extend its reach into Europe.</p>
+        <div class="links"><a href="https://www.flightglobal.com/airlines/2026/12/vietjet-takes-delivery-of-first-a330neo/" target="_blank" rel="noopener">Read at FlightGlobal</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Homelabbing</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="24" y="4" width="56" height="13" rx="2"/><rect x="24" y="20" width="56" height="13" rx="2"/><rect x="24" y="36" width="56" height="13" rx="2"/><path d="M31 10.5h5M31 26.5h5M31 42.5h5M54 10.5h19M54 26.5h19M54 42.5h19"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Hardware. ServeTheHome</span>
+        <h3>Ubiquiti launches a UniFi Remote KVM</h3>
+        <p>The $219 device ($199 plus a $20 surcharge) gives remote console access to a server, with 4K video, 64GB of storage and PoE power. It has two accessory ports for add-ons such as a serial console, but no video pass-through.</p>
+        <div class="links"><a href="https://www.servethehome.com/ubiquiti-unifi-remote-kvm-launched/" target="_blank" rel="noopener">Read at ServeTheHome</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Storage. Backblaze</span>
+        <h3>Backblaze: drives of 20TB and up fail less often</h3>
+        <p>Across 369,682 drives, the annualised failure rate in Q3 was 1.30%. Drives of 20TB and above came in at 0.94%, against 2.70% for those of 12TB and under.</p>
+        <div class="links"><a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-q3-2026/" target="_blank" rel="noopener">Read at Backblaze</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Community project. Open Home Foundation</span>
+        <h3>WLED joins the Open Home Foundation</h3>
+        <p>Christian Schwinne has donated his open-source LED controller software and now works on it full time. The foundation says this means WLED can never be sold or closed off.</p>
+        <div class="links"><a href="https://www.openhomefoundation.org/blog/securing-a-bright-future-for-wled/" target="_blank" rel="noopener">Read at Open Home Foundation</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> BBC News, tagesschau, Süddeutsche Zeitung, Reuters, RTVE and El País were blocked to my tools this morning; AP, Der Spiegel, Die Zeit and La Vanguardia were not checked. World news therefore relies on Al Jazeera, ZDFheute and Türkiye Today, German news on ZDFheute, and Spanish news mainly on elDiario.es. Many pages were stored copies from 20 December, so overnight developments may be missing. Eurailpress and aero.de only showed outdated pages.</p>
+    <p><strong>Older items:</strong> Weekend news was thin, so some rail, aviation and Spanish items date from 18 or 19 December. Homelab items date from 15 to 17 December, within the 7-day window.</p>
+    <p><strong>Developing:</strong> The Serbia report rests on unnamed officials quoted by the New York Times. Casualty figures for Zaporizhzhia and Beirut differ between sources, as do figures for Hormuz shipping. The Spanish pardon and the UN caretaker decision are due today and had not been confirmed when this was written. PP–Vox talks are ongoing.</p>
+    <p><strong>Attribution:</strong> Rubio spoke in a Fox News interview; this page uses Türkiye Today’s report of it, not Fox News itself.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.turkiyetoday.com/world/rubio-says-us-no-closer-to-resolving-iran-war-3234888" target="_blank" rel="noopener">Türkiye Today: Rubio on the Iran war</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/iran-israel-usa-angriff-liveblog-100.html" target="_blank" rel="noopener">ZDFheute: Iran war live blog</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/ukraine-russland-konflikt-blog-102.html" target="_blank" rel="noopener">ZDFheute: Ukraine live blog</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/20/russian-attacks-on-zaporizhzhia-kill-4-ukraine-attacks-crimea-bridge-again" target="_blank" rel="noopener">Al Jazeera: Zaporizhzhia and Crimea bridge</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/serbien-explosion-russland-100.html" target="_blank" rel="noopener">ZDFheute: Serbia explosion</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/20/hezbollah-rallies-near-government-hq-as-lebanon-power-struggle-intensifies" target="_blank" rel="noopener">Al Jazeera: Hezbollah rally</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/libanon-beirut-demo-hisbollah-schuesse-100.html" target="_blank" rel="noopener">ZDFheute: Beirut shooting</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/19/un-set-for-caretaker-leader-heres-what-we-know" target="_blank" rel="noopener">Al Jazeera: UN caretaker leader</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/afd-verbot-pruefung-spd-kluessendorf-kritik-dobrindt-100.html" target="_blank" rel="noopener">ZDFheute: AfD ban review</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/afd-sachsen-anhalt-verfassungsschutz-matthias-buettner-100.html" target="_blank" rel="noopener">ZDFheute: Sachsen-Anhalt Verfassungsschutz</a></li>
+      <li><a href="https://www.magdeburg.de/B%C3%BCrger-Stadt/Aktuelles-Presse/Magdeburg-erinnert-an-die-Opfer-und-Betroffenen-des-Anschlags-vor-zwei-Jahren.php?ModID=255&amp;FID=698.56670.1" target="_blank" rel="noopener">Stadt Magdeburg: memorial (press release)</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/magdeburg-weihnachtsmarkt-anschlag-zwei-jahre-danach-100.html" target="_blank" rel="noopener">ZDFheute: Magdeburg, two years on</a></li>
+      <li><a href="https://www.eldiario.es/politica/gobierno-funciones-indultara-lunes-exfiscal-general_1_13749567.html" target="_blank" rel="noopener">elDiario.es: García Ortiz pardon</a></li>
+      <li><a href="https://www.eldiario.es/politica/pp-vox-oponen-indulto-ex-fiscal-general-tachan-tomadura-pelo-informacion-oficial-ejecutivo_1_13749801.html" target="_blank" rel="noopener">elDiario.es: PP and Vox reaction</a></li>
+      <li><a href="https://www.eldiario.es/politica/pp-vox-apuran-plazos-primer-acuerdo-buscan-encajar-remigracion-impuesta-ultras_1_13746914.html" target="_blank" rel="noopener">elDiario.es: PP–Vox talks</a></li>
+      <li><a href="https://www.eldiario.es/politica/negociacion-mesa-congreso-psoe-provoca-primer-tira-afloja-izquierdas-alternativas_1_13746262.html" target="_blank" rel="noopener">elDiario.es: Mesa del Congreso</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/19/spains-rail-operator-hit-by-cyberattack-compromising-personal-data" target="_blank" rel="noopener">Al Jazeera: Renfe cyberattack</a></li>
+      <li><a href="https://bahnblogstelle.com/268412/nach-toedlichem-unfall-an-bahnuebergang-ein-gleis-wieder-frei/" target="_blank" rel="noopener">Bahnblogstelle: track reopens near Potsdam</a></li>
+      <li><a href="https://bahnblogstelle.com/268419/db-regio-nrw-betreibt-rhein-erft-bahn-bis-2034-weiter/" target="_blank" rel="noopener">Bahnblogstelle: RB 27</a></li>
+      <li><a href="https://bahnblogstelle.com/268396/siemens-liefert-erstmals-mireo-zuege-nach-tschechien/" target="_blank" rel="noopener">Bahnblogstelle: Mireo for Czechia</a></li>
+      <li><a href="https://bahnblogstelle.com/268338/rheinmetall-und-alstom-besiegeln-zukunft-des-werks-kassel/" target="_blank" rel="noopener">Bahnblogstelle: Kassel plant</a></li>
+      <li><a href="https://bahnblogstelle.com/268326/bilger-und-palla-unterzeichnen-vereinbarung-fuer-schienennetz/" target="_blank" rel="noopener">Bahnblogstelle: network agreement</a></li>
+      <li><a href="https://bahnblogstelle.com/268414/deutschlandticket-app-nach-it-sicherheitsvorfall-wieder-nutzbar/" target="_blank" rel="noopener">Bahnblogstelle: Deutschlandticket app</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/lufthansa-plant-2027-ohne-die-boeing-777x/0s73j3d" target="_blank" rel="noopener">aeroTELEGRAPH: Lufthansa and the 777X</a></li>
+      <li><a href="https://simpleflying.com/air-india-police-staff-aircraft-parts-theft-fake-maintenance-records/" target="_blank" rel="noopener">Simple Flying: Air India parts</a></li>
+      <li><a href="https://www.airliners.de/mtu-erwaegt-gegengebot-melrose/92361" target="_blank" rel="noopener">airliners.de: MTU and Melrose</a></li>
+      <li><a href="https://www.flightglobal.com/airlines/2026/12/vietjet-takes-delivery-of-first-a330neo/" target="_blank" rel="noopener">FlightGlobal: VietJet A330neo</a></li>
+      <li><a href="https://www.servethehome.com/ubiquiti-unifi-remote-kvm-launched/" target="_blank" rel="noopener">ServeTheHome: UniFi Remote KVM</a></li>
+      <li><a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-q3-2026/" target="_blank" rel="noopener">Backblaze: Drive Stats Q3 2026</a></li>
+      <li><a href="https://www.openhomefoundation.org/blog/securing-a-bright-future-for-wled/" target="_blank" rel="noopener">Open Home Foundation: WLED</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
