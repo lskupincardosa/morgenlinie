@@ -1,0 +1,306 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Tuesday 22 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Self-hosting</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">United Nations. ZDFheute</span>
+        <h3>Security Council picks Catherine Pollard as interim UN chief</h3>
+        <p>After deadlock over António Guterres’s successor, the council agreed that Guyanese UN diplomat Catherine Pollard should lead the organisation on an acting basis for two months from January. The General Assembly still has to confirm the nomination.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/un-generalsekretaerin-kommissarisch-catherine-pollard-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Middle East. Due today. ZDFheute</span>
+        <h3>Eisenkot meets Trump at Mar-a-Lago, with Iran top of the agenda</h3>
+        <p>On his first official US visit since the Knesset elected him on 10 December, Israel’s prime minister Gadi Eisenkot is due to see Trump today. He has said he would back a new offensive against Iran if coordinated with Washington; Gaza and the West Bank are also on the agenda.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/trump-eisenkot-treffen-iran-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Malaysia. Al Jazeera</span>
+        <h3>Barisan Nasional pulls support for Anwar Ibrahim</h3>
+        <p>The UMNO-led bloc says it has lost confidence in the prime minister and its ministers will resign. Anwar says he still has a “comfortable majority” and reshuffled his cabinet, but he no longer has the two-thirds needed for constitutional changes.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/21/key-political-coalition-pulls-support-for-malaysia-pm-anwar-ibrahim" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">United States. Al Jazeera</span>
+        <h3>US Senate passes chip export-control bills</h3>
+        <p>Three bipartisan bills would require location verification on exported chips and tighten AI-chip sales to China, after an inquiry into Nvidia chips reaching China. The House was expected to vote on Monday.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Ukraine. Developing. ZDFheute</span>
+        <h3>Strikes hit Zaporizhzhia’s Dnipro bridges</h3>
+        <p>Russian attacks seriously damaged the bridges and killed three people, and later drone strikes killed two more; Zelenskyy warned of a large planned missile attack. Russia says rail traffic to Crimea has resumed after Sunday’s Ukrainian strikes on the bridge.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/ukraine-russland-konflikt-blog-102.html" target="_blank" rel="noopener">ZDF live blog</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">SPD. ZDFheute</span>
+        <h3>Bovenschulte backs Schwesig and Heil, joins the vice-chair slate</h3>
+        <p>Bremen’s mayor Andreas Bovenschulte calls the nominated co-chairs Manuela Schwesig and Hubertus Heil an „optimale Lösung“ and is proposed as a deputy alongside Delara Burkhardt and Sarah Philipp. Inferring a leftward shift from Schwesig’s coalition is „mindestens gewagt“, he says. The party votes at a congress in Bremen on 16–17 January.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/spd-doppelspitze-vize-vorsitz-nominierung-bovenschulte-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">EU climate rules. ZDFheute</span>
+        <h3>Easing the 2035 combustion-engine ban slips into 2027</h3>
+        <p>Member states failed on 15 December to agree a position on new petrol and diesel cars after 2035, so talks continue under Lithuania’s presidency. Proposals range from a 90% to a 95% CO₂ cut; Germany backs e-fuels.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/verbrenner-aus-regeln-klima-co2-flottengrenzwerte-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Sachsen-Anhalt. ZDFheute</span>
+        <h3>Church cancels Sternsinger visit to AfD-led state chancellery</h3>
+        <p>Citing the Mitteldeutsche Zeitung, ZDFheute reports that the Diocese of Magdeburg will not send the carol singers to Ministerpräsident Ulrich Siegmund (AfD) in January. The church wants to avoid „öffentlichkeitswirksame Termine“ with AfD politicians; Siegmund says he values the tradition.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/sternsinger-ulrich-siegmund-staatskanzlei-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Cortes. elDiario.es</span>
+        <h3>First PP–Vox deal: PP to preside over Congress and Senate</h3>
+        <p>Party sources told elDiario.es that the PP will take both chamber presidencies, with Vox expected to get a vice-presidency and a secretaryship on the Congress board. The new Cortes are constituted on Wednesday. A government deal is now targeted for 30 December; PP spokesperson Borja Sémper says there is still „distancia“ on „algunos temas“.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/pp-presidira-congreso-senado-llegar-primer-acuerdo-vox_1_13751086.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Pardon. elDiario.es</span>
+        <h3>Caretaker government pardons former attorney general</h3>
+        <p>On Monday the government granted Álvaro García Ortiz a partial pardon of the remaining ban from office, after his Supreme Court conviction for revealing confidential data. The PP called it a „desprecio“ to the justice system.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/condena-indulto-cronologia-caso-ex-fiscal-general_1_13749951.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Congress. elDiario.es</span>
+        <h3>Left parties agree on board seats</h3>
+        <p>The PSOE will give one of the left’s four seats on the Congress board to ERC, and Frente Amplio will name one of the left’s three seats on the Senate board. The PP–Vox majority on both is unchanged.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/izquierdas-pactan-mesas-psoe-cede-puesto-congreso-erc-senado-frente-amplio_1_13752304.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Bavaria. Urban Transport Magazine</span>
+        <h3>Battery tilting trains for the Allgäu: DB Regio wins, Alstom to build 34</h3>
+        <p>The contract signed on 21 December covers Munich and Augsburg to Lindau and Oberstdorf from December 2029 to 2041, about 4 million train-km a year. Alstom’s battery tilting trains are to replace the diesel BR 612 from the end of 2033; 59 more are planned for Franconia and the Upper Palatinate.</p>
+        <div class="links"><a href="https://www.urban-transport-magazine.com/akku-neigetechnik-fuer-das-allgaeu-db-regio-erhaelt-zuschlag-alstom-soll-34-zuege-liefern/" target="_blank" rel="noopener">Read at Urban Transport Magazine</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Bahnblogstelle</span>
+        <h3>SBB picks Alstom for 25 Léman Express trains</h3>
+        <p>The roughly CHF 500m award, with an option for 75 more, builds on a design used by CFL in Luxembourg. Alstom was the only bidder; the contract is not yet signed and service starts in 2032 at the earliest.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268447/sbb-vergibt-zuschlag-fuer-25-neue-leman-express-zuege-an-alstom/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Berlin. Bahnblogstelle</span>
+        <h3>BVG tram diversions last into March</h3>
+        <p>The M4 is cut near Alexanderplatz indefinitely, the M1 and 12 are split at Am Kupfergraben until 1 February, and the M8, M17, 18 and 27 are diverted until 1 March for track work.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268457/laengere-einschraenkungen-fuer-trambahn-nutzer-in-berlin/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Airports. aeroTELEGRAPH</span>
+        <h3>IT failure briefly halts Düsseldorf Airport</h3>
+        <p>From about 17:15 on Monday, an IT outage stopped operations: inbound flights turned back or diverted to Maastricht/Aachen and Cologne/Bonn, and boarding-pass checks and car-park barriers failed. Systems came back after a restart. The cause is still being investigated, with no sign of a cyberattack so far.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/sicherheit/it-ausfall-legt-flughafen-duesseldorf-lahm/3s7y161" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Weather. Simple Flying</span>
+        <h3>Seattle snowstorm strands passengers for hours</h3>
+        <p>A ground stop at Sea-Tac on Sunday left some Alaska Airlines passengers on board for more than nine hours, and 168 flights were cancelled by late evening. Alaska blamed limited snow-removal capacity at the Port of Seattle.</p>
+        <div class="links"><a href="https://simpleflying.com/alaska-airlines-blames-snow-removal-after-passengers-spent-up-to-9-hours-stuck-on-planes/" target="_blank" rel="noopener">Read at Simple Flying</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Labour. aeroTELEGRAPH</span>
+        <h3>Ufo members vote on Lufthansa cabin deal</h3>
+        <p>Facing criticism from crews, Lufthansa and Ufo dropped a planned new cabin group. The ballot runs until 28 December and needs at least 50% yes votes. The deal would bring more flight hours and a 2.5% raise only in March 2028.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/heftige-kritik-an-kabinen-tarifvertrag-von-lufthansa-erste-regelung-gestrichen/vkslmg0" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Self-hosting</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="24" y="4" width="56" height="13" rx="2"/><rect x="24" y="20" width="56" height="13" rx="2"/><rect x="24" y="36" width="56" height="13" rx="2"/><path d="M31 10.5h5M31 26.5h5M31 42.5h5M54 10.5h19M54 26.5h19M54 42.5h19"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">New project. GitHub, selfh.st</span>
+        <h3>KeptBox: a small self-hosted cloud for files and phone backup</h3>
+        <p>Featured in Self-Host Weekly on 18 December, this AGPL-licensed Go server handles phone backup, versioned folders with a “Rewind” feature, share links, photo albums and WebDAV, and runs with Docker Compose. It is very new, the desktop and iOS apps are unfinished and no security audit has been done yet. It was the only self-hosting story this week that met the bar.</p>
+        <div class="links"><a href="https://github.com/keptbox/keptbox" target="_blank" rel="noopener">KeptBox on GitHub</a><a href="https://selfh.st/weekly/2026-12-18/" target="_blank" rel="noopener">Self-Host Weekly</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, Der Spiegel, Die Zeit and Ars Technica were blocked to my tools this morning. Reuters, AP, BBC News, Süddeutsche Zeitung, RTVE, El País and La Vanguardia were not checked. World news therefore relies on ZDFheute and Al Jazeera, German news on ZDFheute, and Spanish news on elDiario.es. Many pages were stored copies from 21 December, so overnight developments may be missing.</p>
+    <p><strong>Developing:</strong> The Eisenkot–Trump meeting is due today. Ukraine casualty figures come from a live blog and may change. The PP–Vox government talks are ongoing.</p>
+    <p><strong>Attribution:</strong> The Sternsinger story is ZDFheute’s report of a Mitteldeutsche Zeitung article.</p>
+    <p><strong>Self-hosting:</strong> KeptBox was checked against its GitHub repository. It is very new and has not been audited.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.zdfheute.de/politik/ausland/un-generalsekretaerin-kommissarisch-catherine-pollard-100.html" target="_blank" rel="noopener">ZDFheute: Pollard as interim UN chief</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/trump-eisenkot-treffen-iran-100.html" target="_blank" rel="noopener">ZDFheute: Eisenkot meets Trump</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/21/key-political-coalition-pulls-support-for-malaysia-pm-anwar-ibrahim" target="_blank" rel="noopener">Al Jazeera: Malaysia coalition</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal" target="_blank" rel="noopener">Al Jazeera: chip export controls</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/ukraine-russland-konflikt-blog-102.html" target="_blank" rel="noopener">ZDFheute: Ukraine live blog</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/spd-doppelspitze-vize-vorsitz-nominierung-bovenschulte-100.html" target="_blank" rel="noopener">ZDFheute: SPD leadership</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/verbrenner-aus-regeln-klima-co2-flottengrenzwerte-100.html" target="_blank" rel="noopener">ZDFheute: combustion-engine phase-out</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/sternsinger-ulrich-siegmund-staatskanzlei-100.html" target="_blank" rel="noopener">ZDFheute: Sternsinger and Siegmund</a></li>
+      <li><a href="https://www.eldiario.es/politica/pp-presidira-congreso-senado-llegar-primer-acuerdo-vox_1_13751086.html" target="_blank" rel="noopener">elDiario.es: PP–Vox deal on the Cortes</a></li>
+      <li><a href="https://www.eldiario.es/politica/condena-indulto-cronologia-caso-ex-fiscal-general_1_13749951.html" target="_blank" rel="noopener">elDiario.es: García Ortiz pardon</a></li>
+      <li><a href="https://www.eldiario.es/politica/izquierdas-pactan-mesas-psoe-cede-puesto-congreso-erc-senado-frente-amplio_1_13752304.html" target="_blank" rel="noopener">elDiario.es: left parties’ board deal</a></li>
+      <li><a href="https://www.urban-transport-magazine.com/akku-neigetechnik-fuer-das-allgaeu-db-regio-erhaelt-zuschlag-alstom-soll-34-zuege-liefern/" target="_blank" rel="noopener">Urban Transport Magazine: Allgäu battery tilting trains</a></li>
+      <li><a href="https://bahnblogstelle.com/268447/sbb-vergibt-zuschlag-fuer-25-neue-leman-express-zuege-an-alstom/" target="_blank" rel="noopener">Bahnblogstelle: Léman Express trains</a></li>
+      <li><a href="https://bahnblogstelle.com/268457/laengere-einschraenkungen-fuer-trambahn-nutzer-in-berlin/" target="_blank" rel="noopener">Bahnblogstelle: Berlin tram diversions</a></li>
+      <li><a href="https://www.aerotelegraph.com/sicherheit/it-ausfall-legt-flughafen-duesseldorf-lahm/3s7y161" target="_blank" rel="noopener">aeroTELEGRAPH: Düsseldorf IT outage</a></li>
+      <li><a href="https://simpleflying.com/alaska-airlines-blames-snow-removal-after-passengers-spent-up-to-9-hours-stuck-on-planes/" target="_blank" rel="noopener">Simple Flying: Seattle snowstorm</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/heftige-kritik-an-kabinen-tarifvertrag-von-lufthansa-erste-regelung-gestrichen/vkslmg0" target="_blank" rel="noopener">aeroTELEGRAPH: Lufthansa cabin deal</a></li>
+      <li><a href="https://github.com/keptbox/keptbox" target="_blank" rel="noopener">GitHub: KeptBox</a></li>
+      <li><a href="https://selfh.st/weekly/2026-12-18/" target="_blank" rel="noopener">selfh.st: Self-Host Weekly, 18 December</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
