@@ -1,0 +1,331 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:search" content="A private morning news page laid out like a transit line, with six stops: world headlines, German politics, Spanish politics, rail and public transport, aviation and a weekday tech topic. Each stop has short story cards with source links, followed by edition notes and a sources list. Also known as a daily news digest or morning briefing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Thursday 24 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>GitHub</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Ukraine. Developing. ZDFheute</span>
+        <h3>US-brokered Christmas truce takes effect in Ukraine</h3>
+        <p>Kyiv and Moscow agreed three two-day ceasefires, over Christmas, New Year and Orthodox Christmas. The first began at 23:01 Kyiv time on Wednesday and runs to the end of Friday. It followed almost 24 hours of Russian missile and drone attacks that killed at least twelve people in Kyiv, Zaporizhzhia and Dnipro. ZDF says the front was largely quiet overnight, with unconfirmed reports of drone activity. Zelensky said Ukraine would „entsprechend reagieren“ to violations, and the Kremlin threatened a „massiven“ response.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/waffenruhe-weihnachten-in-kraft-ukraine-krieg-russland-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Iran war. ZDFheute, Anadolu</span>
+        <h3>Trump after meeting Eisenkot: „Es gibt keinen unmittelbaren Plan“ on Iran</h3>
+        <p>At their first meeting, at Mar-a-Lago, Trump and Israel’s new prime minister Gadi Eisenkot agreed that Iran must never have a nuclear weapon, but announced no new strikes. Trump hinted that a decision could come in the new year. He also pressed for Israeli troops to leave Syria. Separately, US forces disabled a cargo ship that tried to break the blockade of Iran, Anadolu reports.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/treffen-trump-eisenkot-israel-usa-100.html" target="_blank" rel="noopener">Read at ZDFheute</a><a href="https://www.aa.com.tr/en/world/morning-briefing-dec-23-2026/4167999" target="_blank" rel="noopener">Anadolu briefing</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Space. Anadolu, Drive Tesla</span>
+        <h3>SpaceX recovers both Starship stages on the 16th test flight</h3>
+        <p>The tower caught the Super Heavy booster on Monday and the ship about 22 hours later, after it had deployed 24 Starlink V3 satellites. It is the first time an orbital launch vehicle has been fully recovered at the pad. On Flight 15 last month the ship was caught but the booster was lost.</p>
+        <div class="links"><a href="https://www.aa.com.tr/en/world/morning-briefing-dec-23-2026/4167999" target="_blank" rel="noopener">Anadolu briefing</a><a href="https://driveteslacanada.ca/news/spacex-starship-flight-16-ship-catch/" target="_blank" rel="noopener">Drive Tesla</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Sachsen-Anhalt. ZDFheute</span>
+        <h3>AfD interior minister halts gun-permit withdrawals for AfD members</h3>
+        <p>Matthias Büttner has paused about 100 cases, although the Verwaltungsgericht Magdeburg ruled in 2025 that members of the state AfD can generally be deemed unreliable under gun law, and the Oberverwaltungsgericht upheld this in August. He cites a possible new assessment of the party by the state Verfassungsschutz, which his ministry oversees. A gun-law expert told ZDF that once reliability is lost, withdrawal is mandatory.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/afd-waffenerlaubnis-sachsen-anhalt-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">FDP. ZDFheute (dpa)</span>
+        <h3>FDP members back passing motions even with AfD votes</h3>
+        <p>In a members’ poll, 76.3% agreed that the party should not withdraw its own motions if fringe-party votes make the majority. Turnout was 24.8% of members. The result backs chairman Wolfgang Kubicki. General secretary Martin Hagen said: „Dieses Ergebnis bedeutet keine Annäherung an die AfD.“ Coalitions with extreme parties remain ruled out. The FDP now sits in four state parliaments.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/fdp-afd-abstimmung-zusammenarbeit-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Bundespräsident. ZDFheute</span>
+        <h3>Steinmeier’s last Christmas address calls for gratitude against hate</h3>
+        <p>The president praises volunteers and says democracy is stronger than many think: „Vielfalt ist keine Last, sie ist unsere Stärke.“ It airs on ZDF on 25 December at 19:08.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/steinmeier-weihnachten-ansprache-dankbarkeit-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Cortes. elDiario.es</span>
+        <h3>Álvarez de Toledo elected Congress president; PP and Vox control the Mesa</h3>
+        <p>Cayetana Álvarez de Toledo won with PP and Vox votes, and Pedro Rollán was re-elected Senate president. PP and Vox hold five of the nine Mesa seats, and ERC has its first Mesa seat in 90 years. She promised a deep reform of the chamber’s rules and called Spanish the „lengua común“, but did not announce a ban on co-official languages. A proposal from PP and Vox to cut funding for parliamentary groups has drawn opposition protests.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/congreso-elige-cayetana-alvarez-toledo-presidenta_1_13755332.html" target="_blank" rel="noopener">Read at elDiario.es</a><a href="https://www.eldiario.es/politica/pp-vox-prometen-reforma-profundidad-congreso-ponen-diana-lenguas-cooficiales_1_13757362.html" target="_blank" rel="noopener">Rules reform</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Investiture. Developing. elDiario.es</span>
+        <h3>King sets consultations for 28 and 29 December, with no PP–Vox deal yet</h3>
+        <p>Felipe VI will meet the groups before proposing Feijóo as candidate. Vox backs his investiture, but a joint programme and whether Vox joins the cabinet are still open. ERC, Junts, EH Bildu, BNG and Adelante Andalucía will not attend.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/felipe-vi-convoca-ronda-consultas-investidura-28-29-diciembre-acuerdo-ahora-pp-vox_1_13757336.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Congress. elDiario.es</span>
+        <h3>New president replaces Congress’s chief legal officer</h3>
+        <p>At the Mesa’s first meeting she dismissed Fernando Galindo and appointed Sara Sieira, until now the Senate’s chief legal officer and the Madrid Assembly’s candidate for the Constitutional Court.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/alvarez-toledo-cesa-letrado-mayor-congreso-releva-candidata-pp-ayuso-constitucional_1_13756922.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Digital signalling. Bahnblogstelle</span>
+        <h3>DB orders digital signal boxes from Hitachi for the Stuttgart region</h3>
+        <p>The first orders under a 2025 framework contract will replace more than 20 old Stellwerke in the Böblingen and Waiblingen planning areas, about 160 route km served by S1, S2, S3, S6 and S60. Construction starts in 2028, with staged commissioning to the mid-2030s, as part of the Digitaler Knoten Stuttgart. No contract value was given.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268548/bahn-beauftragt-hitachi-mit-umruestung-auf-digitale-stellwerkstechnik/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Long distance. Bahnblogstelle</span>
+        <h3>Direct ICE to Vienna returns on 28 December</h3>
+        <p>After almost eleven months of corridor renovation between Nürnberg, Regensburg and Passau, ten ICE pairs a day will again run Nürnberg–Wien, one more than before the works.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268545/bahn-bietet-wieder-zehn-taegliche-ice-verbindungen-nach-wien/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Trams. Bahnblogstelle</span>
+        <h3>Darmstadt TINA trams to get vibration dampers on all bogies</h3>
+        <p>Stadler and HEAG mobilo say test runs in November showed less vibration on many sections, with mixed results elsewhere. Residents’ group „TINA – so nicht!“ wants the full measurement data published and doubts the problem is solved.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268540/heagmobilo-meldet-fortschritte-bei-tina-bahnen-buergerinitiative-bleibt-skeptisch/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Ticketing. Bahnblogstelle</span>
+        <h3>RNV Handy-Ticket app to close; Deutschlandticket moves to myVRN</h3>
+        <p>Holders in the Rhine-Neckar region must register again in myVRN between 22 and 31 January 2027, using the same email address. The new app is due from 1 February, and subscriptions continue unchanged.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268537/rnv-stellt-handy-ticket-app-2027-ein-deutschlandticket-zieht-um/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Rolling Stock World</span>
+        <h3>Končar and HŽPP near €58.7m deal for Zagreb’s TŽV Gredelj plant</h3>
+        <p>Croatia’s national operator would pay €42.6m and Končar just over €16m to buy the plant from Tatravagonka, which announced in February that it would close it. Negotiations are in their final stage.</p>
+        <div class="links"><a href="https://rollingstockworld.com/freight-cars/koncar-and-hzpp-set-to-acquire-tzv-gredelj-rolling-stock-plant-in-zagreb-from-tatravagonka/" target="_blank" rel="noopener">Read at Rolling Stock World</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Middle East. airliners.de</span>
+        <h3>Lufthansa Group extends Riyadh and Dammam suspension to 3 March</h3>
+        <p>The previous end date was 7 January. Eurowings now shows Jeddah only from late October 2027, and Abu Dhabi, Muscat and Tehran stay off the schedule, while Dubai and other routes have resumed. The airline gave no reason.</p>
+        <div class="links"><a href="https://www.airliners.de/lufthansa-group-verlaengert-flugstopp-riad-dammam/92443" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Safety. airliners.de</span>
+        <h3>NTSB: ungrooved new runway surface at Miami before FedEx MD-11 overrun</h3>
+        <p>The preliminary report says the freighter touched down about 1,000 m beyond the threshold of 26R on a freshly resurfaced section without grooves, and no NOTAM had been issued. The crew were unhurt. No cause has been determined yet.</p>
+        <div class="links"><a href="https://www.airliners.de/ntsb-legt-zwischenbericht-fedex-vorfall-miami/92452" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">US. AirlineGeeks</span>
+        <h3>Court voids part of DOT’s Reagan National slot award to Alaska</h3>
+        <p>The D.C. Circuit found that DOT wrongly excluded Frontier from two „limited incumbent“ slots used for Alaska’s DCA–San Diego service. DOT must reconsider. Alaska keeps flying the route for now.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/23/court-throws-out-dot-decision-that-gave-alaska-cross-country-route-from-reagan-national/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Weather. AirlineGeeks</span>
+        <h3>Christmas-week storm hits US travel; airlines waive change fees</h3>
+        <p>Snow across the Plains and Upper Midwest and heavy rain and wind on the East Coast peak on Wednesday. American, Delta, JetBlue and Southwest have waivers, and the FAA expects more than 305,000 flights this week.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/22/heavy-rain-snow-to-collide-with-christmas-week-travel/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Popular GitHub repos</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="24" y="4" width="56" height="13" rx="2"/><rect x="24" y="20" width="56" height="13" rx="2"/><rect x="24" y="36" width="56" height="13" rx="2"/><path d="M31 10.5h5M31 26.5h5M31 42.5h5M54 10.5h19M54 26.5h19M54 42.5h19"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Rust. GitHub, gitstock</span>
+        <h3>Ray-lea/Argus: a modern Windows task manager</h3>
+        <p>Built in Rust with GPUI Kit, it combines process trees, per-core performance graphs, services, startup items, network connections and seven days of resource history. It is licensed under AGPL-3.0. It topped the 23 December weekly snapshot on gitstock with about 11,700 new stars, for 34,558 in total.</p>
+        <div class="links"><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener">Repo</a><a href="https://gitstock.org/trending/weekly/2026-12-23" target="_blank" rel="noopener">gitstock snapshot</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">TypeScript. GitHub, gitstock</span>
+        <h3>Leonxlnx/cinetic: a skill for coding agents that makes launch films</h3>
+        <p>It lets agents such as Claude Code or Codex create motion-design videos with Remotion or HyperFrames. It uses a library of 273 techniques, sound design and automated quality checks, and it is MIT-licensed. The snapshot shows about 8,000 new stars this week.</p>
+        <div class="links"><a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Repo</a><a href="https://gitstock.org/trending/weekly/2026-12-23" target="_blank" rel="noopener">gitstock snapshot</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rust. GitHub, gitstock</span>
+        <h3>fastrepl/anarlog: a local-first AI meeting notetaker</h3>
+        <p>An open-source alternative to Granola, built with Tauri. It records without a bot joining the call, can transcribe on-device and works with local models via Ollama or LM Studio. The core app is MIT-licensed. The snapshot shows about 2,800 new stars this week.</p>
+        <div class="links"><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">Repo</a><a href="https://gitstock.org/trending/weekly/2026-12-23" target="_blank" rel="noopener">gitstock snapshot</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC News, El País, La Vanguardia and Der Spiegel were blocked to my tools this morning, and Reuters, AP, Süddeutsche Zeitung, Die Zeit and RTVE could not be read either. World news therefore relies on ZDFheute and Anadolu’s briefing, German news on ZDFheute, and Spanish news on elDiario.es. Most pages were stored copies from 23 December, so overnight developments may be missing.</p>
+    <p><strong>Developing:</strong> The Ukraine truce is only hours old, and the reports of drone activity are unconfirmed. PP–Vox talks are still under way ahead of the king’s consultations.</p>
+    <p><strong>Attribution:</strong> The Starship item relies on Anadolu and Drive Tesla, as no listed outlet could be read. A report of Clint Eastwood’s death appeared only in Anadolu’s briefing, citing The New York Times, and is left out because I could not confirm it. Zughalt and airliners.de had no fully dated new items; Eurailpress and Railcolor News were not checked.</p>
+    <p><strong>GitHub:</strong> GitHub’s own Trending page returned only an outdated stored copy. The star figures therefore come from gitstock’s 23 December weekly snapshot, and the descriptions from the repositories’ README pages, which were older stored copies. One adult-content repository and a hacking agent in the snapshot are left out.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.zdfheute.de/politik/ausland/waffenruhe-weihnachten-in-kraft-ukraine-krieg-russland-100.html" target="_blank" rel="noopener">ZDFheute: US-brokered Christmas truce takes effect in Ukraine</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/treffen-trump-eisenkot-israel-usa-100.html" target="_blank" rel="noopener">ZDFheute: Trump–Eisenkot meeting</a></li>
+      <li><a href="https://www.aa.com.tr/en/world/morning-briefing-dec-23-2026/4167999" target="_blank" rel="noopener">Anadolu: morning briefing, 23 December</a></li>
+      <li><a href="https://driveteslacanada.ca/news/spacex-starship-flight-16-ship-catch/" target="_blank" rel="noopener">Drive Tesla: SpaceX recovers both Starship stages on the 16th test flight</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/afd-waffenerlaubnis-sachsen-anhalt-100.html" target="_blank" rel="noopener">ZDFheute: AfD interior minister halts gun-permit withdrawals for AfD members</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/fdp-afd-abstimmung-zusammenarbeit-100.html" target="_blank" rel="noopener">ZDFheute: FDP members back passing motions even with AfD votes</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/steinmeier-weihnachten-ansprache-dankbarkeit-100.html" target="_blank" rel="noopener">ZDFheute: Steinmeier’s last Christmas address calls for gratitude against hate</a></li>
+      <li><a href="https://www.eldiario.es/politica/congreso-elige-cayetana-alvarez-toledo-presidenta_1_13755332.html" target="_blank" rel="noopener">elDiario.es: Álvarez de Toledo elected Congress president; PP and Vox control the Mesa</a></li>
+      <li><a href="https://www.eldiario.es/politica/pp-vox-prometen-reforma-profundidad-congreso-ponen-diana-lenguas-cooficiales_1_13757362.html" target="_blank" rel="noopener">elDiario.es: PP and Vox plan Congress rules reform</a></li>
+      <li><a href="https://www.eldiario.es/politica/felipe-vi-convoca-ronda-consultas-investidura-28-29-diciembre-acuerdo-ahora-pp-vox_1_13757336.html" target="_blank" rel="noopener">elDiario.es: King sets consultations for 28 and 29 December, with no PP–Vox deal yet</a></li>
+      <li><a href="https://www.eldiario.es/politica/alvarez-toledo-cesa-letrado-mayor-congreso-releva-candidata-pp-ayuso-constitucional_1_13756922.html" target="_blank" rel="noopener">elDiario.es: New president replaces Congress’s chief legal officer</a></li>
+      <li><a href="https://bahnblogstelle.com/268548/bahn-beauftragt-hitachi-mit-umruestung-auf-digitale-stellwerkstechnik/" target="_blank" rel="noopener">Bahnblogstelle: DB orders digital signal boxes from Hitachi for the Stuttgart region</a></li>
+      <li><a href="https://bahnblogstelle.com/268545/bahn-bietet-wieder-zehn-taegliche-ice-verbindungen-nach-wien/" target="_blank" rel="noopener">Bahnblogstelle: Direct ICE to Vienna returns on 28 December</a></li>
+      <li><a href="https://bahnblogstelle.com/268540/heagmobilo-meldet-fortschritte-bei-tina-bahnen-buergerinitiative-bleibt-skeptisch/" target="_blank" rel="noopener">Bahnblogstelle: Darmstadt TINA trams to get vibration dampers on all bogies</a></li>
+      <li><a href="https://bahnblogstelle.com/268537/rnv-stellt-handy-ticket-app-2027-ein-deutschlandticket-zieht-um/" target="_blank" rel="noopener">Bahnblogstelle: RNV Handy-Ticket app to close; Deutschlandticket moves to myVRN</a></li>
+      <li><a href="https://rollingstockworld.com/freight-cars/koncar-and-hzpp-set-to-acquire-tzv-gredelj-rolling-stock-plant-in-zagreb-from-tatravagonka/" target="_blank" rel="noopener">Rolling Stock World: Končar and HŽPP near €58.7m deal for Zagreb’s TŽV Gredelj plant</a></li>
+      <li><a href="https://www.airliners.de/lufthansa-group-verlaengert-flugstopp-riad-dammam/92443" target="_blank" rel="noopener">airliners.de: Lufthansa Group extends Riyadh and Dammam suspension to 3 March</a></li>
+      <li><a href="https://www.airliners.de/ntsb-legt-zwischenbericht-fedex-vorfall-miami/92452" target="_blank" rel="noopener">airliners.de: NTSB: ungrooved new runway surface at Miami before FedEx MD-11 overrun</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/23/court-throws-out-dot-decision-that-gave-alaska-cross-country-route-from-reagan-national/" target="_blank" rel="noopener">AirlineGeeks: Court voids part of DOT’s Reagan National slot award to Alaska</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/22/heavy-rain-snow-to-collide-with-christmas-week-travel/" target="_blank" rel="noopener">AirlineGeeks: Christmas-week storm hits US travel; airlines waive change fees</a></li>
+      <li><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener">GitHub: Ray-lea/Argus</a></li>
+      <li><a href="https://gitstock.org/trending/weekly/2026-12-23" target="_blank" rel="noopener">gitstock: weekly trending snapshot, 23 December</a></li>
+      <li><a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">GitHub: Leonxlnx/cinetic</a></li>
+      <li><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">GitHub: fastrepl/anarlog</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
