@@ -1,0 +1,345 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:search" content="A private morning news page laid out like a transit line, with six stops: world headlines, German politics, Spanish politics, rail and public transport, aviation and a weekday tech topic. Each stop has short story cards with source links, followed by edition notes and a sources list. Also known as a daily news digest or morning briefing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Friday 25 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Best of week</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Ukraine. Developing. AP via PBS</span>
+        <h3>Ukraine and Russia trade violation claims as Christmas truce holds shakily</h3>
+        <p>The US-brokered 48-hour truce began at 23:01 on Wednesday and runs to 23:01 on Christmas Day. Both sides accused each other of breaches on Thursday, which AP could not verify. Zelensky said Russia used FPV drones and artillery but no missiles or glide bombs. A Russian barrage before the truce killed 17 people. US European Command is monitoring, and European leaders want one continuous ceasefire to 8 January.</p>
+        <div class="links"><a href="https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire" target="_blank" rel="noopener">Read at PBS (AP)</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Pakistan. ZDFheute</span>
+        <h3>Suicide bombing at a funeral in Khyber kills at least 27</h3>
+        <p>An attacker detonated an explosive vest at a funeral in the Bara area of northwest Pakistan, officials say, injuring dozens more. No group had claimed it, and the Pakistani Taliban denied involvement. It came days after Pakistan bombed targets in Afghanistan.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/pakistan-anschlag-tote-verletzte-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">United Nations. ZDFheute</span>
+        <h3>Catherine Pollard becomes first woman to lead the UN, as acting Secretary-General</h3>
+        <p>The General Assembly confirmed the Guyanese diplomat for 1 January to 28 February 2027, after the Security Council deadlocked on a permanent successor to António Guterres. The search continues during her term.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/catherine-pollard-kommissarische-un-generalsekretaerin-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Serbia. ZDFheute</span>
+        <h3>Student List nominates ex-central banker Dejan Šoškić as prime minister</h3>
+        <p>The movement won 140 of 250 seats in October. No parliamentary vote is scheduled yet, and it first wants to cut ministries from 30 to 20. The presidential election is on 27 December.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/serbien-studentenliste-ministerpraesident-dejan-soskic-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">AfD ban debate. ZDFheute</span>
+        <h3>Merz rejects the Bundesrat’s call for a federal-state working group on an AfD ban</h3>
+        <p>Twelve of 16 states voted for the group, including five CDU-led states. Merz said: „Es wird eine solche Arbeitsgruppe zwischen den Ländern und dem Bund nicht geben.“ He argued the Bundesrat can file a ban application itself. Interior Minister Dobrindt proposes a six-judge expert panel instead. SPD, Greens and Left criticised the decision.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/bund-laender-arbeitsgruppe-afd-verbotsverfahren-merz-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Security. Developing. ZDFheute</span>
+        <h3>Two Latvians held over a suspected arson plot on a drone-turbine maker in Baden</h3>
+        <p>They were arrested near the firm CAT in Ballrechten-Dottingen, where investigators found pyrotechnics and fuel for Molotov cocktails. Both are in custody on suspicion of preparing a terrorist offence. Investigators have „foreign powers“ in view, but a Russian link is unproven.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/cat-anschlag-ballrechten-dottingen-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Energy. ZDFheute</span>
+        <h3>Greens-commissioned study expects winter wholesale power prices to double</h3>
+        <p>Montel forecasts about €195 per MWh for October to February, up from about €97, driven by gas prices. Mainly dynamic tariffs and new contracts are affected. Michael Kellner blamed Minister Katherina Reiche; her ministry says renewables expansion remains „das wichtigste Instrument“.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/strompreis-gruene-reiche-winter-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Monarchy. elDiario.es</span>
+        <h3>Felipe VI calls for protecting migrants’ basic rights in his Christmas speech</h3>
+        <p>Speaking as PP and Vox negotiate a government programme, the king urged respect for „la dignidad de los inmigrantes y la protección de sus derechos básicos“. He also cited the Adamuz and Urda rail tragedies, the housing crisis and a „sensación de deterioro del Estado del bienestar“.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/rey-reclama-proteger-derechos-basicos-inmigrantes-plena-ofensiva-derechas_1_13758407.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Investigation. elDiario.es</span>
+        <h3>Police ask Supreme Court to examine whether a businessman funded Alvise’s 2024 campaign</h3>
+        <p>A Policía Nacional report names Nyesa shareholder Mariano Schoendorff, whose partner Nora Junco became an MEP on Alvise’s list. It raises suspected illegal funding of Se Acabó La Fiesta to €202,000. The influence motive is „pendiente de corroboración“, and Junco’s circle denies it.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/policia-sospecha-gran-empresario-inmobiliario-financio-alvise-influencia-parlamento-europeo_1_13756630.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Congress. elDiario.es live blog</span>
+        <h3>PSOE accuses new Congress president of „rencor“ over group funding cut</h3>
+        <p>PSOE’s Alfonso Rodríguez Gómez de Celis attacked Álvarez de Toledo’s plan to halve monthly funding for parliamentary groups. The king’s consultations on Feijóo’s investiture begin on Monday, with no PP–Vox programme agreed yet.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/ultima-hora-actualidad-politica-directo_6_13757572.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Bavaria. Press release, Railcolor News</span>
+        <h3>DB Regio wins Allgäu tilting network; Bavaria plans 93 Alstom battery tilting trains</h3>
+        <p>Bavaria’s transport ministry signed the „Neigetechnik Allgäu“ contract (Dec 2029–Dec 2041) with DB Regio. Thirty-four battery tilting trains will replace diesel units from the end of 2033, with 59 more planned for Franken and the Oberpfalz. Hydrogen was dropped because battery range improved, and DB InfraGO must deliver charging sections.</p>
+        <div class="links"><a href="https://stmb.bayern.de/med/pressemitteilungen/pressearchiv/2026/165/index.php" target="_blank" rel="noopener">Ministry press release</a><a href="https://railcolornews.com/2026/12/22/db-regio-to-order-93-alstom-tilting-battery-trains-for-bavaria/" target="_blank" rel="noopener">Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Locomotives. Railcolor News</span>
+        <h3>ELL orders Vectron X Dual Mode Light locomotives from Siemens</h3>
+        <p>European Locomotive Leasing ordered 30 units with options for 30 more, the first such deal with a leasing company. First deliveries are due in 2028. The full article is paywalled.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/23/siemens-mobility-secures-major-vectron-x-dual-mode-light-order-from-ell/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">S-Bahn. Zughalt</span>
+        <h3>105 Siemens Mireo City trains ordered for S-Bahn Rhein-Main</h3>
+        <p>DB Regio’s order, worth over €1 billion, covers S3 to S6 from December 2033. It is the first call-off under a DB–Siemens framework deal.</p>
+        <div class="links"><a href="https://www.zughalt.de/2026/12/neue-zuege-fuer-die-s-bahn-rhein-main/" target="_blank" rel="noopener">Read at Zughalt</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Fares. Bahnblogstelle</span>
+        <h3>Augsburg’s AVV grows by 200,000 residents on 1 January</h3>
+        <p>Donau-Ries and all of Dillingen join, with one fare across the area. It is an interim step toward merging with Munich’s MVV.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268596/verbundgebiet-des-avv-waechst-um-mehr-als-200-000-menschen/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Safety. Bahnblogstelle</span>
+        <h3>17-year-old rides 150 km on an ICE coupling from Hamburg to Hannover</h3>
+        <p>Staff spotted him at Hannover Hbf with an action camera and ski goggles. The Bundespolizei is investigating and warns trainsurfing can be fatal.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268594/lebensgefahr-17-jaehriger-faehrt-150-kilometer-auf-ice-kupplung-mit/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Rolling Stock World</span>
+        <h3>Kazakhstan pulls new Stadler coaches from routes after faults</h3>
+        <p>KTZ withdrew the coaches from Astana–Atyrau and Astana–Semey after heating, air-con and toilet problems. Stadler blames fuel quality for the generator coaches; lab tests are pending.</p>
+        <div class="links"><a href="https://rollingstockworld.com/passenger-cars/kazakhstan-begins-restricting-operation-of-stadler-coaches-due-to-technical-problems/" target="_blank" rel="noopener">Read at Rolling Stock World</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Safety. aeroTELEGRAPH</span>
+        <h3>Swiss Graz A220 accident: engine-failure cause found, smoke hoods faulted</h3>
+        <p>Switzerland’s Sust says in an interim report it knows what caused the PW1500G failure and the smoke, but has not published it yet. It found several deficiencies in the Collins smoke hoods. A flight attendant died after the December 2024 emergency landing, and the final report slips to mid-2027.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/sicherheit/toedlicher-unfall-von-airbus-a220-von-swiss-in-graz-ursache-fuer-triebwerksausfall/765v4yr" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>Riga airport prepares for a possible Air Baltic collapse</h3>
+        <p>Air Baltic, in Chapter 11 since September, carries about 58% of Riga’s passengers. The airport has an emergency plan and has sounded out other airlines, and it is owed €12.5 million.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/flughaefen/flughafen-riga-entwickelt-notfallplan-fuer-moeglichen-ausfall-von-air-baltic/x2xrktn" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Mexico. AirlineGeeks</span>
+        <h3>Mexico approves the Volaris–Viva merger, with conditions</h3>
+        <p>Both will keep their brands under a new holding company and must keep domestic routes and crew levels. Closing is expected in 2027.</p>
+        <div class="links"><a href="https://airlinegeeks.com/2026/12/22/mexico-approves-volaris-viva-merger/" target="_blank" rel="noopener">Read at AirlineGeeks</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airports. airliners.de</span>
+        <h3>Lebanon opens a second international airport at Kleiat</h3>
+        <p>The northern airport started with a flight to Cairo. Capacity is 350,000 passengers a year, expandable to 1.2 million.</p>
+        <div class="links"><a href="https://www.airliners.de/libanon-zweiten-internationalen-flughafen-betrieb/92460" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Best of the week</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="24" y="4" width="56" height="13" rx="2"/><rect x="24" y="20" width="56" height="13" rx="2"/><rect x="24" y="36" width="56" height="13" rx="2"/><path d="M31 10.5h5M31 26.5h5M31 42.5h5M54 10.5h19M54 26.5h19M54 42.5h19"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Homelab security. LWN, OpenWrt</span>
+        <h3>OpenWrt 25.12.7 fixes a root-level hole in the web interface</h3>
+        <p>A uHTTPd flaw let anyone who can reach the web interface run commands as root without logging in. The default firewall blocks it from the WAN, so the risk is from the LAN or other reachable networks. Updating is strongly recommended.</p>
+        <div class="links"><a href="https://lwn.net/Articles/1115634/" target="_blank" rel="noopener">Read at LWN</a><a href="https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html" target="_blank" rel="noopener">OpenWrt announcement</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Self-hosting. LWN, Forgejo</span>
+        <h3>Forgejo: disable Actions until an unpatched flaw is fixed</h3>
+        <p>Logged-in users can exploit a vulnerability in Forgejo Actions. Few details are public and there is no fix date yet.</p>
+        <div class="links"><a href="https://lwn.net/Articles/1115798/" target="_blank" rel="noopener">Read at LWN</a><a href="https://floss.social/@forgejo/117831604053194879" target="_blank" rel="noopener">Forgejo announcement</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Open source. Phoronix</span>
+        <h3>LZ4 1.12 is faster, but its maintainers warn about AI contributions</h3>
+        <p>Over 300 commits in six weeks brought faster decompression and checksums. The release notes describe „a deluge of AI-generated requests“ and say the review load „is not sustainable in the long term“.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/LZ4-1.12-Released" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC News, Der Spiegel and Die Zeit were blocked to my tools, and Reuters, Süddeutsche Zeitung, RTVE, El País and La Vanguardia were not read. World and German news rely on ZDFheute and AP (via PBS), Spanish news on elDiario.es. Most pages were stored copies from 24 December, so overnight developments may be missing.</p>
+    <p><strong>Holiday window:</strong> With little news over Christmas, some items date from 21 to 23 December. Eurailpress and the airliners.de Lufthansa short-haul briefing were paywalled, so they are not used.</p>
+    <p><strong>Developing:</strong> The Ukraine truce ends tonight and violation claims are unverified. A Russian link to the Baden plot is unproven. PP–Vox talks are still open; a regional outlet reports Feijóo aims for an investiture in the week of 11 January, which no listed source confirms.</p>
+    <p><strong>Left out:</strong> Joachim Gauck’s criticism of Merz is left out because ZDF’s report rests largely on an interview in an excluded outlet. The ELL locomotive item relies on Railcolor’s public summary only.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire" target="_blank" rel="noopener">PBS (AP): Ukraine and Russia trade violation claims as Christmas truce holds shakily</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/pakistan-anschlag-tote-verletzte-100.html" target="_blank" rel="noopener">ZDFheute: Suicide bombing at a funeral in Khyber kills at least 27</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/catherine-pollard-kommissarische-un-generalsekretaerin-100.html" target="_blank" rel="noopener">ZDFheute: Catherine Pollard becomes first woman to lead the UN, as acting Secretary-General</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/serbien-studentenliste-ministerpraesident-dejan-soskic-100.html" target="_blank" rel="noopener">ZDFheute: Student List nominates ex-central banker Dejan Šoškić as prime minister</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/bund-laender-arbeitsgruppe-afd-verbotsverfahren-merz-100.html" target="_blank" rel="noopener">ZDFheute: Merz rejects the Bundesrat’s call for a federal-state working group on an AfD ban</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/cat-anschlag-ballrechten-dottingen-100.html" target="_blank" rel="noopener">ZDFheute: Two Latvians held over a suspected arson plot on a drone-turbine maker in Baden</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/strompreis-gruene-reiche-winter-100.html" target="_blank" rel="noopener">ZDFheute: Greens-commissioned study expects winter wholesale power prices to double</a></li>
+      <li><a href="https://www.eldiario.es/politica/rey-reclama-proteger-derechos-basicos-inmigrantes-plena-ofensiva-derechas_1_13758407.html" target="_blank" rel="noopener">elDiario.es: Felipe VI calls for protecting migrants’ basic rights in his Christmas speech</a></li>
+      <li><a href="https://www.eldiario.es/politica/policia-sospecha-gran-empresario-inmobiliario-financio-alvise-influencia-parlamento-europeo_1_13756630.html" target="_blank" rel="noopener">elDiario.es: Police ask Supreme Court to examine whether a businessman funded Alvise’s 2024 campaign</a></li>
+      <li><a href="https://www.eldiario.es/politica/ultima-hora-actualidad-politica-directo_6_13757572.html" target="_blank" rel="noopener">elDiario.es: PSOE accuses new Congress president of „rencor“ over group funding cut</a></li>
+      <li><a href="https://stmb.bayern.de/med/pressemitteilungen/pressearchiv/2026/165/index.php" target="_blank" rel="noopener">Ministry press release: DB Regio wins Allgäu tilting network; Bavaria plans 93 Alstom battery tilting trains</a></li>
+      <li><a href="https://railcolornews.com/2026/12/22/db-regio-to-order-93-alstom-tilting-battery-trains-for-bavaria/" target="_blank" rel="noopener">Railcolor News: DB Regio wins Allgäu tilting network; Bavaria plans 93 Alstom battery tilting trains</a></li>
+      <li><a href="https://railcolornews.com/2026/12/23/siemens-mobility-secures-major-vectron-x-dual-mode-light-order-from-ell/" target="_blank" rel="noopener">Railcolor News: ELL orders Vectron X Dual Mode Light locomotives from Siemens</a></li>
+      <li><a href="https://www.zughalt.de/2026/12/neue-zuege-fuer-die-s-bahn-rhein-main/" target="_blank" rel="noopener">Zughalt: 105 Siemens Mireo City trains ordered for S-Bahn Rhein-Main</a></li>
+      <li><a href="https://bahnblogstelle.com/268596/verbundgebiet-des-avv-waechst-um-mehr-als-200-000-menschen/" target="_blank" rel="noopener">Bahnblogstelle: Augsburg’s AVV grows by 200,000 residents on 1 January</a></li>
+      <li><a href="https://bahnblogstelle.com/268594/lebensgefahr-17-jaehriger-faehrt-150-kilometer-auf-ice-kupplung-mit/" target="_blank" rel="noopener">Bahnblogstelle: 17-year-old rides 150 km on an ICE coupling from Hamburg to Hannover</a></li>
+      <li><a href="https://rollingstockworld.com/passenger-cars/kazakhstan-begins-restricting-operation-of-stadler-coaches-due-to-technical-problems/" target="_blank" rel="noopener">Rolling Stock World: Kazakhstan pulls new Stadler coaches from routes after faults</a></li>
+      <li><a href="https://www.aerotelegraph.com/sicherheit/toedlicher-unfall-von-airbus-a220-von-swiss-in-graz-ursache-fuer-triebwerksausfall/765v4yr" target="_blank" rel="noopener">aeroTELEGRAPH: Swiss Graz A220 accident: engine-failure cause found, smoke hoods faulted</a></li>
+      <li><a href="https://www.aerotelegraph.com/flughaefen/flughafen-riga-entwickelt-notfallplan-fuer-moeglichen-ausfall-von-air-baltic/x2xrktn" target="_blank" rel="noopener">aeroTELEGRAPH: Riga airport prepares for a possible Air Baltic collapse</a></li>
+      <li><a href="https://airlinegeeks.com/2026/12/22/mexico-approves-volaris-viva-merger/" target="_blank" rel="noopener">AirlineGeeks: Mexico approves the Volaris–Viva merger, with conditions</a></li>
+      <li><a href="https://www.airliners.de/libanon-zweiten-internationalen-flughafen-betrieb/92460" target="_blank" rel="noopener">airliners.de: Lebanon opens a second international airport at Kleiat</a></li>
+      <li><a href="https://lwn.net/Articles/1115634/" target="_blank" rel="noopener">LWN: OpenWrt 25.12.7 fixes a root-level hole in the web interface</a></li>
+      <li><a href="https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html" target="_blank" rel="noopener">OpenWrt announcement: OpenWrt 25.12.7 fixes a root-level hole in the web interface</a></li>
+      <li><a href="https://lwn.net/Articles/1115798/" target="_blank" rel="noopener">LWN: Forgejo: disable Actions until an unpatched flaw is fixed</a></li>
+      <li><a href="https://floss.social/@forgejo/117831604053194879" target="_blank" rel="noopener">Forgejo announcement: Forgejo: disable Actions until an unpatched flaw is fixed</a></li>
+      <li><a href="https://www.phoronix.com/news/LZ4-1.12-Released" target="_blank" rel="noopener">Phoronix: LZ4 1.12 is faster, but its maintainers warn about AI contributions</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
