@@ -1,0 +1,312 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:search" content="A private morning news page laid out like a transit line, with six stops: world headlines, German politics, Spanish politics, rail and public transport, aviation and a weekday tech topic. Each stop has short story cards with source links, followed by edition notes and a sources list. Also known as a daily news digest or morning briefing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Saturday 26 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Ukraine. Developing. RFE/RL, CBS News</span>
+        <h3>Russia fires ballistic missiles at Kyiv an hour after the Christmas truce ends</h3>
+        <p>The US-brokered 48-hour truce expired at 23:00 Ukrainian time on 25 December. Mayor Vitali Klitschko reported explosions and said „Infrastructure sites have been hit“; injuries and damage were still unclear overnight. Russia claims more than 3,000 Ukrainian breaches during the truce and rejected calls to extend it. Short truces are planned for 31 December to 1 January and 6 to 7 January.</p>
+        <div class="links"><a href="https://www.rferl.org/a/russia-ukraine-ceasefire-finland-airspace-violation-nato/33927967.html" target="_blank" rel="noopener">Read at RFE/RL</a><a href="https://www.cbsnews.com/news/russia-ukraine-christmas-ceasefire-ends-attacks/" target="_blank" rel="noopener">CBS News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Finland. ZDFheute, RFE/RL</span>
+        <h3>Stubb: object shot down over Finland was very likely a Russian cruise missile</h3>
+        <p>President Alexander Stubb said it carried explosives but there is no reason to think Finland was targeted; the investigation continues. Late on 25 December, Finland reported a new suspected airspace violation off Porvoo, likely by a Russian military aircraft, and summoned Russia’s ambassador, according to RFE/RL. The Kremlin will not comment until an investigation is done.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/russland-finnland-rakete-sprengstoff-100.html" target="_blank" rel="noopener">Read at ZDFheute</a><a href="https://www.rferl.org/a/russia-ukraine-ceasefire-finland-airspace-violation-nato/33927967.html" target="_blank" rel="noopener">RFE/RL</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Cuba. ZDFheute</span>
+        <h3>Trump says he will decide „in the coming weeks“ on military action against Cuba</h3>
+        <p>He ruled out an invasion before the end of 2026. US exercises took place near Cuba this week, and Cuba’s president Miguel Díaz-Canel says the island is at a high level of combat readiness.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/trump-kuba-militaer-einsatz-entscheidung-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Peru. ZDFheute</span>
+        <h3>Andes landslide in San Gabán kills at least 64</h3>
+        <p>The slide hit buses and cars on a road in Carabaya province on Monday. Civil protection agency Indeci says 60 people are missing.</p>
+        <div class="links"><a href="https://www.zdfheute.de/panorama/peru-opferzahl-erdrutsch-anden-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Vatican. ZDFheute (Reuters)</span>
+        <h3>Pope Leo XIV’s Urbi et Orbi focuses on children in Ukraine, Gaza and Sudan</h3>
+        <p>He spoke of „serious violations of international humanitarian law“ in many conflicts and called for an awakening of conscience.</p>
+        <div class="links"><a href="https://www.zdfheute.de/panorama/papst-leo-weihnachtspredigt-ki-gefahren-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Federal President. ZDFheute</span>
+        <h3>Steinmeier’s last Christmas address: gratitude against hatred and outrage</h3>
+        <p>His term ends in March. He said „Vielfalt ist keine Last, sie ist unsere Stärke“ and that democracy is stronger than some think because „so viele sie tragen“. He thanked people working through the holidays.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/steinmeier-weihnachten-ansprache-dankbarkeit-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">FDP. ZDFheute</span>
+        <h3>FDP members back pushing motions even if they pass only with AfD votes</h3>
+        <p>In the „Rote Linien statt Brandmauern“ survey, 76.3% voted yes on a 24.8% turnout. Secretary-General Martin Hagen says this is no move towards the AfD; coalitions with extreme parties stay excluded. Marie-Agnes Strack-Zimmermann had campaigned for a no.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/fdp-afd-abstimmung-zusammenarbeit-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Health. ZDFheute (dpa)</span>
+        <h3>GPs and Sozialverband criticise new insurer calls to people on Krankengeld</h3>
+        <p>From 1 January 2027, health insurers may contact Krankengeld recipients without prior consent unless they object. The GP association wants phone calls banned and only written contact allowed.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/hausaerzte-krankengeld-versicherte-druck-krankenkassen-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Investiture. elDiario.es</span>
+        <h3>King’s investiture consultations on Monday and Tuesday, still no PP–Vox deal</h3>
+        <p>Felipe VI meets UPN, PNV, Compromís and Ada Colau on 28 December, then Armengol for the PSOE, Abascal and finally Feijóo on 29 December. ERC, Junts, EH Bildu, BNG and Adelante Andalucía will not attend. Vox backs Feijóo, but a joint programme and Vox seats in government are still open.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/felipe-vi-convoca-ronda-consultas-investidura-28-29-diciembre-acuerdo-ahora-pp-vox_1_13757336.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Courts. elDiario.es</span>
+        <h3>Judge opens inquiry into Badalona mayor Albiol over remarks about migrants</h3>
+        <p>She admitted a complaint by Guanyem Badalona and the CUP and asked the Mossos for a report, saying the facts could be a „delito de discriminación“. He is not yet a suspect; because he is now a deputy, she would have to pass the case on if he became one.</p>
+        <div class="links"><a href="https://www.eldiario.es/catalunya/jueza-badalona-investiga-albiol-declaraciones-migrantes-b9_1_13757634.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Courts. elDiario.es</span>
+        <h3>Anti-corruption prosecutors want the Zapatero jewels case returned to judge Ismael Moreno</h3>
+        <p>Judge Calama had refused to charge the former prime minister over Saudi gifts from 2007. He will rule on jurisdiction only once a related dismissal is final.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/anticorrupcion-pide-calama-deje-caso-zapatero-devuelva-ismael-moreno-cuestion-competencia_1_13754707.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Safety. Tagesspiegel (dpa)</span>
+        <h3>More than 3,100 attacks on rail staff from January to October</h3>
+        <p>Bundespolizei figures show a rise from 2,650 in the same period of 2025, including over 1,200 bodily-harm cases. DB is raising its security budget to €245 million a year from 2027; EVG says bodycams are not enough and wants two staff on every train.</p>
+        <div class="links"><a href="https://www.tagesspiegel.de/gesellschaft/panorama/dpa-erste-bilanz-2026-mehr-als-3100-angriffe-auf-bahn-beschaftigte-16450973.html" target="_blank" rel="noopener">Read at Tagesspiegel</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Travel. DB press release</span>
+        <h3>DB expects return-journey peak on Sunday 27 December</h3>
+        <p>Deutsche Bahn expects about 5% more Christmas passengers on ICE and IC trains than last year and is adding staff at major stations.</p>
+        <div class="links"><a href="https://www.deutschebahn.com/de/presse/Newsblog-12829716" target="_blank" rel="noopener">DB newsblog</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Infrastructure. Bahnblogstelle</span>
+        <h3>Potsdam–Werder line reopens after fatal ICE level-crossing crash</h3>
+        <p>Two people in a car died. DB replaced about 1,000 sleepers and repaired signalling, and ICEs stop at Potsdam Hbf again.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268608/nach-unfall-zwischen-ice-und-pkw-reparaturen-an-strecke-abgeschlossen/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Night trains. Railcolor News</span>
+        <h3>European Sleeper adds Eindhoven, Breda and Antwerp to its Brussels–Milan night train</h3>
+        <p>The train, which crosses Germany and Switzerland, runs three times a week each way.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/24/new-route-european-sleeper-connects-eindhoven-with-milan/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Trams. Urban Transport Magazine</span>
+        <h3>Jaén’s tram finally opens, 15 years after a halted trial</h3>
+        <p>The 4.7 km line with 10 stops opened on 23 December, using five 20-year-old Alstom Citadis 302 trams originally built for Madrid’s Metro Ligero.</p>
+        <div class="links"><a href="https://www.urban-transport-magazine.com/es-ist-endlich-soweit-die-strassenbahn-jaen-nimmt-den-betrieb-auf/" target="_blank" rel="noopener">Read at UTM</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Weather. ZDFheute</span>
+        <h3>US winter storm cancels more than 740 Christmas flights</h3>
+        <p>New York’s JFK, LaGuardia and Newark were hit hardest, with about 7,400 delays nationwide per FlightAware and nearly 195,000 customers without power.</p>
+        <div class="links"><a href="https://www.zdfheute.de/panorama/usa-stromausfaelle-weihnachten-wintersturm-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Canaries. aeroTELEGRAPH</span>
+        <h3>Calima and crosswinds stop 18 flights landing on Lanzarote on Christmas Eve</h3>
+        <p>Most diverted to Gran Canaria and Tenerife, including Condor and Eurowings flights from Düsseldorf. Aena advises checking flight status before travelling.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/flugchaos-an-heiligabend-auf-lanzarote-auch-condor-und-eurowings-muessen-ausweichen/g1m39ds" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Safety. aeroTELEGRAPH</span>
+        <h3>Swiss A330 diverts to Baku after a pilot falls ill</h3>
+        <p>Flight LX147 from Delhi to Zurich landed safely; the 220 passengers were rebooked.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/sicherheit/pilot-erkrankt-waehrend-flug-airbus-a330-von-swiss-muss-ungeplant-in-baku-landen/ygt7ym2" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. airliners.de</span>
+        <h3>Vietjet Australia receives its first Boeing 737 Max 8</h3>
+        <p>It plans interstate flights from early 2027, pending regulatory approval. Vietjet licenses its brand but holds no stake.</p>
+        <div class="links"><a href="https://www.airliners.de/vietjet-australia-erste-boeing-737-max-8-start-2027/92477" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC News, AP, RTVE, El País and La Vanguardia were blocked to my tools, and Reuters, Süddeutsche Zeitung, Die Zeit and Der Spiegel were not read. World and German news rely on ZDFheute, RFE/RL and CBS News, Spanish news on elDiario.es. Most pages were stored copies from 25 December.</p>
+    <p><strong>Holiday window:</strong> With little news over Christmas, several items date from 21 to 24 December. Railcolor’s 25 December news brief was paywalled, so it is not used.</p>
+    <p><strong>Developing:</strong> Casualties and damage from the Kyiv strikes were not yet known. Finland’s investigation is ongoing. PP–Vox talks are still open; a regional outlet reports a planned investiture vote on 12 January, which no listed source confirms.</p>
+    <p><strong>Weekend:</strong> No topic of the day on Saturdays and Sundays.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.rferl.org/a/russia-ukraine-ceasefire-finland-airspace-violation-nato/33927967.html" target="_blank" rel="noopener">RFE/RL: Russia fires ballistic missiles at Kyiv an hour after the Christmas truce ends</a></li>
+      <li><a href="https://www.cbsnews.com/news/russia-ukraine-christmas-ceasefire-ends-attacks/" target="_blank" rel="noopener">CBS News: Russia fires ballistic missiles at Kyiv an hour after the Christmas truce ends</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/russland-finnland-rakete-sprengstoff-100.html" target="_blank" rel="noopener">ZDFheute: Stubb: object shot down over Finland was very likely a Russian cruise missile</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/trump-kuba-militaer-einsatz-entscheidung-100.html" target="_blank" rel="noopener">ZDFheute: Trump says he will decide „in the coming weeks“ on military action against Cuba</a></li>
+      <li><a href="https://www.zdfheute.de/panorama/peru-opferzahl-erdrutsch-anden-100.html" target="_blank" rel="noopener">ZDFheute: Andes landslide in San Gabán kills at least 64</a></li>
+      <li><a href="https://www.zdfheute.de/panorama/papst-leo-weihnachtspredigt-ki-gefahren-100.html" target="_blank" rel="noopener">ZDFheute: Pope Leo XIV’s Urbi et Orbi focuses on children in Ukraine, Gaza and Sudan</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/steinmeier-weihnachten-ansprache-dankbarkeit-100.html" target="_blank" rel="noopener">ZDFheute: Steinmeier’s last Christmas address: gratitude against hatred and outrage</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/fdp-afd-abstimmung-zusammenarbeit-100.html" target="_blank" rel="noopener">ZDFheute: FDP members back pushing motions even if they pass only with AfD votes</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/hausaerzte-krankengeld-versicherte-druck-krankenkassen-100.html" target="_blank" rel="noopener">ZDFheute: GPs and Sozialverband criticise new insurer calls to people on Krankengeld</a></li>
+      <li><a href="https://www.eldiario.es/politica/felipe-vi-convoca-ronda-consultas-investidura-28-29-diciembre-acuerdo-ahora-pp-vox_1_13757336.html" target="_blank" rel="noopener">elDiario.es: King’s investiture consultations on Monday and Tuesday, still no PP–Vox deal</a></li>
+      <li><a href="https://www.eldiario.es/catalunya/jueza-badalona-investiga-albiol-declaraciones-migrantes-b9_1_13757634.html" target="_blank" rel="noopener">elDiario.es: Judge opens inquiry into Badalona mayor Albiol over remarks about migrants</a></li>
+      <li><a href="https://www.eldiario.es/politica/anticorrupcion-pide-calama-deje-caso-zapatero-devuelva-ismael-moreno-cuestion-competencia_1_13754707.html" target="_blank" rel="noopener">elDiario.es: Anti-corruption prosecutors want the Zapatero jewels case returned to judge Ismael Moreno</a></li>
+      <li><a href="https://www.tagesspiegel.de/gesellschaft/panorama/dpa-erste-bilanz-2026-mehr-als-3100-angriffe-auf-bahn-beschaftigte-16450973.html" target="_blank" rel="noopener">Tagesspiegel: More than 3,100 attacks on rail staff from January to October</a></li>
+      <li><a href="https://www.deutschebahn.com/de/presse/Newsblog-12829716" target="_blank" rel="noopener">DB newsblog: DB expects return-journey peak on Sunday 27 December</a></li>
+      <li><a href="https://bahnblogstelle.com/268608/nach-unfall-zwischen-ice-und-pkw-reparaturen-an-strecke-abgeschlossen/" target="_blank" rel="noopener">Bahnblogstelle: Potsdam–Werder line reopens after fatal ICE level-crossing crash</a></li>
+      <li><a href="https://railcolornews.com/2026/12/24/new-route-european-sleeper-connects-eindhoven-with-milan/" target="_blank" rel="noopener">Railcolor News: European Sleeper adds Eindhoven, Breda and Antwerp to its Brussels–Milan night train</a></li>
+      <li><a href="https://www.urban-transport-magazine.com/es-ist-endlich-soweit-die-strassenbahn-jaen-nimmt-den-betrieb-auf/" target="_blank" rel="noopener">UTM: Jaén’s tram finally opens, 15 years after a halted trial</a></li>
+      <li><a href="https://www.zdfheute.de/panorama/usa-stromausfaelle-weihnachten-wintersturm-100.html" target="_blank" rel="noopener">ZDFheute: US winter storm cancels more than 740 Christmas flights</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/flugchaos-an-heiligabend-auf-lanzarote-auch-condor-und-eurowings-muessen-ausweichen/g1m39ds" target="_blank" rel="noopener">aeroTELEGRAPH: Calima and crosswinds stop 18 flights landing on Lanzarote on Christmas Eve</a></li>
+      <li><a href="https://www.aerotelegraph.com/sicherheit/pilot-erkrankt-waehrend-flug-airbus-a330-von-swiss-muss-ungeplant-in-baku-landen/ygt7ym2" target="_blank" rel="noopener">aeroTELEGRAPH: Swiss A330 diverts to Baku after a pilot falls ill</a></li>
+      <li><a href="https://www.airliners.de/vietjet-australia-erste-boeing-737-max-8-start-2027/92477" target="_blank" rel="noopener">airliners.de: Vietjet Australia receives its first Boeing 737 Max 8</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
