@@ -1,0 +1,327 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:search" content="A private morning news page laid out like a transit line, with six stops: world headlines, German politics, Spanish politics, rail and public transport, aviation and a weekday tech topic. Each stop has short story cards with source links, followed by edition notes and a sources list. Also known as a daily news digest or morning briefing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Sunday 27 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Ukraine. Developing. ZDFheute, RFE/RL</span>
+        <h3>Zelensky warns of a massive Russian attack before New Year after strikes resume</h3>
+        <p>Russia attacked less than an hour after the US-brokered Christmas truce ended, with 11 ballistic missiles and dozens of drones aimed at energy sites, Zelensky said; at least 3,000 Kyiv apartment blocks were left without heating. Casualty figures differ: ZDFheute reports at least three dead, RFE/RL two dead and at least 19 injured. Moscow rejected Ukraine’s proposal for a ceasefire through Orthodox Christmas.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/waffenruhe-weihnachten-beendet-ukraine-krieg-russland-100.html" target="_blank" rel="noopener">Read at ZDFheute</a><a href="https://www.rferl.org/a/russia-ukraine-ceasefire-finland-airspace-violation-nato/33927967.html" target="_blank" rel="noopener">RFE/RL</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Poland. ZDFheute</span>
+        <h3>Suspected Russian drone crashes in eastern Poland</h3>
+        <p>It flew about 20 km over Poland and came down near Hrubieszów. Poland’s Operational Command said the incursion was most likely unintentional, probably caused by Ukrainian electronic warfare.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/polen-drohne-luftraum-ukraine-krieg-russland-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Serbia. ZDFheute</span>
+        <h3>Serbia elects a new president today</h3>
+        <p>Radomir Saičić, the candidate of the Studentenliste that won October’s parliamentary election, leads the polls; a win would end the „Ära Vučić“. He is pro-Western but opposes sanctions on Russia and wants a referendum on EU accession. Vučić has called for a boycott.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/serbien-praesidentschaftswahl-studentenliste-radomir-saicic--vucic-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Israel. ZDFheute (dpa)</span>
+        <h3>Riots at third Saturday protest against PM Eisenkot’s government</h3>
+        <p>Thousands demonstrated in Tel Aviv, backed by opposition leader Benjamin Netanyahu, over the minority government’s reliance on Arab parties’ votes. Police doubled their deployment to about 2,000 officers.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/israel-eisenkot-demonstration-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Iraq. RFE/RL</span>
+        <h3>Iraqi delegation flies to Tehran after militia-claimed drone attack on Kuwait</h3>
+        <p>Kataib Hezbollah claimed the 24 December strike as an attack on a US base, after Baghdad ordered the militia to disarm. Iraq has not publicly accused Iran.</p>
+        <div class="links"><a href="https://www.rferl.org/a/iraq-delegation-iran-kuwait-tanker-attack/33928245.html" target="_blank" rel="noopener">Read at RFE/RL</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Migration. ZDFheute</span>
+        <h3>Syrian mother and four-year-old daughter returned to Damascus from Munich airport</h3>
+        <p>They had been held in the transit area since mid-November after arriving without papers to join the girl’s father; their asylum claim was rejected and upheld by courts. Pro Asyl called it an „Akt der Unmenschlichkeit“, and Clara Bünger (Linke) called it „kaltherzig“; the UN Committee on the Rights of the Child had asked Germany not to proceed.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/syrien-abschiebung-mutter-tochter-muenchen-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Security. ZDFheute (dpa)</span>
+        <h3>Berlin releases Islamist „Gefährder“ after seven days in preventive custody</h3>
+        <p>The 23-year-old had broken a ban on visiting Christmas markets. He remains under electronic ankle-monitor supervision.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/islamistischer-gefaehrder-berlin-polizei-frei-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Energy. ZDFheute</span>
+        <h3>Green-commissioned study: wholesale power prices could double this winter</h3>
+        <p>Montel expects an average of €195 instead of €97 per MWh from October to February because of higher gas prices. The Greens blame minister Katherina Reiche; her ministry points to relief already delivered and says most households on long-term contracts are not directly affected.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/strompreis-gruene-reiche-winter-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">New Year’s Eve. ZDFheute (epd)</span>
+        <h3>Police union disappointed that interior ministers postponed a fireworks ban</h3>
+        <p>Berlin GdP chief Stephan Weh wants private fireworks permission scrapped and backs letting states decide.</p>
+        <div class="links"><a href="https://www.zdfheute.de/panorama/boeller-verbot-polizei-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Government formation. Infobae</span>
+        <h3>Abascal: Vox will back Feijóo in January, but cabinet seats are still open</h3>
+        <p>After more than three weeks of PP–Vox talks, Vox says joining the government depends on the pact’s „fortaleza“ and „alcance“ and expects to decide in the first half of January. Friction points include Vox’s non-negotiable „remigración“ and foreign policy; the PP told Europa Press there is „ningún calendario“.</p>
+        <div class="links"><a href="https://www.infobae.com/espana/2026/12/26/abascal-no-aclara-todavia-si-vox-entrara-en-el-futuro-gobierno-con-el-pp-tras-mas-de-tres-semanas-de-negociaciones-con-roces-publicos-por-la-remigracion-y-la-politica-exterior/" target="_blank" rel="noopener">Read at Infobae</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Investiture. Público</span>
+        <h3>King’s consultations begin tomorrow without five parties</h3>
+        <p>Felipe VI meets party representatives on 28 and 29 December. Adelante Andalucía, EH Bildu, ERC, Junts and BNG will not attend.</p>
+        <div class="links"><a href="https://www.publico.es/politica/partidos/adelante-andalucia-bildu-erc-junts-bng-plantan-rey-acudiran-consultas-investidura-feijoo.html" target="_blank" rel="noopener">Read at Público</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Catalonia. Público</span>
+        <h3>Illa pledges to strengthen self-government and Catalan in his Christmas message</h3>
+        <p>With a PP-led government backed by Vox expected in Madrid, Salvador Illa offered to „tender la mano“ but „sin renunciar a nada de lo que somos“.</p>
+        <div class="links"><a href="https://www.publico.es/politica/illa-compromete-reforzar-autogobierno-catalan-convivencia-catalunya.html" target="_blank" rel="noopener">Read at Público</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Infrastructure. Bahnblogstelle</span>
+        <h3>€1.5 billion award moves the Fehmarnbelt rail link forward</h3>
+        <p>DB InfraGO drew the construction option for the Schashagen–Damlos section, with preparatory work due in 2027. Transport minister Steffen Bilger called it an important milestone for the 88 km Lübeck–Puttgarden line.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268568/milliarden-vergabe-bringt-fehmarnbelt-schienenausbau-voran/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Railcolor News, Bahnblogstelle</span>
+        <h3>ELL signs for up to 60 Siemens Vectron Dual Mode Light locomotives</h3>
+        <p>30 are firm and 30 optional, with deliveries from 2028; it is the first such deal for a leasing company. The 120 km/h locos are aimed at non-electrified last-mile work.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/23/siemens-mobility-secures-major-vectron-x-dual-mode-light-order-from-ell/" target="_blank" rel="noopener">Read at Railcolor News</a><a href="https://bahnblogstelle.com/268572/weitere-lokomotiven-ell-plant-ausbau-seiner-vectron-flotte/" target="_blank" rel="noopener">Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>Bavaria picks 93 Alstom battery tilting trains to replace the 612s</h3>
+        <p>34 Coradia Stream B Tilting units go to the Allgäu from late 2033 and 59 to Franconia and the Upper Palatinate.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/22/db-regio-to-order-93-alstom-tilting-battery-trains-for-bavaria/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">S-Bahn München. Bahnblogstelle</span>
+        <h3>Second track planned on the S8 at Steinebach</h3>
+        <p>The 2.7 km double-tracking should cut knock-on delays; no trains run Weßling–Herrsching from 12 February to 1 March 2027.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268639/ausbau-im-muenchner-s-bahn-netz-zweites-gleis-bei-steinebach-geplant/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Ticketing. Bahnblogstelle (dpa)</span>
+        <h3>VBB chief calls ticket machines outdated</h3>
+        <p>„Das, was wir im Moment flächendeckend haben, ist nicht mehr zeitgemäß“, said Heuing; BVG plans contactless tap-on payment from 2029.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268623/vbb-chef-fahrkartenautomaten-nicht-mehr-zeitgemaess/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Disruption. Bahnblogstelle (police)</span>
+        <h3>Ammertalbahn partly suspended after drunk driver damages overhead line</h3>
+        <p>A lamp post knocked over in Ammerbuch on Christmas Eve hit the catenary; no reopening date has been given.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268630/betrunkener-faehrt-gegen-laterne-ammertalbahn-eingeschraenkt/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Airports. aeroTELEGRAPH</span>
+        <h3>Bundespolizei screening fault leaves Düsseldorf passengers flying without bags</h3>
+        <p>Bags were collected, X-rayed and sent on later; the fault was fixed on Saturday and all flights operated, many delayed. The airport said it was unrelated to the 21 December IT outage.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/flughaefen/gepaeckchaos-am-flughafen-duesseldorf-passagiere-muessen-ohne-ihre-koffer-in-die/n0cctvt" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>Ryanair to leave Oslo-Gardermoen at the end of March 2027</h3>
+        <p>Three routes and about 365,000 seats go; Ryanair blames Avinor fees, up 75% since 2022.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/ryanair-zieht-sich-vom-flughafen-oslo-gardermoen-zurueck/1m4yzq1" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Lebanon. Developing. aeroTELEGRAPH (AFP)</span>
+        <h3>Hezbollah supporters block roads to Beirut airport</h3>
+        <p>Travellers walked to the terminal; MEA cancelled one flight. The headline says Lufthansa and Swiss cancelled flights, but the article text does not confirm this.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/hisbollah-blockiert-zufahrtsstrassen-zum-flughafen-beirut-lufthansa-und-swiss/368kl48" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>Swiss cuts its Christmas bonus to 500 francs</h3>
+        <p>Down from 2,000 CHF, citing the economy, although operating profit rose 2.5% to 421 million CHF in nine months.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/500-statt-2000-franken-swiss-spart-auch-bei-der-weihnachtspraemie/81q1rph" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC News, AP, RTVE, El País, La Vanguardia and Der Spiegel were blocked to my tools; Reuters, Süddeutsche Zeitung and Die Zeit were not read. World and German news rely on ZDFheute and RFE/RL, Spanish news on Infobae and Público. Many pages were stored copies from 26 December.</p>
+    <p><strong>Holiday window:</strong> With little news over Christmas, a few items date from 22 to 25 December. Paywalled items (Railcolor’s ČD Cargo Traxx report, airliners.de’s 777-9 briefing) are not used.</p>
+    <p><strong>Developing:</strong> Ukrainian casualty figures differ between sources. Serbia’s election result is not yet known. Whether Lufthansa and Swiss cancelled Beirut flights is unconfirmed. Vox’s decision on joining the government is expected in January.</p>
+    <p><strong>Weekend:</strong> No topic of the day on Saturdays and Sundays.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.zdfheute.de/politik/ausland/waffenruhe-weihnachten-beendet-ukraine-krieg-russland-100.html" target="_blank" rel="noopener">ZDFheute: Zelensky warns of a massive Russian attack before New Year after strikes resume</a></li>
+      <li><a href="https://www.rferl.org/a/russia-ukraine-ceasefire-finland-airspace-violation-nato/33927967.html" target="_blank" rel="noopener">RFE/RL: Zelensky warns of a massive Russian attack before New Year after strikes resume</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/polen-drohne-luftraum-ukraine-krieg-russland-100.html" target="_blank" rel="noopener">ZDFheute: Suspected Russian drone crashes in eastern Poland</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/serbien-praesidentschaftswahl-studentenliste-radomir-saicic--vucic-100.html" target="_blank" rel="noopener">ZDFheute: Serbia elects a new president today</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/israel-eisenkot-demonstration-100.html" target="_blank" rel="noopener">ZDFheute: Riots at third Saturday protest against PM Eisenkot’s government</a></li>
+      <li><a href="https://www.rferl.org/a/iraq-delegation-iran-kuwait-tanker-attack/33928245.html" target="_blank" rel="noopener">RFE/RL: Iraqi delegation flies to Tehran after militia-claimed drone attack on Kuwait</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/syrien-abschiebung-mutter-tochter-muenchen-100.html" target="_blank" rel="noopener">ZDFheute: Syrian mother and four-year-old daughter returned to Damascus from Munich airport</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/islamistischer-gefaehrder-berlin-polizei-frei-100.html" target="_blank" rel="noopener">ZDFheute: Berlin releases Islamist „Gefährder“ after seven days in preventive custody</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/strompreis-gruene-reiche-winter-100.html" target="_blank" rel="noopener">ZDFheute: Green-commissioned study: wholesale power prices could double this winter</a></li>
+      <li><a href="https://www.zdfheute.de/panorama/boeller-verbot-polizei-100.html" target="_blank" rel="noopener">ZDFheute: Police union disappointed that interior ministers postponed a fireworks ban</a></li>
+      <li><a href="https://www.infobae.com/espana/2026/12/26/abascal-no-aclara-todavia-si-vox-entrara-en-el-futuro-gobierno-con-el-pp-tras-mas-de-tres-semanas-de-negociaciones-con-roces-publicos-por-la-remigracion-y-la-politica-exterior/" target="_blank" rel="noopener">Infobae: Abascal: Vox will back Feijóo in January, but cabinet seats are still open</a></li>
+      <li><a href="https://www.publico.es/politica/partidos/adelante-andalucia-bildu-erc-junts-bng-plantan-rey-acudiran-consultas-investidura-feijoo.html" target="_blank" rel="noopener">Público: King’s consultations begin tomorrow without five parties</a></li>
+      <li><a href="https://www.publico.es/politica/illa-compromete-reforzar-autogobierno-catalan-convivencia-catalunya.html" target="_blank" rel="noopener">Público: Illa pledges to strengthen self-government and Catalan in his Christmas message</a></li>
+      <li><a href="https://bahnblogstelle.com/268568/milliarden-vergabe-bringt-fehmarnbelt-schienenausbau-voran/" target="_blank" rel="noopener">Bahnblogstelle: €1.5 billion award moves the Fehmarnbelt rail link forward</a></li>
+      <li><a href="https://railcolornews.com/2026/12/23/siemens-mobility-secures-major-vectron-x-dual-mode-light-order-from-ell/" target="_blank" rel="noopener">Railcolor News: ELL signs for up to 60 Siemens Vectron Dual Mode Light locomotives</a></li>
+      <li><a href="https://bahnblogstelle.com/268572/weitere-lokomotiven-ell-plant-ausbau-seiner-vectron-flotte/" target="_blank" rel="noopener">Bahnblogstelle: ELL signs for up to 60 Siemens Vectron Dual Mode Light locomotives</a></li>
+      <li><a href="https://railcolornews.com/2026/12/22/db-regio-to-order-93-alstom-tilting-battery-trains-for-bavaria/" target="_blank" rel="noopener">Railcolor News: Bavaria picks 93 Alstom battery tilting trains to replace the 612s</a></li>
+      <li><a href="https://bahnblogstelle.com/268639/ausbau-im-muenchner-s-bahn-netz-zweites-gleis-bei-steinebach-geplant/" target="_blank" rel="noopener">Bahnblogstelle: Second track planned on the S8 at Steinebach</a></li>
+      <li><a href="https://bahnblogstelle.com/268623/vbb-chef-fahrkartenautomaten-nicht-mehr-zeitgemaess/" target="_blank" rel="noopener">Bahnblogstelle: VBB chief calls ticket machines outdated</a></li>
+      <li><a href="https://bahnblogstelle.com/268630/betrunkener-faehrt-gegen-laterne-ammertalbahn-eingeschraenkt/" target="_blank" rel="noopener">Bahnblogstelle: Ammertalbahn partly suspended after drunk driver damages overhead line</a></li>
+      <li><a href="https://www.aerotelegraph.com/flughaefen/gepaeckchaos-am-flughafen-duesseldorf-passagiere-muessen-ohne-ihre-koffer-in-die/n0cctvt" target="_blank" rel="noopener">aeroTELEGRAPH: Bundespolizei screening fault leaves Düsseldorf passengers flying without bags</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/ryanair-zieht-sich-vom-flughafen-oslo-gardermoen-zurueck/1m4yzq1" target="_blank" rel="noopener">aeroTELEGRAPH: Ryanair to leave Oslo-Gardermoen at the end of March 2027</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/hisbollah-blockiert-zufahrtsstrassen-zum-flughafen-beirut-lufthansa-und-swiss/368kl48" target="_blank" rel="noopener">aeroTELEGRAPH: Hezbollah supporters block roads to Beirut airport</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/500-statt-2000-franken-swiss-spart-auch-bei-der-weihnachtspraemie/81q1rph" target="_blank" rel="noopener">aeroTELEGRAPH: Swiss cuts its Christmas bonus to 500 francs</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
