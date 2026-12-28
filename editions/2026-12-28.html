@@ -1,0 +1,302 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:search" content="A private morning news page laid out like a transit line, with six stops: world headlines, German politics, Spanish politics, rail and public transport, aviation and a weekday tech topic. Each stop has short story cards with source links, followed by edition notes and a sources list. Also known as a daily news digest or morning briefing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Monday 28 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Homelab</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Serbia. Preliminary result. ZDFheute</span>
+        <h3>Radomir Saičić wins Serbia’s presidential election</h3>
+        <p>The 65-year-old chemistry professor, nominated by the Studentenliste, has 84.75% according to the electoral commission’s preliminary projection; turnout was 33.2% according to the Crta institute. He succeeds Aleksandar Vučić, who resigned in September and could not run again; Vučić’s SNS fielded no candidate. Saičić told supporters: „Wir wollen, dass Serbien zu einem Land wird, zu dem Andere aufschauen.“</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/serbien-praesidentschaftswahl-radomir-saicic-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Ukraine. Al Jazeera (AP)</span>
+        <h3>Russian attacks kill at least 13 across Ukraine</h3>
+        <p>Deaths were reported in Donetsk, Kharkiv, Mykolaiv, Kremenchuk and other regions after the Christmas truce ended. Ukraine said it struck a Russian plant making Iskander and Kinzhal components; Moldova reported a crashed Geran-type drone.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Lebanon. ZDFheute</span>
+        <h3>Israel kills Hezbollah chief of staff Bilal Abu Issa</h3>
+        <p>Hezbollah confirmed the airstrike in the Mount Lebanon region south of Beirut. Reuters reports it is the closest strike to Beirut since the June ceasefire; analysts warn of escalation.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/hisbollah-generalstabschef-tot-angriff-israel-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Cuba and USA. Developing. ZDFheute</span>
+        <h3>Díaz-Canel rules out surrender amid reports of US attack plans</h3>
+        <p>Cuba’s president promised „weder eine Kapitulation noch Überraschungen“. The Atlantic, CNN and the WSJ report US military options are being weighed; Washington has not confirmed any plan.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/usa-kuba-militaereinsatz-kapitulation-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">New Year’s Eve. ZDFheute</span>
+        <h3>Doctors, Nabu and police union push states to ban private fireworks</h3>
+        <p>After the interior ministers’ conference deferred a decision, Bundesärztekammer president Klaus Reinhardt called the outcome an „Armutszeugnis“ and wants states allowed to issue their own bans from 2027; Nabu and GdP Berlin back an opening clause in explosives law. Union-led ministers saw no reason to change federal law.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/aerztekammer-boellerverbot-silvester-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Health. ZDFheute</span>
+        <h3>Insurers call Linnemann’s seven-day specialist guarantee too narrow</h3>
+        <p>Urgent referrals should get a specialist slot within seven working days. The GKV-Spitzenverband calls it a „sehr kleiner Schritt“ that leaves 95% of cases out and wants needs-based deadlines.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/kassen-kritik-arzt-termin-garantie-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Investiture. Público (EFE), Mundiario</span>
+        <h3>Felipe VI opens investiture consultations today</h3>
+        <p>UPN, Coalición Canaria, Primero Canarias and PNV meet the King this morning, Compromís and Frente Amplio this afternoon; Vox, PSOE and Feijóo follow on Tuesday. ERC, Junts, EH Bildu, BNG and Adelante Andalucía stay away. Abascal says „la investidura está hecha“, but the PP–Vox programme and Vox’s cabinet role are still open; the PP hopes for a vote in the week of 11 January, with no date set.</p>
+        <div class="links"><a href="https://www.publico.es/politica/ronda-consultas-rey-activa-lunes-cuenta-atras-investidura-feijoo.html" target="_blank" rel="noopener">Read at Público</a><a href="https://www.mundiario.com/politica/rey-felipe-vi-abre-ronda-consultas-activa-cuenta-atras-investidura-feijoo/20261227161339460873.html" target="_blank" rel="noopener">Mundiario</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Congress. elDiario.es</span>
+        <h3>Dissolution kills official-secrets, Sahrawi nationality and tobacco bills</h3>
+        <p>The early election ended several unfinished reforms, so the incoming government starts with the old secrets law „plenamente vigente“. The Ley mordaza reform had already stalled in 2025.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/mordaza-secretos-oficiales-nacionalidad-saharauis-tabaco-reformas-decaen-nuevo-congreso_1_13757923.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Regulation. Bahnblogstelle (dpa)</span>
+        <h3>Bundesnetzagentur chief: „Tatsächlich herrscht hier Chaos“ in DB’s works planning</h3>
+        <p>Klaus Müller says DB InfraGO is struggling with massive IT problems after a switch to a European IT standard, and only 17% of long-distance construction sites were announced on time. The regulator has ordered DB to compensate affected operators and set a deadline for fixes.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268674/netzagentur-chef-kritisiert-bahn-fuer-baustellen-management/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">S-Bahn Köln. Bahnblogstelle</span>
+        <h3>Four S-Bahns an hour between Bonn-Beuel and Troisdorf</h3>
+        <p>DB InfraGO finished the 10 km two-track expansion two years early, adding the new Bonn-Vilich stop. Twice an hour trains now run directly to Köln/Bonn airport.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268662/mehr-s-bahnen-zwischen-bonn-beuel-troisdorf-und-flughafen-koeln-bonn/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Infrastructure. Bahnblogstelle</span>
+        <h3>Frankfurt’s 1957 Stadionbrücke to be replaced in 2027</h3>
+        <p>Work starts in January; Frankfurt-Stadion to Frankfurt Süd closes completely from 1 October to 10 December 2027.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268670/deutsche-bahn-erneuert-stadionbruecke-im-frankfurter-sueden/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Safety. aeroTELEGRAPH</span>
+        <h3>Flight attendant helps in the cockpit after United first officer falls ill</h3>
+        <p>On a Boston–Denver A321neo with 206 people aboard on 23 December, the captain found no pilot among the passengers and asked a crew member to join him, with ATC taking over some approach preparation. The first officer returned before the safe landing.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/sicherheit/kopilot-faellt-aus-mitglied-der-kabinenbesatzung-muss-im-cockpit-aushelfen/htss10y" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Incident. aeroTELEGRAPH</span>
+        <h3>Air Canada 777 clips Air New Zealand jet in Vancouver</h3>
+        <p>The wingtip struck the parked aircraft during pushback of AC860 to London; no one was hurt and the 777 was taken out of service for inspection.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/flugzeuge-von-air-canada-und-air-new-zealand-kollidieren-in-vancouver/f5k4ztl" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Fleet. aeroTELEGRAPH</span>
+        <h3>Air India puts new 787-9s on Mumbai–New York from 9 January</h3>
+        <p>They replace 777-300ERs on JFK and Newark flights and bring premium economy to both routes.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/air-india-ersetzt-boeing-777-durch-neue-dreamliner-auf-new-york-strecken/324ek1p" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Homelabbing</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 5h44v42H30zM30 19h44M30 33h44M38 12h14M38 26h14M38 40h14"/><circle cx="66" cy="12" r="2"/><circle cx="66" cy="26" r="2"/><circle cx="66" cy="40" r="2"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Networking. Security. Forethreat, selfh.st</span>
+        <h3>ZeroTier breach: hosted controller keys may have been exposed</h3>
+        <p>ZeroTier says an intruder reached internal systems between 18 and 22 December and could have accessed keys for its hosted network controllers, though it cannot confirm they were taken. It advises creating new networks, migrating devices and re-enrolling MFA. Reports cover the hosted service only; it is unclear whether self-hosted controllers are affected.</p>
+        <div class="links"><a href="https://forethreat.com/news/zerotier-security-incident-dec-2026/" target="_blank" rel="noopener">Read at Forethreat</a><a href="https://selfh.st/weekly/2026-12-26/" target="_blank" rel="noopener">selfh.st</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Tools. Home Assistant blog</span>
+        <h3>New Home Assistant Installer flashes Pis, mini PCs and Proxmox VMs</h3>
+        <p>The free Apache-2.0 desktop app for macOS, Windows and Linux picks the right image, writes it or builds the Proxmox VM, and finds the new instance on the network.</p>
+        <div class="links"><a href="https://www.home-assistant.io/blog/2026/12/21/meet-the-home-assistant-installer/" target="_blank" rel="noopener">Read at Home Assistant</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Community. Level1Techs</span>
+        <h3>Devember 2026 is a home lab edition</h3>
+        <p>Level1Techs’ challenge asks members to document and finish a home lab project by about the end of January, with hardware prizes from Wendell.</p>
+        <div class="links"><a href="https://forum.level1techs.com/t/devember-2026-home-lab-edition/257902" target="_blank" rel="noopener">Read at Level1Techs</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC News, Der Spiegel, Süddeutsche Zeitung, Die Zeit, El País, RTVE and La Vanguardia were blocked to my tools; Reuters and AP were not reached directly. World and German news rely on ZDFheute and Al Jazeera (AP), Spanish news on Público, Mundiario and elDiario.es. Eurailpress and Railcolor News articles were paywalled and are not used. Many pages were stored copies from 27 December.</p>
+    <p><strong>Holiday window:</strong> News is thin between Christmas and New Year, so a few items date from 23 to 26 December. Homelab items use a 7-day window.</p>
+    <p><strong>Developing:</strong> Serbia’s result is a preliminary projection. Reported US plans against Cuba are unconfirmed by Washington. ZeroTier’s own status page could not be read; its statement is reported via Forethreat and selfh.st.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.zdfheute.de/politik/ausland/serbien-praesidentschaftswahl-radomir-saicic-100.html" target="_blank" rel="noopener">ZDFheute: Radomir Saičić wins Serbia’s presidential election</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine" target="_blank" rel="noopener">Al Jazeera (AP): Russian attacks kill at least 13 across Ukraine</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/hisbollah-generalstabschef-tot-angriff-israel-100.html" target="_blank" rel="noopener">ZDFheute: Israel kills Hezbollah chief of staff Bilal Abu Issa</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/usa-kuba-militaereinsatz-kapitulation-100.html" target="_blank" rel="noopener">ZDFheute: Díaz-Canel rules out surrender amid reports of US attack plans</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/aerztekammer-boellerverbot-silvester-100.html" target="_blank" rel="noopener">ZDFheute: Doctors, Nabu and police union push states to ban private fireworks</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/kassen-kritik-arzt-termin-garantie-100.html" target="_blank" rel="noopener">ZDFheute: Insurers call the seven-day specialist guarantee too narrow</a></li>
+      <li><a href="https://www.publico.es/politica/ronda-consultas-rey-activa-lunes-cuenta-atras-investidura-feijoo.html" target="_blank" rel="noopener">Público: Felipe VI opens investiture consultations today</a></li>
+      <li><a href="https://www.mundiario.com/politica/rey-felipe-vi-abre-ronda-consultas-activa-cuenta-atras-investidura-feijoo/20261227161339460873.html" target="_blank" rel="noopener">Mundiario: Felipe VI opens investiture consultations today</a></li>
+      <li><a href="https://www.eldiario.es/politica/mordaza-secretos-oficiales-nacionalidad-saharauis-tabaco-reformas-decaen-nuevo-congreso_1_13757923.html" target="_blank" rel="noopener">elDiario.es: Dissolution kills official-secrets, Sahrawi nationality and tobacco bills</a></li>
+      <li><a href="https://bahnblogstelle.com/268674/netzagentur-chef-kritisiert-bahn-fuer-baustellen-management/" target="_blank" rel="noopener">Bahnblogstelle: Bundesnetzagentur chief criticises DB’s works planning</a></li>
+      <li><a href="https://bahnblogstelle.com/268662/mehr-s-bahnen-zwischen-bonn-beuel-troisdorf-und-flughafen-koeln-bonn/" target="_blank" rel="noopener">Bahnblogstelle: Four S-Bahns an hour between Bonn-Beuel and Troisdorf</a></li>
+      <li><a href="https://bahnblogstelle.com/268670/deutsche-bahn-erneuert-stadionbruecke-im-frankfurter-sueden/" target="_blank" rel="noopener">Bahnblogstelle: Frankfurt’s Stadionbrücke to be replaced in 2027</a></li>
+      <li><a href="https://www.aerotelegraph.com/sicherheit/kopilot-faellt-aus-mitglied-der-kabinenbesatzung-muss-im-cockpit-aushelfen/htss10y" target="_blank" rel="noopener">aeroTELEGRAPH: Flight attendant helps in the cockpit after United first officer falls ill</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/flugzeuge-von-air-canada-und-air-new-zealand-kollidieren-in-vancouver/f5k4ztl" target="_blank" rel="noopener">aeroTELEGRAPH: Air Canada 777 clips Air New Zealand jet in Vancouver</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/air-india-ersetzt-boeing-777-durch-neue-dreamliner-auf-new-york-strecken/324ek1p" target="_blank" rel="noopener">aeroTELEGRAPH: Air India puts new 787-9s on Mumbai–New York</a></li>
+      <li><a href="https://forethreat.com/news/zerotier-security-incident-dec-2026/" target="_blank" rel="noopener">Forethreat: ZeroTier breach</a></li>
+      <li><a href="https://selfh.st/weekly/2026-12-26/" target="_blank" rel="noopener">selfh.st: Self-Host Weekly, 26 December 2026</a></li>
+      <li><a href="https://www.home-assistant.io/blog/2026/12/21/meet-the-home-assistant-installer/" target="_blank" rel="noopener">Home Assistant: Meet the Home Assistant Installer</a></li>
+      <li><a href="https://forum.level1techs.com/t/devember-2026-home-lab-edition/257902" target="_blank" rel="noopener">Level1Techs: Devember 2026: Home Lab Edition</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
