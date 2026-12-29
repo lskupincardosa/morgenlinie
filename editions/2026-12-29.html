@@ -1,0 +1,304 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:search" content="A private morning news page laid out like a transit line, with six stops: world headlines, German politics, Spanish politics, rail and public transport, aviation and a weekday tech topic. Each stop has short story cards with source links, followed by edition notes and a sources list. Also known as a daily news digest or morning briefing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+
+
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Tuesday 29 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Self-hosting</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Cuba and USA. Developing. AP, ZDFheute, Investing.com</span>
+        <h3>US strikes Havana; Cuba cuts diplomatic ties</h3>
+        <p>Overnight on 28 December US forces hit a naval shipyard and military facility in Havana’s port; Trump says the target was a drone and missile programme, which Díaz-Canel denies Cuba has, and he reported one person injured. Foreign minister Bruno Rodríguez announced the break in relations and the expulsion of US diplomats. Trump called the strike a „vollen Erfolg“, said no further attacks are planned unless Havana retaliates, and that he would talk briefly with Cuba’s president. ZDFheute reports Berlin doubts the strike complies with international law.</p>
+        <div class="links"><a href="https://www.ksl.com/article/51654964/us-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months" target="_blank" rel="noopener">Read at AP (via KSL)</a><a href="https://www.zdfheute.de/politik/ausland/trump-usa-angriff-kuba-pressekonferenz-100.html" target="_blank" rel="noopener">ZDFheute</a><a href="https://www.investing.com/news/economy-news/cuba-severs-us-diplomatic-ties-amid-havana-strikes-5104772" target="_blank" rel="noopener">Investing.com</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Finland and Russia. Kyiv Independent</span>
+        <h3>Putin tells Stubb the missile over Finland was Russian</h3>
+        <p>In a phone call, Putin said a Russian missile entered Finnish airspace because of a technical malfunction, according to Stubb’s office; Finland assesses it as a Kh-101 cruise missile. Stubb demanded „a full account of the course of events“.</p>
+        <div class="links"><a href="https://kyivindependent.com/putin-tells-finnish-president-russian-missile-entered-its-airspace-by-mistake/" target="_blank" rel="noopener">Read at Kyiv Independent</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Bangladesh. ZDFheute (AP)</span>
+        <h3>Hasina turned back at the Indian border</h3>
+        <p>The ousted former prime minister, sentenced to death in absentia, tried to return from exile but the gates stayed shut. Clashes between Awami League supporters and security forces left at least seven dead, per BBC Bengali.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/ausschreitungen-hasina-bangladesch-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Defence. ZDFheute (dpa)</span>
+        <h3>Arms export approvals hit a record €20.71 billion</h3>
+        <p>Approvals through 3 December were about 55% above the 2024 record, according to the economy ministry’s answer to Left MP Ulrich Thoden. Ukraine leads with €6.23 billion; Israel is sixth with €976 million, mostly for a maritime project.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/ruestungsexporte-deutschland-rekordwert-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Investiture. Infobae (Europa Press), El Independiente</span>
+        <h3>Felipe VI ends consultations today; Feijóo expected to be named</h3>
+        <p>On Monday UPN backed Feijóo without a „cheque en blanco“, Coalición Canaria made support conditional, and PNV, Compromís and Frente Amplio said no. Abascal (10:00), Armengol for the PSOE (11:00) and Feijóo (12:00) meet the King today. A PP–Vox programme is still being negotiated, and Vox has not said whether it will enter government; the PP aims for the week of 11 January.</p>
+        <div class="links"><a href="https://www.infobae.com/america/agencias/2026/12/28/el-rey-cierra-este-martes-las-consultas-para-la-investidura-con-feijoo-al-que-se-preve-que-designe-como-candidato/" target="_blank" rel="noopener">Read at Infobae</a><a href="https://www.elindependiente.com/espana/2026/12/28/nueve-consultas-felipe-vi-cinco-ausencias-cuenta-atras-investidura-feijoo/" target="_blank" rel="noopener">El Independiente</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Senate. elDiario.es</span>
+        <h3>EH Bildu, ERC and BNG form joint Senate group</h3>
+        <p>„Naciones por la Soberanía“ has 12 senators, making it the third-largest group, ahead of Vox’s 11. Groups must be formed by 30 December.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/eh-bildu-erc-bng-forman-grupo-conjunto-senado-nombre-naciones-soberania_1_13760292.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <figure class="story lead closure" style="margin:0">
+        <span class="kind">2027 closures in NRW. Bahnblogstelle (dpa)</span>
+        <svg viewBox="0 0 960 230" style="min-width:640px" role="img" aria-labelledby="nrwT"><title id="nrwT">Planned full closures on NRW rail lines in 2027, per Bahnblogstelle (dpa): Köln Hbf 8 to 19 January; Wanne-Eickel to Münster 5 February to 14 May; Siegstrecke until 9 July; Köln to Frankfurt high-speed line 14 May to 9 July; Emmerich to Oberhausen 16 to 30 March, 5 to 9 September and 4 to 6 December; Duisburg to Dortmund 9 July to 15 October.</title><g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-size="15" fill="currentColor"><line x1="200.0" y1="22" x2="200.0" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="204.0" y="17" font-weight="600">Jan</text><line x1="262.8" y1="22" x2="262.8" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="266.8" y="17" font-weight="600">Feb</text><line x1="319.6" y1="22" x2="319.6" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="323.6" y="17" font-weight="600">Mar</text><line x1="382.5" y1="22" x2="382.5" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="386.5" y="17" font-weight="600">Apr</text><line x1="443.3" y1="22" x2="443.3" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="447.3" y="17" font-weight="600">May</text><line x1="506.1" y1="22" x2="506.1" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="510.1" y="17" font-weight="600">Jun</text><line x1="567.0" y1="22" x2="567.0" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="571.0" y="17" font-weight="600">Jul</text><line x1="629.8" y1="22" x2="629.8" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="633.8" y="17" font-weight="600">Aug</text><line x1="692.7" y1="22" x2="692.7" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="696.7" y="17" font-weight="600">Sep</text><line x1="753.5" y1="22" x2="753.5" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="757.5" y="17" font-weight="600">Oct</text><line x1="816.3" y1="22" x2="816.3" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="820.3" y="17" font-weight="600">Nov</text><line x1="877.2" y1="22" x2="877.2" y2="224" stroke="currentColor" stroke-opacity=".18"/><text x="881.2" y="17" font-weight="600">Dec</text><text x="0" y="51">Köln Hbf (no FV/RE)</text><rect x="214.2" y="38" width="22.3" height="18" rx="2" style="fill:var(--rail)"/><text x="0" y="81">Wanne-Eickel – Münster</text><rect x="271.0" y="68" width="198.7" height="18" rx="2" style="fill:var(--rail)"/><text x="0" y="111">Siegstrecke Troisdorf – Siegen</text><rect x="200.0" y="98" width="383.2" height="18" rx="2" style="fill:var(--rail)"/><text x="0" y="141">Köln – Frankfurt high-speed line</text><rect x="469.6" y="128" width="113.5" height="18" rx="2" style="fill:var(--rail)"/><text x="0" y="171">Emmerich – Oberhausen</text><rect x="350.0" y="158" width="28.4" height="18" rx="2" style="fill:var(--rail)"/><rect x="700.8" y="158" width="8.1" height="18" rx="2" style="fill:var(--rail)"/><rect x="883.2" y="158" width="4.1" height="18" rx="2" style="fill:var(--rail)"/><text x="0" y="201">Duisburg – Dortmund</text><rect x="583.2" y="188" width="198.7" height="18" rx="2" style="fill:var(--rail)"/></g></svg>
+      </figure>
+      <article class="story lead">
+        <span class="kind">NRW. Bahnblogstelle (dpa)</span>
+        <h3>Long full closures ahead for NRW in 2027</h3>
+        <p>Köln Hbf loses long-distance and regional trains from 8 to 19 January for a new interlocking. Wanne-Eickel – Münster closes from 5 February to 14 May, the Köln – Frankfurt high-speed line from 14 May to 9 July, and Duisburg – Dortmund from 9 July to 15 October.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268715/grossbaustelle-bahn-2027-drohen-lange-sperrungen-in-nrw/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">DB InfraGO. Bahnblogstelle (dpa)</span>
+        <h3>Nagl: „24 weitere Monate“ of disruption</h3>
+        <p>The DB InfraGO chief says over €20 billion went into the network in 2026 and about 28,000 work sites are planned for 2027. Only 13 instead of 21 corridors will get general renovations by 2031.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268708/bahn-schwoert-auf-harte-zeiten-ein-zwei-jahre-geduldsprobe/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Industry. Rolling Stock World</span>
+        <h3>Alstom to move Traxx production from Kassel to Italy</h3>
+        <p>Rheinmetall is buying the Kassel plant; Traxx locomotives are built there until the end of 2027, then in Vado Ligure.</p>
+        <div class="links"><a href="https://rollingstockworld.com/economy/alstom-to-move-locomotive-production-from-germany-to-italy-after-sale-of-plant-to-defence-industry/" target="_blank" rel="noopener">Read at Rolling Stock World</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">France. Rolling Stock World</span>
+        <h3>New CAF Oxygene derails in SNCF testing</h3>
+        <p>None of the 11 people aboard were hurt on 10 December. Three investigations are under way, and service entry could slip from summer 2027 to 2028 if a design defect is found.</p>
+        <div class="links"><a href="https://rollingstockworld.com/passenger-cars/new-caf-oxygene-emu-derails-during-testing-in-france/" target="_blank" rel="noopener">Read at Rolling Stock World</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Airspace. aeroTELEGRAPH</span>
+        <h3>Cuban airspace closed to US flights; EASA advises avoidance</h3>
+        <p>An FAA NOTAM barred US carriers from Cuban airspace and rerouted Miami arrivals; American is most affected. EASA advises airlines to avoid Cuban airspace at all altitudes until 4 January, citing the risk of misidentification.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/sicherheit/us-angriff-auf-kuba-bringt-flugverkehr-in-der-karibik-durcheinander/3be0dbb" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a><a href="https://www.aerotelegraph.com/ticker/easa-raet-fluggesellschaften-von-fluegen-im-kubanischen-luftraum-ab/4d24n3e" target="_blank" rel="noopener">EASA ticker</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Labour. aeroTELEGRAPH</span>
+        <h3>Lufthansa cabin crew reject pay deal</h3>
+        <p>66.22% of UFO members voted no to a deal with a 2027 zero round and a 2.5% rise from March 2028. Spohr’s long-haul expansion plan for Lufthansa Classic is now in doubt.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/lufthansas-kabinenpersonal-schmettert-tarifdeal-ab/bwb5gzg" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Product. aeroTELEGRAPH</span>
+        <h3>Austrian delays its new premium economy seat</h3>
+        <p>The seat must be recertified on the 787 and needs a shoulder belt.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/flugerlebnis/austrian-airlines-verschiebt-neue-premium-economy-wegen-zertifizierungsproblemen/sqn1k3f" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Self-hosting</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 5h44v42H30zM30 19h44M30 33h44M38 12h14M38 26h14M38 40h14"/><circle cx="66" cy="12" r="2"/><circle cx="66" cy="26" r="2"/><circle cx="66" cy="40" r="2"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Security. Forgejo advisory</span>
+        <h3>Critical Forgejo Actions flaw exploited on Codeberg</h3>
+        <p>Signed-in users could run workflows with access to repository secrets via a non-branch PR base (CVE-2026-159194, CVSS 9.9). A contributor used it against the Forgejo organisation on Codeberg. Fixes are in 17.0.5 and 15.0.15; 16.x gets none, and disabling Actions is the interim workaround.</p>
+        <div class="links"><a href="https://codeberg.org/forgejo/security-announcements/issues/66" target="_blank" rel="noopener">Read the Forgejo advisory</a><a href="https://wz-it.com/en/blog/forgejo-actions-vulnerability-secrets-pull-request-target/" target="_blank" rel="noopener">WZ-IT</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Media. AlternativeTo</span>
+        <h3>Audiobookshelf 3.0 gets a new React client</h3>
+        <p>It adds a unified e-reader, new players and themes. Legacy auth tokens are removed, so integrations must move to API keys.</p>
+        <div class="links"><a href="https://alternativeto.net/news/2026/12/audiobookshelf-3-0-ships-with-a-new-react-web-client-that-includes-a-unified-e-reader/" target="_blank" rel="noopener">Read at AlternativeTo</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">New apps. selfh.st</span>
+        <h3>Self-Host Weekly’s new picks</h3>
+        <p>This week’s list includes immich-edit, a non-destructive RAW editor for Immich, and Paraph, a real-time collaborative Markdown editor.</p>
+        <div class="links"><a href="https://selfh.st/weekly/2026-12-26/" target="_blank" rel="noopener">Read at selfh.st</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC News, AP’s own site, Der Spiegel, Süddeutsche Zeitung, Die Zeit, RTVE and La Vanguardia were blocked to my tools, and Reuters was not reached directly. AP’s Cuba report is read via KSL. Many pages were stored copies from 28 December.</p>
+    <p><strong>Thin sections:</strong> German politics is quiet over the holidays; only one new item met the bar. A pension story built on an interview in a blocked outlet was left out.</p>
+    <p><strong>Developing:</strong> The Cuba situation is moving fast, and US claims about a Cuban drone and missile programme are disputed by Havana and unproven. Codeberg’s own statement on the Forgejo incident could not be read; the advisory and WZ-IT describe it.</p>
+    <p><strong>Diagram:</strong> The NRW closure chart uses only dates from the Bahnblogstelle (dpa) article; the Siegstrecke works started in mid-December 2026.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.ksl.com/article/51654964/us-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months" target="_blank" rel="noopener">AP (via KSL): US launches airstrikes on Cuba</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/trump-usa-angriff-kuba-pressekonferenz-100.html" target="_blank" rel="noopener">ZDFheute: Trump calls the Cuba strike a full success</a></li>
+      <li><a href="https://www.investing.com/news/economy-news/cuba-severs-us-diplomatic-ties-amid-havana-strikes-5104772" target="_blank" rel="noopener">Investing.com: Cuba severs US diplomatic ties</a></li>
+      <li><a href="https://kyivindependent.com/putin-tells-finnish-president-russian-missile-entered-its-airspace-by-mistake/" target="_blank" rel="noopener">Kyiv Independent: Putin tells Finnish president missile entered by mistake</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/ausschreitungen-hasina-bangladesch-100.html" target="_blank" rel="noopener">ZDFheute: Hasina turned back at the border</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/ruestungsexporte-deutschland-rekordwert-100.html" target="_blank" rel="noopener">ZDFheute: Record German arms exports</a></li>
+      <li><a href="https://www.infobae.com/america/agencias/2026/12/28/el-rey-cierra-este-martes-las-consultas-para-la-investidura-con-feijoo-al-que-se-preve-que-designe-como-candidato/" target="_blank" rel="noopener">Infobae (Europa Press): King ends consultations on Tuesday</a></li>
+      <li><a href="https://www.elindependiente.com/espana/2026/12/28/nueve-consultas-felipe-vi-cinco-ausencias-cuenta-atras-investidura-feijoo/" target="_blank" rel="noopener">El Independiente: Nine consultations, five absences</a></li>
+      <li><a href="https://www.eldiario.es/politica/eh-bildu-erc-bng-forman-grupo-conjunto-senado-nombre-naciones-soberania_1_13760292.html" target="_blank" rel="noopener">elDiario.es: EH Bildu, ERC and BNG form Senate group</a></li>
+      <li><a href="https://bahnblogstelle.com/268715/grossbaustelle-bahn-2027-drohen-lange-sperrungen-in-nrw/" target="_blank" rel="noopener">Bahnblogstelle: 2027 closures in NRW</a></li>
+      <li><a href="https://bahnblogstelle.com/268708/bahn-schwoert-auf-harte-zeiten-ein-zwei-jahre-geduldsprobe/" target="_blank" rel="noopener">Bahnblogstelle: Two years of patience</a></li>
+      <li><a href="https://rollingstockworld.com/economy/alstom-to-move-locomotive-production-from-germany-to-italy-after-sale-of-plant-to-defence-industry/" target="_blank" rel="noopener">Rolling Stock World: Alstom moves Traxx production to Italy</a></li>
+      <li><a href="https://rollingstockworld.com/passenger-cars/new-caf-oxygene-emu-derails-during-testing-in-france/" target="_blank" rel="noopener">Rolling Stock World: CAF Oxygene derails in testing</a></li>
+      <li><a href="https://www.aerotelegraph.com/sicherheit/us-angriff-auf-kuba-bringt-flugverkehr-in-der-karibik-durcheinander/3be0dbb" target="_blank" rel="noopener">aeroTELEGRAPH: US strike disrupts Caribbean flights</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/easa-raet-fluggesellschaften-von-fluegen-im-kubanischen-luftraum-ab/4d24n3e" target="_blank" rel="noopener">aeroTELEGRAPH: EASA advises against Cuban airspace</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/lufthansas-kabinenpersonal-schmettert-tarifdeal-ab/bwb5gzg" target="_blank" rel="noopener">aeroTELEGRAPH: Lufthansa cabin crew reject deal</a></li>
+      <li><a href="https://www.aerotelegraph.com/flugerlebnis/austrian-airlines-verschiebt-neue-premium-economy-wegen-zertifizierungsproblemen/sqn1k3f" target="_blank" rel="noopener">aeroTELEGRAPH: Austrian delays premium economy</a></li>
+      <li><a href="https://codeberg.org/forgejo/security-announcements/issues/66" target="_blank" rel="noopener">Forgejo security announcement #66</a></li>
+      <li><a href="https://wz-it.com/en/blog/forgejo-actions-vulnerability-secrets-pull-request-target/" target="_blank" rel="noopener">WZ-IT: Forgejo CVE-2026-159194</a></li>
+      <li><a href="https://alternativeto.net/news/2026/12/audiobookshelf-3-0-ships-with-a-new-react-web-client-that-includes-a-unified-e-reader/" target="_blank" rel="noopener">AlternativeTo: Audiobookshelf 3.0</a></li>
+      <li><a href="https://selfh.st/weekly/2026-12-26/" target="_blank" rel="noopener">selfh.st: Self-Host Weekly, 26 December 2026</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
