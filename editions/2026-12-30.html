@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:search" content="A private morning news page laid out like a transit line, with six stops: world headlines, German politics, Spanish politics, rail and public transport, aviation and a weekday tech topic. Each stop has short story cards with source links, followed by edition notes and a sources list. Also known as a daily news digest or morning briefing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+
+
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Wednesday 30 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Open source</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Cuba and USA. Developing. ZDFheute, Al Jazeera</span>
+        <h3>UN chief says US strikes on Havana broke international law</h3>
+        <p>The Security Council met in emergency session at the request of Russia, China and Cuba; Guterres called the attack a breach of international law, and Cuba’s envoy called it „totally illegal, unjustified and unprovoked“, while the US envoy said it protected national security. Trump says Rubio is „having extremely good talks“ with Cuban leaders. In Washington, Senator Chris Coons has asked Rubio to testify on 27 January, saying the strike had no legal basis or congressional authorisation.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/kuba-usa-angriffe-havanna-trump-rubio-100.html" target="_blank" rel="noopener">Read at ZDFheute</a><a href="https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail" target="_blank" rel="noopener">Al Jazeera live</a></div>
+      </article>
+      <article class="story lead">
+        <span class="kind">Iran. Disputed. ZDFheute liveblog</span>
+        <h3>Three tankers hit mines in the Strait of Hormuz, Iran says</h3>
+        <p>Iran’s Revolutionary Guards say the ships struck sea mines while using unapproved routes under US air cover. Hours earlier the US military said it destroyed an Iranian sea drone suspected of laying mines; neither side’s account has been independently confirmed.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/iran-israel-usa-angriff-liveblog-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Bundestag. ZDFheute</span>
+        <h3>SPD wants an open vote for chancellor</h3>
+        <p>SPD parliamentary manager Dirk Wiese proposes ending the secret ballot, arguing citizens „haben ein Anrecht darauf zu erfahren“ how their MP votes; a change to the Bundestag’s rules would suffice. He points to Merz’s failed first round in 2025 and Ulrich Siegmund’s (AfD) secret-ballot election in Sachsen-Anhalt. ZDFheute’s headline says the Union rejects the idea.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/spd-geheime-kanzlerwahl-abschaffen-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Bundespräsident. ZDFheute</span>
+        <h3>BSW nominates Harald Kujat for president</h3>
+        <p>Wagenknecht says the former Generalinspekteur „wäre ein hervorragender Bundespräsident“. He joins Ilse Aigner (Union), Thomas Berthold (AfD) and Seda Basay-Yildiz (Linke); the Bundesversammlung votes on 30 January.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/bsw-bundespraesident-wahl-kandidat-kujat-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Health. ZDFheute</span>
+        <h3>Doctors warn of fewer appointments after 1 January</h3>
+        <p>KBV head Andreas Gassen expects local „Verknappungen“ as the coalition’s savings package cuts payments to practices. The SPD wants to ban giving private patients priority.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/kassenaerzte-gassen-2027-facharzt-termine-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Investiture. El Independiente</span>
+        <h3>Felipe VI proposes Feijóo for investiture</h3>
+        <p>Congress president Cayetana Álvarez de Toledo announced the decision after two days of consultations. With Vox and UPN, Feijóo would have 186 votes, ten more than the 176 needed; no debate date is set yet. Armengol (PSOE) confirmed a „no“ and told the King of her „gran preocupación“.</p>
+        <div class="links"><a href="https://www.elindependiente.com/espana/2026/12/29/felipe-vi-propone-a-feijoo-para-que-se-someta-al-debate-de-investidura-para-ser-presidente-del-gobierno/" target="_blank" rel="noopener">Read at El Independiente</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">PP and Vox. elDiario.es</span>
+        <h3>PP–Vox talks snag on Cuba and „remigración“</h3>
+        <p>The talks are unfinished, and Vox has not decided whether to join a government. Vox’s backing of the US strike on Cuba and its migration stance are points of friction.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/ultima-hora-ronda-consultas-rey-actualidad-politica-directo_6_13763367.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Justice. elDiario.es</span>
+        <h3>Supreme Court won’t review Garzón conviction</h3>
+        <p>The court refused despite a favourable opinion from a UN body.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/ultima-hora-ronda-consultas-rey-actualidad-politica-directo_6_13763367.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Regulator. Tagesspiegel</span>
+        <h3>Bundesnetzagentur: „Tatsächlich herrscht hier Chaos“</h3>
+        <p>President Klaus Müller says IT problems at DB InfraGO mean only 17% of long-distance work sites were announced in the timetable on time, and calls the regional and freight figures unacceptable. With at least 28,000 work sites planned for 2027, he warns it could get worse.</p>
+        <div class="links"><a href="https://tagesspiegel.de/politik/bundesnetzagentur-rugt-baustellenchaos-der-bahn-warum-es-2027-noch-schlimmer-werden-konnte-16462775.html" target="_blank" rel="noopener">Read at Tagesspiegel</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Deutschlandticket. Bahnblogstelle</span>
+        <h3>DUH: money for bus and rail, not Autobahnen</h3>
+        <p>The ticket rises from €63 to €66.80 in 2027. Jürgen Resch urges minister Bilger to fund regional rail and buses, as Autobahn GmbH gets about €4.5 billion a year of its own revenue.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268728/umwelthilfe-fordert-mehr-geld-fuer-bus-und-bahn-statt-fuer-autobahnen/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Winter. Bahnblogstelle</span>
+        <h3>More heated, remotely monitored switches</h3>
+        <p>The network has 49,410 heated switches, up from 48,628 in 2021; 29,555 are now remotely monitored, per a government answer to the Greens.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268732/bahn-setzt-auf-mehr-beheizte-weichen-und-fernueberwachung/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Press release. Deutsche Bahn</span>
+        <h3>DB reports busier Christmas travel</h3>
+        <p>Over five million ICE and IC passengers, about 5% more than last year; long-distance punctuality averaged about 79% from 24 to 26 December.</p>
+        <div class="links"><a href="https://www.deutschebahn.com/de/presse/Newsblog-12829716" target="_blank" rel="noopener">Read the DB newsblog</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Bahnblogstelle</span>
+        <h3>EAV orders 44 more Stadler ETR300</h3>
+        <p>The Naples-area operator’s 950 mm-gauge Vesuvius network will have 100 of the trains.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268735/stadler-erhaelt-auftrag-ueber-44-weitere-etr300-zuege/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Safety. aeroTELEGRAPH</span>
+        <h3>Four killed in ERJ 145 crash in Nigeria</h3>
+        <p>An XE Jet positioning flight from Abuja crashed on approach to Owerri on Monday evening in poor visibility; one of the five on board survived, per FAAN. The cause is not known.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/sicherheit/vier-tote-bei-absturz-einer-embraer-erj-145-in-nigeria/md1sjtp" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Industry. airliners.de</span>
+        <h3>Airbus needs 73 more deliveries to hit 870</h3>
+        <p>An unofficial count puts Airbus at about 797 through 25 December; reaching the target would need a record December.</p>
+        <div class="links"><a href="https://www.airliners.de/airbus-fehlen-inoffizieller-zaehlung-73-auslieferungen-jahresziel/92493" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airports. aeroTELEGRAPH</span>
+        <h3>Paris CDG to phase out its noisiest aircraft</h3>
+        <p>A decree limits types like the 747-200/-300 and MD-11F from 2030 and bans them from 2033.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/flughafen-paris-charles-de-gaulle-verbannt-die-lautesten-flugzeuge-darunter-alte/5lyszr2" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airspace. aeroTELEGRAPH</span>
+        <h3>FAA extends Cuba restrictions</h3>
+        <p>US carriers stayed barred from Cuban airspace until at least 09:00 ET on Tuesday; no word on a further extension.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/ticker/faa-verlaengert-flugbeschraenkungen-fuer-kuba/gz0wvst" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Open source</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 5h44v42H30zM30 19h44M30 33h44M38 12h14M38 26h14M38 40h14"/><circle cx="66" cy="12" r="2"/><circle cx="66" cy="26" r="2"/><circle cx="66" cy="40" r="2"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Funding. LWN.net, It’s FOSS</span>
+        <h3>Linux man-pages maintainer stops work for lack of funding</h3>
+        <p>Alejandro Colomar is pausing the man-pages and shadow projects „temporarily and indefinitely“: „I cannot sustain this work economically any more.“ He is seeking sponsors, including for a second maintainer.</p>
+        <div class="links"><a href="https://lwn.net/Articles/1116771/" target="_blank" rel="noopener">Read at LWN.net</a><a href="https://itsfoss.com/news/linux-man-pages-maintainer-stops-work/" target="_blank" rel="noopener">It’s FOSS</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Security. LWN.net</span>
+        <h3>Backdoor found in Debian’s anacron package</h3>
+        <p>Versions 2.3-46 to 2.3-53 carried a backdoor added in December 2025 disguised as a bug fix. Ubuntu has a fix; LWN commenters say Debian stable was unaffected.</p>
+        <div class="links"><a href="https://lwn.net/Articles/1116500/" target="_blank" rel="noopener">Read at LWN.net</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Release. Phoronix</span>
+        <h3>OpenSSH 10.7, with faster releases ahead</h3>
+        <p>The team cites „a large number of security bug reports“ from or with AI and will ship more often.</p>
+        <div class="links"><a href="https://www.phoronix.com/news/OpenSSH-10.7-Released" target="_blank" rel="noopener">Read at Phoronix</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau and AP were blocked to my tools, and Eurailpress articles were behind a login, so their items are left out. Many pages were stored copies from 29 December.</p>
+    <p><strong>Thin sections:</strong> Only two new world stories in the 24-hour window could be confirmed from sources I could read. Tagesspiegel is used for the regulator story, as it was not found in the listed rail sources.</p>
+    <p><strong>Developing:</strong> The Cuba situation is moving fast. The Hormuz mine claims come from Iran’s Revolutionary Guards and are unverified.</p>
+    <p><strong>Diagram:</strong> No diagram this edition.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.zdfheute.de/politik/ausland/kuba-usa-angriffe-havanna-trump-rubio-100.html" target="_blank" rel="noopener">ZDFheute: UN Security Council on Cuba</a></li>
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail" target="_blank" rel="noopener">Al Jazeera: US strikes Cuba live</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/iran-israel-usa-angriff-liveblog-100.html" target="_blank" rel="noopener">ZDFheute: Iran liveblog</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/spd-geheime-kanzlerwahl-abschaffen-100.html" target="_blank" rel="noopener">ZDFheute: SPD on secret chancellor vote</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/bsw-bundespraesident-wahl-kandidat-kujat-100.html" target="_blank" rel="noopener">ZDFheute: BSW nominates Kujat</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/kassenaerzte-gassen-2027-facharzt-termine-100.html" target="_blank" rel="noopener">ZDFheute: Doctors expect fewer appointments</a></li>
+      <li><a href="https://www.elindependiente.com/espana/2026/12/29/felipe-vi-propone-a-feijoo-para-que-se-someta-al-debate-de-investidura-para-ser-presidente-del-gobierno/" target="_blank" rel="noopener">El Independiente: Felipe VI proposes Feijóo</a></li>
+      <li><a href="https://www.eldiario.es/politica/ultima-hora-ronda-consultas-rey-actualidad-politica-directo_6_13763367.html" target="_blank" rel="noopener">elDiario.es: Political live, 29 December</a></li>
+      <li><a href="https://tagesspiegel.de/politik/bundesnetzagentur-rugt-baustellenchaos-der-bahn-warum-es-2027-noch-schlimmer-werden-konnte-16462775.html" target="_blank" rel="noopener">Tagesspiegel: Bundesnetzagentur criticises DB work-site chaos</a></li>
+      <li><a href="https://bahnblogstelle.com/268728/umwelthilfe-fordert-mehr-geld-fuer-bus-und-bahn-statt-fuer-autobahnen/" target="_blank" rel="noopener">Bahnblogstelle: DUH on Deutschlandticket</a></li>
+      <li><a href="https://bahnblogstelle.com/268732/bahn-setzt-auf-mehr-beheizte-weichen-und-fernueberwachung/" target="_blank" rel="noopener">Bahnblogstelle: Heated switches</a></li>
+      <li><a href="https://www.deutschebahn.com/de/presse/Newsblog-12829716" target="_blank" rel="noopener">Deutsche Bahn press: Christmas travel 2026</a></li>
+      <li><a href="https://bahnblogstelle.com/268735/stadler-erhaelt-auftrag-ueber-44-weitere-etr300-zuege/" target="_blank" rel="noopener">Bahnblogstelle: 44 more ETR300 for EAV</a></li>
+      <li><a href="https://www.aerotelegraph.com/sicherheit/vier-tote-bei-absturz-einer-embraer-erj-145-in-nigeria/md1sjtp" target="_blank" rel="noopener">aeroTELEGRAPH: ERJ 145 crash in Nigeria</a></li>
+      <li><a href="https://www.airliners.de/airbus-fehlen-inoffizieller-zaehlung-73-auslieferungen-jahresziel/92493" target="_blank" rel="noopener">airliners.de: Airbus delivery gap</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/flughafen-paris-charles-de-gaulle-verbannt-die-lautesten-flugzeuge-darunter-alte/5lyszr2" target="_blank" rel="noopener">aeroTELEGRAPH: CDG noise ban</a></li>
+      <li><a href="https://www.aerotelegraph.com/ticker/faa-verlaengert-flugbeschraenkungen-fuer-kuba/gz0wvst" target="_blank" rel="noopener">aeroTELEGRAPH: FAA extends Cuba restrictions</a></li>
+      <li><a href="https://lwn.net/Articles/1116771/" target="_blank" rel="noopener">LWN.net: Pause for man-pages maintenance</a></li>
+      <li><a href="https://itsfoss.com/news/linux-man-pages-maintainer-stops-work/" target="_blank" rel="noopener">It’s FOSS: man-pages future uncertain</a></li>
+      <li><a href="https://lwn.net/Articles/1116500/" target="_blank" rel="noopener">LWN.net: Anacron backdoor in Debian</a></li>
+      <li><a href="https://www.phoronix.com/news/OpenSSH-10.7-Released" target="_blank" rel="noopener">Phoronix: OpenSSH 10.7 released</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
