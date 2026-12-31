@@ -1,0 +1,330 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:search" content="A private morning news page laid out like a transit line, with six stops: world headlines, German politics, Spanish politics, rail and public transport, aviation and a weekday tech topic. Each stop has short story cards with source links, followed by edition notes and a sources list. Also known as a daily news digest or morning briefing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+
+
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Thursday 31 December 2026</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>GitHub</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Gulf and Yemen. Developing. Al Jazeera</span>
+        <h3>Houthis claim strikes on Saudi energy sites and warn Red Sea ports</h3>
+        <p>Spokesperson Yahya Saree claimed four attacks late Tuesday, including on storage sites in Najran and Jazan, an Aramco pumping station near Yanbu and Abha airport, and told people to leave seven Saudi Red Sea ports including Jeddah. Saudi authorities did not immediately confirm; UKMTO says a tanker at the Jazan refinery was hit by an unknown projectile, crew safe. Separately, Al Jazeera’s live blog headlines report more tankers on fire after hitting mines in the Strait of Hormuz, with no detail confirmed.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports" target="_blank" rel="noopener">Read at Al Jazeera</a><a href="https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages" target="_blank" rel="noopener">Iran war live</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Russia and Finland. ZDFheute</span>
+        <h3>Putin apologises to Finland over missile incursion</h3>
+        <p>In a call with Stubb, Putin blamed a technical defect for the Ch-101 cruise missile Finnish jets shot down on 23 December; Stubb said „Er hat sich bei Finnland für das Geschehene entschuldigt“. Finnish investigators are still checking whether it was deliberate.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/ausland/russland-finnland-rakete-putin-stubb-ukraine-krieg-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Cyber. Al Jazeera</span>
+        <h3>Seoul: North Korea stole a record $7bn in crypto in 2026</h3>
+        <p>South Korea’s NIS puts most of it on October’s roughly $6.3bn Binance heist, which the FBI blamed on North Korea-linked hackers. Kim Yo Jong called the claim „absurd rhetoric“.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Arms exports. ZDFheute</span>
+        <h3>Arms export approvals hit a record €20.7 billion</h3>
+        <p>Approvals to 3 December were about 55% above the 2024 record of €13.4 billion, with Ukraine (€6.23 billion) far ahead and Israel back in the top ten at €976 million. Wadephul (CDU) defended the rise; Ralf Stegner (SPD) said record exports „kann das jedenfalls nicht die Politik der SPD sein“, and the Linke wants all arms exports ended.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/ruestungsexporte-deutschland-rekordwert-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Energy. ZDFheute</span>
+        <h3>Nabu gives „Dinosaurier des Jahres“ to energy policy</h3>
+        <p>The negative award goes symbolically to minister Katherina Reiche (CDU) over new gas plants and EEG changes; Nabu’s Jörg-Andreas Krüger says oil and gas „stehen im Zentrum der aktuellen Energiepolitik“.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/umwelt-negativpreis-energiepolitik-bundesregierung-100.html" target="_blank" rel="noopener">Read at ZDFheute</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Brandenburg. Al Jazeera</span>
+        <h3>Velten’s Muslims to lose prayer room after AfD-backed resolution</h3>
+        <p>About 40 people lose their community-centre space in January after the council restricted religious use of public rooms; the district rejected the mayor’s objection.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Investiture. elDiario.es</span>
+        <h3>Feijóo expected to be elected on 13 January</h3>
+        <p>The PP leader is expected to win with Vox and UPN votes, but Abascal has cooled hopes of a quick deal. Congress president Cayetana Álvarez de Toledo rebuked groups that skipped the King’s consultations: „Las travesuras tienen su encanto hasta cierta edad.“</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/ultima-hora-actualidad-politica-directo_6_13765567.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Justice. elDiario.es</span>
+        <h3>Supreme Court rejects Manos Limpias bid against Sánchez</h3>
+        <p>The court turned down the last attempt to charge him over the amnesty law: „No bastan conjeturas.“</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/ultima-hora-actualidad-politica-directo_6_13765567.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">PSOE. elDiario.es</span>
+        <h3>Armengol rallies PSOE for May elections</h3>
+        <p>In a letter she urged members to defend Sánchez’s legacy „con la cabeza alta“. Minority groups are also angry at cuts planned by the new PP–Vox Congress board.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/ultima-hora-actualidad-politica-directo_6_13765567.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Deutschlandticket. Bahnblogstelle</span>
+        <h3>Forsa: only 6% of non-users plan to subscribe</h3>
+        <p>In the vzbv-commissioned survey, 63% of non-users say the ticket isn’t worth it and 36% cite poor local transport; 89% of holders will keep it as the price rises to €66.80. Ramona Pop (vzbv) wants a nationwide tariff with simple non-subscription passes and calls the rise a „schlechte Nachricht“.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268763/umfrage-kaum-neue-nutzer-fuer-das-deutschlandticket-in-sicht/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>Kassel loco works to Rheinmetall, Traxx moves to Italy</h3>
+        <p>Updated report: Kassel builds locomotives until end-2027, then future Traxx orders go to Vado Ligure. Rheinmetall would offer 450 jobs; staff figures on the page conflict (750 vs 900).</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/29/alstom-locomotive-factory-in-kassel-workers-protest-against-possible-sale-to-rheinmetall/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Railcolor News</span>
+        <h3>Stadler to maintain 93 ex-Thurbo GTWs for MÁV</h3>
+        <p>A 15-year contract, with €12 million for a new workshop in Szolnok. Only the paywalled article’s summary was readable.</p>
+        <div class="links"><a href="https://railcolornews.com/2026/12/30/stadler-signs-15-year-maintenance-contract-for-93-gtw-trains-transferred-to-mav/" target="_blank" rel="noopener">Read at Railcolor News</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Tram. Bahnblogstelle</span>
+        <h3>Magdeburg invested €72 million in 2026</h3>
+        <p>MVB renewed the Breiter Weg tram route, made Alter Markt stops barrier-free and is planning new lines, funded by federal and state money.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268766/72-millionen-euro-in-magdeburger-nahverkehr-investiert/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Disruption. Bahnblogstelle</span>
+        <h3>Tree hits regional train in Hagen</h3>
+        <p>It smashed a window near Hagen-Oberhagen; no passengers were hurt, and buses replace trains while the line is closed.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268771/baum-stuerzt-auf-regionalzug-in-hagen-fahrgaeste-bleiben-unverletzt/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Airspace. airliners.de</span>
+        <h3>FAA largely lifts Cuba ban, east of the island still closed</h3>
+        <p>US airlines stayed barred over eastern Cuba, including Santiago and Guantánamo, until Wednesday evening, and EASA still advises avoiding Cuban airspace until 4 January. American has cancelled Cuba flights through 1 January and Air Europa its Madrid–Havana flights until 4 January.</p>
+        <div class="links"><a href="https://www.airliners.de/faa-hebt-flugverbot-kuba-weitgehend-auf/92523" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Industry. aeroTELEGRAPH</span>
+        <h3>The airlines that didn’t survive 2026</h3>
+        <p>From Lufthansa Cityline and Spirit to Plus Ultra and Norse Atlantic; the review blames mainly Iran-war kerosene costs, nearly doubled by November per IATA.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/airline-pleiten-2026-von-global-airlines-bis-lufthansa-cityline/c8k89mw" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Security. airliners.de</span>
+        <h3>flydubai co-pilot to stand trial over cockpit axe attack</h3>
+        <p>UAE prosecutors charge him with hijacking, attempted murder and terror financing over September’s attack on a Tel Aviv flight; no trial date yet.</p>
+        <div class="links"><a href="https://www.airliners.de/flydubai-copilot-axtangriff-cockpit-emirate-gericht/92536" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airlines. aeroTELEGRAPH</span>
+        <h3>Air Polaris may quit Berlin after four weeks</h3>
+        <p>The Moldovan start-up lists BER only to 9 January and will grow at Frankfurt; Düsseldorf drops to twice weekly from 12 January.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/polaris-airlines-koennte-berlin-nach-vier-wochen-schon-wieder-verlassen/jez671f" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Popular GitHub repos</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 5h44v42H30zM30 19h44M30 33h44M38 12h14M38 26h14M38 40h14"/><circle cx="66" cy="12" r="2"/><circle cx="66" cy="26" r="2"/><circle cx="66" cy="40" r="2"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Python. GitHub, GitStock</span>
+        <h3>Thysrael/Horizon</h3>
+        <p>An AI news radar that pulls RSS, Hacker News, Reddit and GitHub, filters and de-duplicates, and writes daily briefings in English and Chinese, with an MCP server and agent skill. It tops GitStock’s 30 December weekly snapshot (+7,285 stars that week, 24,516 total).</p>
+        <div class="links"><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">View the repo</a><a href="https://gitstock.org/trending/weekly/2026-12-30" target="_blank" rel="noopener">GitStock weekly</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Python. GitHub, GitStock</span>
+        <h3>kalil0321/reverse-api-engineer</h3>
+        <p>Records a site’s network traffic as you or an AI agent browse, then writes a typed API client (MIT). +8,120 stars in the week, per GitStock.</p>
+        <div class="links"><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">View the repo</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Go and Python. GitHub, GitStock</span>
+        <h3>NVIDIA/NOCA</h3>
+        <p>An experimental Apache-2.0 toolkit for running computer-use agents on isolated machines and inspecting their approvals and actions. +7,007 stars in the week, per GitStock.</p>
+        <div class="links"><a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener">View the repo</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC, El País, RTVE and La Vanguardia were blocked to my tools, and Railcolor’s Stadler article is paywalled, so only its summary is used. Most pages were stored copies from 30 December. GitHub’s own trending page served an outdated copy, so the weekly ranking comes from GitStock’s 30 December snapshot.</p>
+    <p><strong>Thin sections:</strong> Spanish items all come from one elDiario.es live page, as the listed Spanish outlets could not be read. No 31 December stories were available yet.</p>
+    <p><strong>Developing:</strong> The Houthi claims are not confirmed by Saudi Arabia, and the Hormuz tanker reports rest on live-blog headlines only. The Kassel deal’s structure and staff numbers are unclear in the source.</p>
+    <p><strong>Diagram:</strong> No diagram this edition.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports" target="_blank" rel="noopener">Al Jazeera: Houthis claim attacks on Saudi energy sites</a></li>
+      <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages" target="_blank" rel="noopener">Al Jazeera: Iran war live, 30 December</a></li>
+      <li><a href="https://www.zdfheute.de/politik/ausland/russland-finnland-rakete-putin-stubb-ukraine-krieg-100.html" target="_blank" rel="noopener">ZDFheute: Putin apologises to Finland</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says" target="_blank" rel="noopener">Al Jazeera: North Korea crypto theft</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/ruestungsexporte-deutschland-rekordwert-100.html" target="_blank" rel="noopener">ZDFheute: Record arms exports</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/umwelt-negativpreis-energiepolitik-bundesregierung-100.html" target="_blank" rel="noopener">ZDFheute: Nabu Dinosaurier des Jahres</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution" target="_blank" rel="noopener">Al Jazeera: Velten prayer space</a></li>
+      <li><a href="https://www.eldiario.es/politica/ultima-hora-actualidad-politica-directo_6_13765567.html" target="_blank" rel="noopener">elDiario.es: Political live, 30 December</a></li>
+      <li><a href="https://bahnblogstelle.com/268763/umfrage-kaum-neue-nutzer-fuer-das-deutschlandticket-in-sicht/" target="_blank" rel="noopener">Bahnblogstelle: Deutschlandticket survey</a></li>
+      <li><a href="https://railcolornews.com/2026/12/29/alstom-locomotive-factory-in-kassel-workers-protest-against-possible-sale-to-rheinmetall/" target="_blank" rel="noopener">Railcolor News: Alstom Kassel and Rheinmetall</a></li>
+      <li><a href="https://railcolornews.com/2026/12/30/stadler-signs-15-year-maintenance-contract-for-93-gtw-trains-transferred-to-mav/" target="_blank" rel="noopener">Railcolor News: Stadler GTW maintenance for MÁV</a></li>
+      <li><a href="https://bahnblogstelle.com/268766/72-millionen-euro-in-magdeburger-nahverkehr-investiert/" target="_blank" rel="noopener">Bahnblogstelle: Magdeburg €72 million</a></li>
+      <li><a href="https://bahnblogstelle.com/268771/baum-stuerzt-auf-regionalzug-in-hagen-fahrgaeste-bleiben-unverletzt/" target="_blank" rel="noopener">Bahnblogstelle: Tree hits train in Hagen</a></li>
+      <li><a href="https://www.airliners.de/faa-hebt-flugverbot-kuba-weitgehend-auf/92523" target="_blank" rel="noopener">airliners.de: FAA lifts most of Cuba ban</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/airline-pleiten-2026-von-global-airlines-bis-lufthansa-cityline/c8k89mw" target="_blank" rel="noopener">aeroTELEGRAPH: Airline failures 2026</a></li>
+      <li><a href="https://www.airliners.de/flydubai-copilot-axtangriff-cockpit-emirate-gericht/92536" target="_blank" rel="noopener">airliners.de: flydubai co-pilot trial</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/polaris-airlines-koennte-berlin-nach-vier-wochen-schon-wieder-verlassen/jez671f" target="_blank" rel="noopener">aeroTELEGRAPH: Air Polaris and Berlin</a></li>
+      <li><a href="https://gitstock.org/trending/weekly/2026-12-30" target="_blank" rel="noopener">GitStock: Weekly trending, 30 December</a></li>
+      <li><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">GitHub: Thysrael/Horizon</a></li>
+      <li><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">GitHub: kalil0321/reverse-api-engineer</a></li>
+      <li><a href="https://github.com/NVIDIA/NOCA" target="_blank" rel="noopener">GitHub: NVIDIA/NOCA</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
