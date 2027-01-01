@@ -1,0 +1,322 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Morgenlinie</title>
+<meta name="claude:search" content="A private morning news page laid out like a transit line, with six stops: world headlines, German politics, Spanish politics, rail and public transport, aviation and a weekday tech topic. Each stop has short story cards with source links, followed by edition notes and a sources list. Also known as a daily news digest or morning briefing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a transit line. The sign announces the edition; each section is a stop on one continuous route. */
+:root {
+  --ground: #edf1f2; --paper: #fbfcfc; --ink: #15252c; --muted: #52646c; --line-soft: #c9d4d8;
+  --sign: #0f1b20; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #1c6f8c; --de: #b23a48; --es: #a65f00; --rail: #1f7a55; --air: #4a5bb5; --tech: #7a4a9e;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --dot: "Doto", "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #101a1f; --paper: #17242a; --ink: #e8eff1; --muted: #a2b2b9; --line-soft: #33454d;
+  --sign: #081014; --sign-text: #ffb12b; --sign-dim: #8f9ca2;
+  --world: #5eb8d6; --de: #ef8a96; --es: #e7a84e; --rail: #62c79c; --air: #9faaf0; --tech: #c49ae4;
+  color-scheme: dark }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55 }
+a { color: inherit }
+a:focus-visible { outline: 3px solid var(--sign-text); outline-offset: 2px }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.sign { background: var(--sign); color: var(--sign-text) }
+.sign .wrap { display: grid; gap: 6px; padding-block: 28px 22px }
+.sign-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: .05em; color: var(--sign-dim); text-transform: uppercase }
+h1 { margin: 0; font-family: var(--dot); font-weight: 900; font-size: clamp(2.7rem, 10.5vw, 6.2rem); line-height: 1; letter-spacing: .01em }
+.sign-note { margin: 4px 0 0; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: #f3e6cf }
+
+.route { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line-soft) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sign) }
+.route-scroll { overflow-x: auto; scrollbar-width: none }
+.route ol { list-style: none; display: flex; align-items: stretch; gap: 4px; margin: 0; padding: 9px 0; min-width: max-content }
+.route a { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 5px; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.05rem; white-space: nowrap; border-radius: 4px }
+.route a:hover { background: var(--ground) }
+.bug { display: inline-grid; place-items: center; min-width: 28px; height: 24px; padding-inline: 5px; border-radius: 3px; color: var(--paper); background: var(--c); font-family: var(--display); font-weight: 700; font-size: .95rem; line-height: 1 }
+
+main { padding-block: 22px 44px }
+.stop { --c: var(--world); position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 16px; padding-bottom: 42px }
+.stop::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 0; width: 8px; background: var(--c) }
+.stop:last-of-type::before { bottom: 36px }
+.dot { position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 8px solid var(--c); margin-top: 4px }
+.stop-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin-bottom: 14px }
+h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.05; text-wrap: balance }
+.stop-head svg { width: 104px; height: 52px; flex: none; color: var(--c) }
+.stories { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.story { min-width: 0; display: flex; flex-direction: column; background: var(--paper); padding: 18px 20px; border-radius: 4px }
+.story.lead { grid-column: 1 / -1 }
+.story.lead h3 { font-size: clamp(1.65rem, 3.3vw, 2.15rem) }
+.story.lead p { max-width: 68ch }
+h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.42rem; line-height: 1.14; text-wrap: balance }
+.story p { margin: 0 0 12px }
+.kind { align-self: flex-start; margin-bottom: 8px; font-family: var(--display); font-weight: 700; font-size: .84rem; letter-spacing: .07em; text-transform: uppercase; color: var(--c) }
+.links { display: flex; flex-wrap: wrap; gap: 3px 15px; margin-top: auto; font-family: var(--display); font-weight: 600; font-size: 1.02rem; color: var(--c) }
+.links a { text-underline-offset: 3px }
+
+.closure { --c: var(--rail); margin-top: 2px; margin-bottom: 14px; overflow-x: auto }
+.closure svg { display: block; width: 100%; height: auto; color: var(--ink) }
+
+.notice { background: var(--paper); border-radius: 4px; padding: 20px; margin-left: 50px; display: grid; gap: 8px }
+.notice h2 { font-size: 1.55rem }
+.notice p { margin: 0; max-width: 72ch }
+.sources { columns: 2; column-gap: 28px; margin: 6px 0 0; padding-left: 20px; font-size: .94rem }
+.sources li { break-inside: avoid; margin-bottom: 4px }
+
+@media (max-width: 680px) {
+  body { font-size: 16.5px }
+  .stories { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); margin-top: 2px; position: relative }
+  .stop { grid-template-columns: 34px minmax(0, 1fr); gap: 0 12px }
+  .stop::before { display: none }
+  .stop-head svg { width: 76px; height: 38px }
+  .notice { margin-left: 0 }
+  .sources { columns: 1 }
+  html { scroll-padding-top: 66px }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+</style>
+
+
+
+
+<header class="sign">
+  <div class="wrap">
+    <div class="sign-meta"><span>Friday 1 January 2027</span><span>Preview edition</span></div>
+    <h1>MORGENLINIE</h1>
+    <p class="sign-note">Your morning news, six stops. About six minutes.</p>
+  </div>
+</header>
+
+<nav class="route" aria-label="Sections">
+  <div class="wrap route-scroll">
+    <ol>
+      <li><a href="#world" style="--c:var(--world)"><span class="bug">1</span>World</a></li>
+      <li><a href="#germany" style="--c:var(--de)"><span class="bug">2</span>Germany</a></li>
+      <li><a href="#spain" style="--c:var(--es)"><span class="bug">3</span>Spain</a></li>
+      <li><a href="#rail" style="--c:var(--rail)"><span class="bug">4</span>Rail</a></li>
+      <li><a href="#aviation" style="--c:var(--air)"><span class="bug">5</span>Aviation</a></li>
+      <li><a href="#topic" style="--c:var(--tech)"><span class="bug">6</span>Best of week</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="stop" id="world" style="--c:var(--world)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global headlines</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="52" cy="26" r="23"/><ellipse cx="52" cy="26" rx="10" ry="23"/><path d="M30 18h44M30 34h44M4 26h25M75 26h25"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Iran and US. Developing. Al Jazeera</span>
+        <h3>Iran warns of „immediate and unlimited response“ as Trump weighs next steps</h3>
+        <p>Speaking at Mar-a-Lago on New Year’s Eve, Trump said „nothing imminent“ was planned but accused Tehran of „misbehaving“; army spokesperson Mohammad Akraminia called the idea of a limited war „one of the enemy’s miscalculations“. This comes days after the US struck Havana’s port on 29 December, the first US strike on Cuba since 1961. The live page has little detail, so treat it as developing.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes" target="_blank" rel="noopener">Iran war live</a><a href="https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know" target="_blank" rel="noopener">Cuba strike explainer</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Trade. Al Jazeera</span>
+        <h3>US raises tariffs on Canadian cars and parts to 35%</h3>
+        <p>The rise from 25% takes effect within a week of Federal Register publication; Trump wrote „Canada has been ripping us off for years“. Carney called it „entirely unjustified“ and said Canada „will not hesitate to take appropriate actions“.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">China and Taiwan. Al Jazeera</span>
+        <h3>Xi urges Taiwanese to back „reunification“</h3>
+        <p>His New Year’s Eve address was softer than last year’s „unstoppable“ line and gave no timeline. It came days after Trump wrote „almost all Chips are made in China (Taiwan!)“.</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">DR Congo. Al Jazeera</span>
+        <h3>Kinshasa and M23-led alliance agree a month-long humanitarian pause</h3>
+        <p>Agreed at talks in Qatar, it covers parts of North and South Kivu but not Ituri, where the Ebola outbreak is worst. Government spokesman Patrick Muyaya: „Finally, some relief for our people.“</p>
+        <div class="links"><a href="https://www.aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting" target="_blank" rel="noopener">Read at Al Jazeera</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="germany" style="--c:var(--de)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>German politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M22 47h60M28 47V28h48v19M36 47V28M46 47V28M58 47V28M68 47V28M28 28h48M38 28c0-13 7-20 14-20s14 7 14 20M52 8V3"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Chancellor. ZDFheute, taz</span>
+        <h3>Merz’s New Year address: „Lassen wir nicht zu, dass die Spaltung unser Land prägt“</h3>
+        <p>Merz (CDU) urged confidence and patience, said goals come „in vielen kleinen Schritten“ and promised to continue reforms of health, care and pensions plus relief for business. Without naming the AfD, he said he understood worries after recent state elections. The taz reads the speech as a signal of further social cuts and notes higher health co-payments from 1 January.</p>
+        <div class="links"><a href="https://www.zdfheute.de/politik/deutschland/friedrich-merz-bundeskanzler-neujahrsansprache-fuer-2027-100.html" target="_blank" rel="noopener">Read at ZDFheute</a><a href="https://taz.de/Neujahrsansprache-des-Bundeskanzlers/!6242310/" target="_blank" rel="noopener">taz</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Party finance. dts via finanznachrichten.de</span>
+        <h3>Large party donations fall sharply in 2026</h3>
+        <p>Donations over €35,000 totalled about €6.3 million, against about €22 million in 2025, per RTL/ntv. The CDU leads with about €2.2 million; ZDF’s ticker gives about €5.5 million, so final figures differ.</p>
+        <div class="links"><a href="https://www.finanznachrichten.de/nachrichten-2026-12/70497575-grossspenden-an-parteien-deutlich-zurueckgegangen-cdu-weiter-vorn-003.htm" target="_blank" rel="noopener">Read at finanznachrichten.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Protest. dpa via Volksstimme</span>
+        <h3>„Gen Z regelt“ youth protests on New Year’s Eve</h3>
+        <p>The Leipzig group registered 2,500 people for a march against Merz, conscription and social cuts; ZDF’s ticker reports protests in several cities. No account of how the night went was available yet.</p>
+        <div class="links"><a href="https://www.volksstimme.de/panorama/grosseinsatz-der-polizei-bei-leipziger-silvesterprotest-4381583" target="_blank" rel="noopener">Read at Volksstimme</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="spain" style="--c:var(--es)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Spanish politics</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M27 25h50v23H27zM39 25l13-8 13 8M41 14l20-8 7 15"/><path d="M45 34h14"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Investiture. elDiario.es, Europa Press</span>
+        <h3>PP and Vox go quiet on coalition talks</h3>
+        <p>Feijóo has the votes but Abascal wants to enter government, reportedly as vice-president, and the two split over the US strike on Cuba: „El señor Abascal y yo no tenemos ningún acuerdo en política exterior.“ Feijóo: „La discreción en las conversaciones hoy es la garantía de la transparencia en el resultado mañana.“ elDiario.es puts the vote on 12 January; Europa Press says the week of 11 January.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/feijoo-aprovecha-fiestas-acelerar-negociacion-radar-vox-e-sumar-partido_1_13766784.html" target="_blank" rel="noopener">Read at elDiario.es</a><a href="https://www.infobae.com/espana/agencias/2026/12/29/feijoo-plantea-su-investidura-la-semana-del-11-de-enero-y-abrira-una-ronda-con-partidos-la-puerta-esta-abierta/" target="_blank" rel="noopener">Europa Press via Infobae</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Parties. elDiario.es</span>
+        <h3>PSOE will attend Feijóo’s 7 January round; ERC and BNG won’t</h3>
+        <p>BNG rejects „una escenificación propagandística del PP“; ERC objects to Bildu’s exclusion. PSOE’s Arcadi España: „¿de qué hablamos?“</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/psoe-acudira-ronda-feijoo-bng-erc-desmarcan_1_13768272.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Government. elDiario.es</span>
+        <h3>Sánchez visits Azaña’s grave in Montauban</h3>
+        <p>A „visita privada“ days before he leaves La Moncloa, at an event of the Ministry of Democratic Memory.</p>
+        <div class="links"><a href="https://www.eldiario.es/politica/sanchez-visita-tumba-azana-francia-dias-abandonar-moncloa_1_13765876.html" target="_blank" rel="noopener">Read at elDiario.es</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="rail" style="--c:var(--rail)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Rail and public transport</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M10 39h84v-20a8 8 0 0 0-8-8H18a8 8 0 0 0-8 8zM21 11V5h62v6M21 18h20v11H21zM47 18h10v21H47zM63 18h20v11H63zM22 39v5m60-5v5M5 47h94"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Deutschlandticket. Official DB information</span>
+        <h3>Deutschlandticket now costs €66.80 a month</h3>
+        <p>The new price applies from today. DB Regio’s new supplementary conditions mean subscribers no longer have to agree to future price changes in advance; to carry on under them, existing customers must consent in the mobile ticket or subscription portal.</p>
+        <div class="links"><a href="https://www.bahn.de/faq/deutschlandticket-aenderungen" target="_blank" rel="noopener">Read at bahn.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Infrastructure. Bahnblogstelle</span>
+        <h3>€400m for ETCS between Wiesbaden and Darmstadt</h3>
+        <p>Siemens Mobility and Leonhard Weiss will replace interlockings at Darmstadt, Weiterstadt and Groß-Gerau on the 37 km line, closing an ETCS gap on the Rhine–Alpine corridor; step-by-step start in the early 2030s.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268796/db-infrago-modernisiert-stellwerke-zwischen-wiesbaden-und-darmstadt/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Rolling stock. Bahnblogstelle</span>
+        <h3>Stadler to build battery double-deckers for Boston</h3>
+        <p>MBTA ordered seven four-car battery-electric trains for the Fairmount Line, with 24 options; service from 2030. Railcolor says the project is on schedule.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268789/boston-bestellt-sieben-batteriezuege-fuer-fairmount-line/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Stations. Bahnblogstelle</span>
+        <h3>Explosion wrecks escalator at Essen-Frohnhausen</h3>
+        <p>Probably pyrotechnics, on 29 December; no injuries, damage in the low six figures. The Bundespolizei is seeking witnesses.</p>
+        <div class="links"><a href="https://bahnblogstelle.com/268785/explosion-beschaedigt-rolltreppe-an-bahnstation-in-essen/" target="_blank" rel="noopener">Read at Bahnblogstelle</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="aviation" style="--c:var(--air)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Global aviation</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M8 29l32-3 10-19h9l-5 18 28-3 8-10h8l-3 15 3 15h-8l-8-10-28-3 5 18h-9L40 28l-32 1z" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Orders. aeroTELEGRAPH</span>
+        <h3>Turkish Airlines triples its A350F order and upsizes to the A350-1000</h3>
+        <p>The freighter order rises from 5 to 15, and 25 A350-900s become A350-1000s, per a filing to the Istanbul stock exchange. Turkish has about 240 Airbus aircraft on order and aims for 800 aircraft by its centenary.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/flugzeuge/turkish-airlines-verdreifacht-order-fuer-airbus-a350-f-und-will-deutlich-mehr-a350/b5hvjc0" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Airports. airliners.de</span>
+        <h3>German airports lose 844,000 passengers this winter</h3>
+        <p>ADV says traffic is down 4% in the first six weeks of the winter schedule and has worsened „dramatisch“; it blames kerosene prices and state costs.</p>
+        <div class="links"><a href="https://www.airliners.de/flughafenverband-warnt-passagierminus-streichungen/92528" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Security. airliners.de</span>
+        <h3>Leipzig/Halle now runs three drone detection systems</h3>
+        <p>Set up after August’s explosive drone found beside Ukrainian cargo aircraft. Airport chief Götz Ahmelmann: „Heute sehen wir eigentlich alles.“</p>
+        <div class="links"><a href="https://www.airliners.de/flughafen-leipzig-halle-drohne-detektionssysteme-ahmelmann/92531" target="_blank" rel="noopener">Read at airliners.de</a></div>
+      </article>
+      <article class="story">
+        <span class="kind">Labour. aeroTELEGRAPH</span>
+        <h3>Ufo gives Marabu until 7 January</h3>
+        <p>The cabin union wants talks on a first collective agreement and a works council at the Condor sister; Marabu won’t comment „zum jetzigen Zeitpunkt“.</p>
+        <div class="links"><a href="https://www.aerotelegraph.com/airlines/dicke-luft-kabinengewerkschaft-ufo-setzt-marabu-frist-fuer-tarifvertrag-und/kqerlfh" target="_blank" rel="noopener">Read at aeroTELEGRAPH</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stop" id="topic" style="--c:var(--tech)">
+    <span class="dot" aria-hidden="true"></span>
+    <div class="stop-head"><h2>Topic of the day: Best of the week</h2>
+      <svg viewBox="0 0 104 52" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M30 5h44v42H30zM30 19h44M30 33h44M38 12h14M38 26h14M38 40h14"/><circle cx="66" cy="12" r="2"/><circle cx="66" cy="26" r="2"/><circle cx="66" cy="40" r="2"/></svg>
+    </div>
+    <div class="stories">
+      <article class="story lead">
+        <span class="kind">Security. The Hacker News, selfh.st</span>
+        <h3>ZeroTier breach: users of hosted networks told to recreate them</h3>
+        <p>Attackers used a suspected zero-day in ZeroTier’s Legacy Central between 18 and 22 December and may have reached hosted controller keys, which could let someone add devices to a network. ZeroTier says „We cannot confirm whether these keys were accessed and we have no evidence of this occurring“. Self-hosted controllers, root servers, ZeroTier One and encrypted traffic are not affected; users should recreate networks, reset MFA and audit devices.</p>
+        <div class="links"><a href="https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html" target="_blank" rel="noopener">Read at The Hacker News</a><a href="https://selfh.st/weekly/2026-12-26/" target="_blank" rel="noopener">selfh.st weekly</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notice" aria-labelledby="notes">
+    <h2 id="notes">About this edition</h2>
+    <p><strong>Source access:</strong> tagesschau, BBC, Reuters, Die Zeit and El País were blocked to my tools, and Eurailpress and Railcolor articles are paywalled, so they are not used. Most pages were stored copies from 31 December or early 1 January; few 1 January stories existed yet.</p>
+    <p><strong>Thin sections:</strong> Global headlines rely on Al Jazeera and Spanish items on elDiario.es, as the listed outlets could not be read. ZeroTier’s own status page would not load, so its statement comes via The Hacker News.</p>
+    <p><strong>Developing:</strong> US–Iran statements come from a sparse live page. Party-donation totals differ between RTL/ntv (€6.3 million) and ZDF (€5.5 million). Spain’s investiture date is reported as 12 January or the week of 11 January. Outcomes of the New Year’s Eve protests were not yet reported.</p>
+    <p><strong>Diagram:</strong> No diagram this edition.</p>
+    <p><strong>Pictures:</strong> This page uses custom icons. News photos are left out.</p>
+    <p><strong>Trial run:</strong> This page is updated each morning alongside the regular text digest. Each edition replaces the one before it.</p>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes" target="_blank" rel="noopener">Al Jazeera: Iran war live, 1 January</a></li>
+      <li><a href="https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know" target="_blank" rel="noopener">Al Jazeera: Betting on the Cuba strike</a></li>
+      <li><a href="https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent" target="_blank" rel="noopener">Al Jazeera: US tariffs on Canadian autos</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address" target="_blank" rel="noopener">Al Jazeera: Xi New Year address</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting" target="_blank" rel="noopener">Al Jazeera: DR Congo humanitarian pause</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/friedrich-merz-bundeskanzler-neujahrsansprache-fuer-2027-100.html" target="_blank" rel="noopener">ZDFheute: Merz New Year address</a></li>
+      <li><a href="https://taz.de/Neujahrsansprache-des-Bundeskanzlers/!6242310/" target="_blank" rel="noopener">taz: Neujahrsansprache des Bundeskanzlers</a></li>
+      <li><a href="https://www.finanznachrichten.de/nachrichten-2026-12/70497575-grossspenden-an-parteien-deutlich-zurueckgegangen-cdu-weiter-vorn-003.htm" target="_blank" rel="noopener">finanznachrichten.de (dts): Großspenden</a></li>
+      <li><a href="https://www.zdfheute.de/newsticker/schlagzeilen-100.html" target="_blank" rel="noopener">ZDFheute: Newsticker</a></li>
+      <li><a href="https://www.volksstimme.de/panorama/grosseinsatz-der-polizei-bei-leipziger-silvesterprotest-4381583" target="_blank" rel="noopener">Volksstimme (dpa): Leipzig Silvester protest</a></li>
+      <li><a href="https://www.eldiario.es/politica/feijoo-aprovecha-fiestas-acelerar-negociacion-radar-vox-e-sumar-partido_1_13766784.html" target="_blank" rel="noopener">elDiario.es: Feijóo and Vox talks</a></li>
+      <li><a href="https://www.infobae.com/espana/agencias/2026/12/29/feijoo-plantea-su-investidura-la-semana-del-11-de-enero-y-abrira-una-ronda-con-partidos-la-puerta-esta-abierta/" target="_blank" rel="noopener">Infobae (Europa Press): Feijóo investiture timing</a></li>
+      <li><a href="https://www.eldiario.es/politica/psoe-acudira-ronda-feijoo-bng-erc-desmarcan_1_13768272.html" target="_blank" rel="noopener">elDiario.es: PSOE, ERC and BNG on Feijóo’s round</a></li>
+      <li><a href="https://www.eldiario.es/politica/sanchez-visita-tumba-azana-francia-dias-abandonar-moncloa_1_13765876.html" target="_blank" rel="noopener">elDiario.es: Sánchez at Azaña’s grave</a></li>
+      <li><a href="https://www.bahn.de/faq/deutschlandticket-aenderungen" target="_blank" rel="noopener">bahn.de: Deutschland-Ticket changes 2027</a></li>
+      <li><a href="https://bahnblogstelle.com/268796/db-infrago-modernisiert-stellwerke-zwischen-wiesbaden-und-darmstadt/" target="_blank" rel="noopener">Bahnblogstelle: Wiesbaden–Darmstadt interlockings</a></li>
+      <li><a href="https://bahnblogstelle.com/268789/boston-bestellt-sieben-batteriezuege-fuer-fairmount-line/" target="_blank" rel="noopener">Bahnblogstelle: Boston battery trains</a></li>
+      <li><a href="https://railcolornews.com/2026/12/31/the-big-battery-kiss-for-massachusetts-project-is-on-schedule/" target="_blank" rel="noopener">Railcolor News: Battery KISS for Massachusetts (headline)</a></li>
+      <li><a href="https://bahnblogstelle.com/268785/explosion-beschaedigt-rolltreppe-an-bahnstation-in-essen/" target="_blank" rel="noopener">Bahnblogstelle: Essen-Frohnhausen escalator</a></li>
+      <li><a href="https://www.aerotelegraph.com/flugzeuge/turkish-airlines-verdreifacht-order-fuer-airbus-a350-f-und-will-deutlich-mehr-a350/b5hvjc0" target="_blank" rel="noopener">aeroTELEGRAPH: Turkish Airlines A350 order</a></li>
+      <li><a href="https://www.airliners.de/flughafenverband-warnt-passagierminus-streichungen/92528" target="_blank" rel="noopener">airliners.de: ADV passenger decline</a></li>
+      <li><a href="https://www.airliners.de/flughafen-leipzig-halle-drohne-detektionssysteme-ahmelmann/92531" target="_blank" rel="noopener">airliners.de: Leipzig/Halle drone detection</a></li>
+      <li><a href="https://www.aerotelegraph.com/airlines/dicke-luft-kabinengewerkschaft-ufo-setzt-marabu-frist-fuer-tarifvertrag-und/kqerlfh" target="_blank" rel="noopener">aeroTELEGRAPH: Ufo and Marabu</a></li>
+      <li><a href="https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html" target="_blank" rel="noopener">The Hacker News: ZeroTier breach</a></li>
+      <li><a href="https://selfh.st/weekly/2026-12-26/" target="_blank" rel="noopener">selfh.st: Weekly, 26 December</a></li>
+    </ol>
+  </section>
+</main>
+
+</body></html>
